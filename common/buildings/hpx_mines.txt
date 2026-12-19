@@ -1,5 +1,5 @@
 ﻿building_copper_mine = {
-	building_group = bg_copper_mining
+	building_group = bg_mining
 	icon = "gfx/interface/icons/building_icons/copper_industry.dds"
 	city_type = mine
 	levels_per_mesh = 5
@@ -20,7 +20,7 @@
 }
 
 building_aluminium_mine = {
-	building_group = bg_aluminium_mining
+	building_group = bg_mining
 	icon = "gfx/interface/icons/building_icons/aluminium_industry.dds"
 	city_type = mine
 	levels_per_mesh = 5
@@ -41,7 +41,7 @@ building_aluminium_mine = {
 }
 
 building_silicon_mine = {
-	building_group = bg_silicon_mining
+	building_group = bg_mining
 	icon = "gfx/interface/icons/building_icons/silicon_industry.dds"
 	city_type = mine
 	levels_per_mesh = 5
@@ -62,7 +62,7 @@ building_silicon_mine = {
 }
 
 building_rare_elements_mine = {
-	building_group = bg_rare_elements_mining
+	building_group = bg_mining
 	icon = "gfx/interface/icons/building_icons/rare_elements_industry.dds"
 	city_type = mine
 	levels_per_mesh = 5

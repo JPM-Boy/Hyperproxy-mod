@@ -1,12 +1,12 @@
 ﻿building_coal_mine = {
-	building_group = bg_coal_mining
+	building_group = bg_mining
 	icon = "gfx/interface/icons/building_icons/coal_mine.dds"
 	city_type = mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_medium
 	terrain_manipulator = mining
 	unlocking_technologies = {
-		globalization
+		shaft_mining
 	}
 
 	production_method_groups = {
@@ -18,18 +18,33 @@
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_mining.dds"
+	
+	ai_value = {
+		value = 1000
+
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
+			}
+			add = 2000
+		}
+	}
 }
- 
+
 building_iron_mine = {
-	building_group = bg_iron_mining
+	building_group = bg_mining
 	icon = "gfx/interface/icons/building_icons/iron_mine.dds"
 	city_type = mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_medium
 	terrain_manipulator = mining
-	
+
 	unlocking_technologies = {
-		globalization
+		shaft_mining
 	}
 
 	production_method_groups = {
@@ -41,17 +56,32 @@ building_iron_mine = {
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_mining.dds"
+	
+	ai_value = {
+		value = 1000
+
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
+			}
+			add = 2000
+		}
+	}
  }
 
 building_lead_mine = {
-	building_group = bg_lead_mining
+	building_group = bg_mining
 	icon = "gfx/interface/icons/building_icons/lead_mine.dds"
 	city_type = mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_medium
 	terrain_manipulator = mining
 	unlocking_technologies = {
-		globalization
+		shaft_mining
 	}
 
 	production_method_groups = {
@@ -63,17 +93,32 @@ building_lead_mine = {
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_mining.dds"
+	
+	ai_value = {
+		value = 1000
+
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
+			}
+			add = 2000
+		}
+	}
  }
 
 building_sulfur_mine = {
-	building_group = bg_sulfur_mining
+	building_group = bg_mining
 	icon = "gfx/interface/icons/building_icons/sulfur_mine.dds"
 	city_type = mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_medium
 	terrain_manipulator = mining
 	unlocking_technologies = {
-		globalization
+		shaft_mining
 	}
 
 	production_method_groups = {
@@ -85,20 +130,35 @@ building_sulfur_mine = {
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_mining.dds"
+	
+	ai_value = {
+		value = 1000
+
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
+			}
+			add = 2000
+		}
+	}
  }
- 
+
 building_gold_mine = {
-	building_group = bg_gold_mining
+	building_group = bg_mining
 	icon = "gfx/interface/icons/building_icons/gold_mine.dds"
 	city_type = mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_medium
 	terrain_manipulator = mining
-	
+
 	unlocking_technologies = {
-		globalization
+		prospecting
 	}
-	
+
 	ai_value = 5000 # Gold mines are very nice for minting revenue and guaranteed profits
 	ai_nationalization_desire = 1.0 # AI should be keen on nationalizing these
 
@@ -113,23 +173,23 @@ building_gold_mine = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_mining.dds"
 }
 
-building_gold_fields = {
+building_gold_field = {
 	building_group = bg_gold_fields
 	icon = "gfx/interface/icons/building_icons/gold_fields.dds"
 	city_type = mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	buildable = no
 	expandable = no
 	downsizeable = no
 	can_switch_owner = no
 	terrain_manipulator = mining
-	
+
 	unlocking_technologies = {
-		globalization
+		prospecting
 	}
 
 	production_method_groups = {
-		pmg_base_building_gold_fields
+		pmg_base_building_gold_field
 	}
 	ownership_type = self
 

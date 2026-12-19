@@ -16,7 +16,7 @@ types information_panels_types
 		alpha = 0
 		
 		using = sidepanel_label_background
-		
+
 		button = {
 			block "onclick" {}
 			size = { 100% 100% }
@@ -45,7 +45,7 @@ types information_panels_types
 		alpha = 0
 		
 		using = sidepanel_label_background
-		
+
 		button = {
 			block "onclick" {}
 			size = { 100% 100% }
@@ -105,12 +105,12 @@ types information_panels_types
 	type sidepanel_button_big = button_icon_square
 	{
 		enabled = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
-		size = { 46 46 }
+		size = { 43 43 }
 		parentanchor = center
 	}
 	type sidepanel_button_small = button_icon_square
 	{		
-		size = { 38 38 }
+		size = { 35 35 }
 		parentanchor = center
 	}
 	
@@ -231,6 +231,7 @@ template selected_sidepanel_animation_small
 template sidepanel_label_background
 {
 	background = {
+        name = "sidepanel_background"
 		using = default_background
 		alpha = 0.9
 		margin_left = 10

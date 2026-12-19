@@ -1,4 +1,4 @@
-﻿legitimacy_level_illegitimate = {
+﻿REPLACE_OR_CREATE:legitimacy_level_illegitimate = {
 	threshold = 0
 
 	modifier = {
@@ -23,11 +23,11 @@
 	}
 }
 
-legitimacy_level_unacceptable = {
+REPLACE_OR_CREATE:legitimacy_level_unacceptable = {
 	threshold = 10
 
 	modifier = {
-		country_law_enactment_time_mult = 0.3
+		country_law_enactment_speed_mult = -0.15
 		country_institution_size_change_speed_mult = -0.1
 		interest_group_in_opposition_approval_add = -1
 		# state_radicals_from_political_movements_mult = 0.15
@@ -48,7 +48,7 @@ legitimacy_level_unacceptable = {
 	}
 }
 
-legitimacy_level_contested = {
+REPLACE_OR_CREATE:legitimacy_level_contested = {
 	threshold = 30
 
 	modifier = {
@@ -56,11 +56,11 @@ legitimacy_level_contested = {
 	}
 }
 
-legitimacy_level_legitimate = {
+REPLACE_OR_CREATE:legitimacy_level_legitimate = {
 	threshold = 70
 
 	modifier = {
-		country_law_enactment_time_mult = -0.10
+		country_law_enactment_speed_mult = 0.1
 		country_institution_size_change_speed_mult = 0.1
 	}
 
@@ -78,11 +78,11 @@ legitimacy_level_legitimate = {
 	# }
 }
 
-legitimacy_level_righteous = {
+REPLACE_OR_CREATE:legitimacy_level_righteous = {
 	threshold = 90
 
 	modifier = {
-		country_law_enactment_time_mult = -0.15
+		country_law_enactment_speed_mult = 0.15
 		country_institution_size_change_speed_mult = 0.2
 	}
 

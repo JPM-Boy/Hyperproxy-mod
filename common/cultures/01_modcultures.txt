@@ -2,7 +2,11 @@
 andalusian={
 	color= { 98 152 32 }
 	religion = catholic
-	traits = { iberian_culture_group hispanophone european_heritage }
+
+    heritage = heritage_iberian
+    language = language_hispanophone
+    traditions = { }
+
 	male_common_first_names={
 		Agustin
 		Alberto
@@ -180,8 +184,10 @@ andalusian={
 west_nigritic={
 	color= hsv{ 0.54 0.52 0.53 }
 	religion = sunni
-	traits = { west_african_culture_group african_heritage }
-	male_common_first_names={
+    heritage = heritage_sahelian
+    language = language_afar
+    traditions = { }
+    male_common_first_names={
 		Abdullahi
 		Abubakar
 		Ahmadu
@@ -231,8 +237,10 @@ west_nigritic={
 east_nigritic={
 	color= hsv{ 0.98 0.38 0.94 }
 	religion = protestant
-	traits = { west_african_culture_group african_heritage }
-	male_common_first_names={
+    heritage = heritage_sahelian
+    language = language_afar
+    traditions = { }
+    male_common_first_names={
 		Abisi
 		Adebo
 		Adelu
@@ -302,8 +310,10 @@ east_nigritic={
 braziliaans= {
 	color= rgb{ 196 153 106 }
 	religion = protestant
-	traits = { beneluxian_culture_group european_heritage }
-	male_common_first_names = {
+    heritage = heritage_netherlandish
+    language = language_dutch
+    traditions = {  }
+    male_common_first_names = {
 		Abraham
 		Adolf
 		Adriaan
@@ -551,9 +561,12 @@ braziliaans= {
 antartien = {
 	color= rgb{ 106 175 196 }
 	religion = protestant
-	traits = { francophone european_heritage }
 
-	male_common_first_names = {
+    heritage = heritage_gallic
+    language = language_francophone
+    traditions = { }
+
+    male_common_first_names = {
 		Achille Adolphe Adrien Aimable Alphonse Amedee Antoine Armand Auguste Augustin Alcide Andre Alexandre Athanase Abel Ambroise Aristide AlbE_ric Archambaud Alexis
 		Bertrand Bernardin Bernard Barthelemy
 		Charles Constant Camille Claude CE_lestin Christophe Cyprien
@@ -664,9 +677,11 @@ antartien = {
 paranean = {
 	color=rgb{ 213 210 187 }
 	religion = catholic
-	traits = { hispanophone european_heritage }
+    heritage = heritage_latin_american_settler
+    language = language_hispanophone
+    traditions = { }
 
-	male_common_first_names = {
+    male_common_first_names = {
 		Antonio Atanasio Alfredo Andres Agustin Angel
 		Bernardo Baltasar
 		Carlos Cesar Claudio Conrado
@@ -727,8 +742,10 @@ paranean = {
 space_culture={
 	color= rgb{ 222 147 226 }
 	religion = atheist
-	traits = {anglophone european_heritage }
-	male_common_first_names={
+    heritage = heritage_germanic
+    language = language_anglophone
+    traditions = { }
+    male_common_first_names={
 		Anatoli
 		Kuzma
 		Ilya

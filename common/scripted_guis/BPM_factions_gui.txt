@@ -1,4 +1,4 @@
-bpm_movement_factions_sg = {
+﻿bpm_movement_factions_sg = {
     scope = interest_group
     saved_scopes = {
         polmov
@@ -12,12 +12,12 @@ bpm_movement_factions_sg = {
                 scope:polmov = { any_influenced_interest_group = { type = scope:selected_ig.type } }
             }
             change_variable = {
-                name = hpx_strongly_influenced_clout
+                name = bpm_strongly_influenced_clout
                 add = scope:result
             }
         }
         change_variable = {
-            name = hpx_influenced_clout
+            name = bpm_influenced_clout
             add = scope:result
         }
         set_variable = faction_hooked
@@ -43,7 +43,7 @@ bpm_movement_is_leading_faction_sg = {
     }
     is_shown = {
         scope:polmov.political_movement_support > 0.1
-        var:hpx_largest_faction ?= scope:polmov
+        var:bpm_largest_faction ?= scope:polmov 
     }
 }
 
@@ -53,7 +53,7 @@ bpm_movement_is_significant_faction_sg = {
         polmov
     }
     is_shown = {
-        hpx_movement_is_significant_faction = yes
+        bpm_movement_is_significant_faction = yes
     }
 }
 

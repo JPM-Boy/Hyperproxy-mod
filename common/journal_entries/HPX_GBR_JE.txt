@@ -1,82 +1,98 @@
-﻿je_hpx_anglo_french_influence = {
-	icon = "gfx/interface/icons/timed_modifier_icons/GBR.dds"
+﻿# ANGLO FRENCH DISSOLUTION (REWORKED)
+je_hpx_anglo_french_influence = {
+    icon = "gfx/interface/icons/timed_modifier_icons/GBR.dds"
 
-	group = je_group_internal_affairs
+    group = je_group_internal_affairs
 
-	timeout = 7300
+    timeout = 7300
 
-	immediate = {
-		set_variable = { name = anglo_progress value = 100 }
-		set_variable = { name = french_progress value = 100 }
+    immediate = {
+        set_variable = { name = hpx_anglo_progress value = 100 }
+        set_variable = { name = hpx_french_progress value = 100 }
     }
 
-	weight = 150
+    weight = 150
 
-	fail = {
-		custom_tooltip = {
-			text = anglofrench_progress_tt
-			OR = {
-				var:anglo_progress >= 200
-				var:french_progress >= 200
-			}
-		}
-	}
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        trigger = {
+            custom_tooltip = {
+                text = anglofrench_progress_tt
+                OR = {
+                    var:hpx_anglo_progress >= 200
+                    var:hpx_french_progress >= 200
+                }
+            }
+        }
+        effect = {
+            custom_tooltip = {
+                text = anglofrench_collapse_tt
+                every_country = {
+                    # trigger_event = hpx_GBR_event.1
+                }
+            }
+            if = {
+                limit = {var:hpx_anglo_progress >= 200}
+                hpx_free_france = yes
+            } else_if = {
+                limit = {var:hpx_french_progress >= 200}
+                hpx_free_britain = yes
+            }
+            remove_variable = hpx_anglo_progress
+            remove_variable = hpx_french_progress
+        }
+    }
 
-	on_monthly_pulse = {
-		effect = {
-			anglo_french_effects = yes
-		}
-		random_events = {
-			30 = 0
-			10 = hpx_GBR_event.2
-			10 = hpx_GBR_event.3
-			10 = hpx_GBR_event.4
-		}
-	}
+    on_monthly_pulse = {
+        effect = {
+            anglo_french_effects = yes
+        }
+        random_events = {
+            30 = 0
+            10 = hpx_GBR_event.2
+            10 = hpx_GBR_event.3
+            10 = hpx_GBR_event.4
+        }
+    }
 
-	on_fail = {
-		custom_tooltip = {
-			text = anglofrench_collapse_tt
-			every_country = {
-				trigger_event = hpx_GBR_event.1
-			}
-		}
-		if = {
-			limit = {var:anglo_progress >= 200}
-			hpx_free_france = yes
-		} else_if = {
-			limit = {var:french_progress >= 200}
-			hpx_free_britain = yes
-		}
-		remove_variable = anglo_progress
-		remove_variable = french_progress
-	}
-	invalid = {
-		exists = c:EURO
-	}
-	status_desc = {
-		first_valid = {
-			triggered_desc = {
-				desc = anglo_french_influence_french
-				trigger = {
-					var:french_progress >= 125
-				}
-			}
-			triggered_desc = {
-				desc = anglo_french_influence_anglo
-				trigger = {
-					var:anglo_progress >= 125
-				}
-			}
-			triggered_desc = {
-				desc = anglo_french_influence_neutral
-				trigger = {
-					always = yes
-				}
-			}
-		}
-	}
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        trigger = {
+            exists = c:EURO
+        }
+        effect = {
+            
+        }
+        flags = {
+            hidden
+            invalid_outcome
+        }
+    }
+    status_desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = anglo_french_influence_french
+                trigger = {
+                    var:hpx_french_progress >= 125
+                }
+            }
+            triggered_desc = {
+                desc = anglo_french_influence_anglo
+                trigger = {
+                    var:hpx_anglo_progress >= 125
+                }
+            }
+            triggered_desc = {
+                desc = anglo_french_influence_neutral
+                trigger = {
+                    always = yes
+                }
+            }
+        }
+    }
 
-	should_be_pinned_by_default = yes
-	scripted_progress_bar = french_english_progress_bar
+    should_be_pinned_by_default_involved = yes
+    scripted_progress_bar = french_english_progress_bar
 }

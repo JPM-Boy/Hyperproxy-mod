@@ -1,4 +1,4 @@
-dp_open_market = {
+﻿REPLACE_OR_CREATE:dp_open_market = {
 	war_goal = open_market
 	
 	texture = "gfx/interface/icons/war_goals/open_market.dds"
@@ -24,7 +24,7 @@ dp_open_market = {
 }
 
 
-dp_regime_change = {
+REPLACE_OR_CREATE:dp_regime_change = {
 	war_goal = regime_change
 	
 	texture = "gfx/interface/icons/war_goals/regime_change.dds"
@@ -52,7 +52,7 @@ dp_regime_change = {
 	on_war_end = {}
 }
 
-dp_ban_slavery = {
+REPLACE_OR_CREATE:dp_ban_slavery = {
 	war_goal = ban_slavery
 	
 	texture = "gfx/interface/icons/war_goals/ban_slavery.dds"
@@ -80,7 +80,7 @@ dp_ban_slavery = {
 	on_war_end = {}
 }
 
-dp_conquer_state = {
+REPLACE_OR_CREATE:dp_conquer_state = {
 	war_goal = conquer_state
 	
 	texture = "gfx/interface/icons/war_goals/conquer_state.dds"
@@ -106,7 +106,7 @@ dp_conquer_state = {
 	on_war_end = {}
 }
 
-dp_return_state = {
+REPLACE_OR_CREATE:dp_return_state = {
 	requires_interest_marker = no
 
 	war_goal = return_state
@@ -136,7 +136,7 @@ dp_return_state = {
 	on_war_end = {}
 }
 
-dp_liberate_subject = {
+REPLACE_OR_CREATE:dp_liberate_subject = {
 	war_goal = liberate_subject
 
 	texture = "gfx/interface/icons/war_goals/liberate_subject.dds"
@@ -163,7 +163,7 @@ dp_liberate_subject = {
 	on_war_end = {}
 }
 
-dp_liberate_country = {
+REPLACE_OR_CREATE:dp_liberate_country = {
 	war_goal = liberate_country
 
 	texture = "gfx/interface/icons/war_goals/liberate_country.dds"
@@ -185,7 +185,7 @@ dp_liberate_country = {
 	on_war_end = {}
 }
 
-dp_take_treaty_port = {
+REPLACE_OR_CREATE:dp_take_treaty_port = {
 	
 	war_goal = take_treaty_port
 	
@@ -212,7 +212,7 @@ dp_take_treaty_port = {
 	on_war_end = {}
 }
 
-dp_make_tributary = {	
+REPLACE_OR_CREATE:dp_make_tributary = {
 	war_goal = make_tributary
 	
 	texture = "gfx/interface/icons/war_goals/make_tributary.dds"
@@ -231,7 +231,7 @@ dp_make_tributary = {
 	on_war_end = {}
 }
 
-dp_make_protectorate = {
+REPLACE_OR_CREATE:dp_make_protectorate = {
 	war_goal = make_protectorate
 	
 	texture = "gfx/interface/icons/war_goals/make_protectorate.dds"
@@ -250,7 +250,7 @@ dp_make_protectorate = {
 	on_war_end = {}
 }
 
-dp_transfer_subject = {
+REPLACE_OR_CREATE:dp_transfer_subject = {
 	war_goal = transfer_subject
 	
 	texture = "gfx/interface/icons/war_goals/transfer_subject.dds"
@@ -277,14 +277,15 @@ dp_transfer_subject = {
 	on_war_end = {}
 }
 
-dp_annex_subject = {
+REPLACE_OR_CREATE:dp_annex_subject = {
 	war_goal = annex_country
-	
+
 	texture = "gfx/interface/icons/war_goals/annex_country.dds"
 	confirmation_sound = "event:/SFX/UI/SubjectInteractions/subject_button_small_annex"
 	possible = {
 		trigger_if = {
 			limit = {
+				c:BIC ?= this
 				is_at_war = no
 				NOT = { has_variable = doctrine_of_lapse_cooldown }
 				NOT = { has_variable = doctrine_of_lapse_ended }
@@ -300,6 +301,13 @@ dp_annex_subject = {
 				always = no
 			}
 		}
+		trigger_if = {
+			limit = {
+				c:RUS ?= this
+				c:POL ?= scope:target_country
+			}
+			NOT = { has_journal_entry = je_congress_poland }
+		}
 
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
@@ -311,25 +319,37 @@ dp_annex_subject = {
 				has_diplomatic_pact = { who = root type = colony }
 				has_diplomatic_pact = { who = root type = puppet }
 				has_diplomatic_pact = { who = root type = vassal }
+				has_diplomatic_pact = { who = root type = crown_land }
 			}
 		}
 		NAND = {
-			has_journal_entry = je_peru_bolivia
+			is_involved_in_journal_entry = je_peru_bolivia
 			scope:target_country = {
 				OR = {
 					country_has_primary_culture = cu:quechua
 					country_has_primary_culture = cu:south_andean
 				}
 			}
-		}			
+		}
+		NAND = {
+			is_involved_in_journal_entry = je_ryukyu_rivalry
+			scope:target_country = {
+				c:RYU ?= this
+			}
+		}
+		NAND = {
+			c:JAP ?= this
+			has_law_or_variant = law_type:law_serfdom # Proxy for feudalism
+		}
 	}
-	
+
 	ai_acceptance_max = 75
 
 	on_weekly_pulse = {}
-	
+
 	on_war_begins = {
 		scope:initiator = {
+			save_temporary_scope_as = annexing_overlord
 			every_direct_subject = {
 				limit = {
 					NOT = { this = scope:target_country }
@@ -337,8 +357,9 @@ dp_annex_subject = {
 				add_liberty_desire = annex_subject_base_liberty_desire_change
 				add_modifier = {
 					name = modifier_has_annexed_another_subject
-					months = 60
+					months = annex_subject_liberty_desire_modifier_months
 					is_decaying = no
+					multiplier = annex_subject_liberty_desire_weekly_change
 				}
 			}
 		}
@@ -347,21 +368,23 @@ dp_annex_subject = {
 	on_war_end = {}
 
 	on_demand_accepted = {
+		save_temporary_scope_as = annexing_overlord
 		every_direct_subject = {
 			limit = {
 				NOT = { this = scope:target_country }
 			}
-			add_liberty_desire = 25
+			add_liberty_desire = annex_subject_base_liberty_desire_change
 			add_modifier = {
 				name = modifier_has_annexed_another_subject
-				months = 60
+				months = annex_subject_liberty_desire_modifier_months
 				is_decaying = no
+				multiplier = annex_subject_liberty_desire_weekly_change
 			}
 		}
 	}
 }
 
-dp_revolution = {
+REPLACE_OR_CREATE:dp_revolution = {
 	requires_interest_marker = no
 	enable_switch_sides = yes
 	allow_negotiated_peace = no
@@ -419,7 +442,7 @@ dp_revolution = {
 	on_war_end = {}
 }
 
-dp_secession = {
+REPLACE_OR_CREATE:dp_secession = {
 	requires_interest_marker = no
 	initiator_can_add_war_goals = no
 	target_can_add_war_goals = no
@@ -464,7 +487,7 @@ dp_secession = {
 	on_war_end = {}
 }
 
-dp_contain_threat = {
+REPLACE_OR_CREATE:dp_contain_threat = {
 	requires_interest_marker = no
 	initiator_can_add_war_goals = no
 	target_can_add_war_goals = yes
@@ -511,7 +534,7 @@ dp_contain_threat = {
 	on_war_end = {}
 }
 
-dp_taiping_rebellion = {
+REPLACE_OR_CREATE:dp_taiping_rebellion = {
 	war_goal = annex_country
 	mirror_war_goal = yes
 	add_infamy_for_starting_initiator_wargoals = no
@@ -555,7 +578,7 @@ dp_taiping_rebellion = {
 	on_war_end = {}
 }
 
-dp_join_power_bloc = {
+REPLACE_OR_CREATE:dp_join_power_bloc = {
 	war_goal = join_power_bloc
 	texture = "gfx/interface/icons/war_goals/join_power_bloc.dds"
 	
@@ -582,7 +605,7 @@ dp_join_power_bloc = {
 	on_war_end = {}
 }
 
-dp_force_nationalization = {
+REPLACE_OR_CREATE:dp_force_nationalization = {
 	requires_interest_marker = no
 
 	war_goal = force_nationalization
@@ -608,7 +631,7 @@ dp_force_nationalization = {
 	on_war_end = {}
 }
 
-dp_give_foreign_investment_rights = {
+REPLACE_OR_CREATE:dp_give_foreign_investment_rights = {
 	war_goal = foreign_investment_rights
 	
 	requires_interest_marker = yes
@@ -635,7 +658,7 @@ dp_give_foreign_investment_rights = {
 	on_war_end = {}
 }
 
-dp_humiliation = {
+REPLACE_OR_CREATE:dp_humiliation = {
 	war_goal = humiliation
 	
 	texture = "gfx/interface/icons/war_goals/humiliation.dds"
@@ -652,7 +675,7 @@ dp_humiliation = {
 	on_war_end = {}
 }
 
-dp_annex_war = {
+REPLACE_OR_CREATE:dp_annex_war = {
 	war_goal = annex_country
 
 	texture = "gfx/interface/icons/war_goals/annex_country.dds"

@@ -1,4 +1,4 @@
-country_bpm_can_not_promise_laws_bool = { # If true, you can not sway IGs with law promises
+﻿country_bpm_can_not_promise_laws_bool = { # If true, you can not sway IGs with law promises
 	decimals=1
 	color=bad
 	boolean=yes
@@ -729,4 +729,22 @@ country_hpx_liberal_movement_support_add = {
 	decimals=0
 	percent=yes
 	color=good
+}
+
+# Consciousness
+
+country_labor_consciousness_change_add = {
+	decimals=2
+	color=good
+}
+
+country_liberal_consciousness_change_add = {
+	decimals=2
+	color=good
+}
+
+country_bpm_labor_consciousness_target_mult = {
+	decimals = 0
+	percent = yes
+	color = good
 }

@@ -5,6 +5,9 @@
     bpm_setup_party_establishment_subp = { PARTY = far_right }
     bpm_setup_party_establishment_subp = { PARTY = leftwing }
     bpm_setup_party_establishment_subp = { PARTY = rightwing }  
+    bpm_setup_party_establishment_subp = { PARTY = democrat }
+    bpm_setup_party_establishment_subp = { PARTY = republican }
+    bpm_setup_party_establishment_subp = { PARTY = progressive }
 }
 
 bpm_trend_party_establishment = {
@@ -14,6 +17,9 @@ bpm_trend_party_establishment = {
     bpm_trend_party_establishment_subp = { PARTY = far_right }
     bpm_trend_party_establishment_subp = { PARTY = leftwing }
     bpm_trend_party_establishment_subp = { PARTY = rightwing }  
+    bpm_trend_party_establishment_subp = { PARTY = democrat }
+    bpm_trend_party_establishment_subp = { PARTY = republican }
+    bpm_trend_party_establishment_subp = { PARTY = progressive }
 }
 
 bpm_momentum_party_establishment = {
@@ -24,6 +30,9 @@ bpm_momentum_party_establishment = {
     bpm_momentum_party_establishment_subp = { PARTY = far_right }
     bpm_momentum_party_establishment_subp = { PARTY = leftwing }
     bpm_momentum_party_establishment_subp = { PARTY = rightwing }
+    bpm_momentum_party_establishment_subp = { PARTY = democrat }
+    bpm_momentum_party_establishment_subp = { PARTY = republican }
+    bpm_momentum_party_establishment_subp = { PARTY = progressive }
 }
 
 

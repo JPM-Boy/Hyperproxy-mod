@@ -1,107 +1,107 @@
 ﻿POWER_BLOCS = {
-	c:USA = {
-		create_power_bloc = {
-			name = NATO
-			map_color = { 38  84  154 }
+    c:USA = {
+        create_power_bloc = {
+            name = NATO
+            map_color = { 38  84  154 }
 
-			founding_date = 1949.4.18
-			identity = identity_military_treaty_organization
-			principle = principle_defensive_cooperation_3
+            founding_date = 1949.4.18
+            identity = identity_military_treaty_organization
+            principle = principle_defensive_cooperation_3
 
-			# subjects are automatically part of the bloc
-			member = c:CAN
-			member = c:CSC
-		}
-	}
-	c:GBR = {
-		create_power_bloc = {
-			name = EUROPEAN_DEFENCE_ORGANISATION
-			map_color = { 151 99 255 }
+            # subjects are automatically part of the bloc
+            member = c:CAN
+            member = c:CSC
+        }
+    }
+    c:GBR = {
+        create_power_bloc = {
+            name = EUROPEAN_DEFENCE_ORGANISATION
+            map_color = { 151 99 255 }
 
-			founding_date = 1968.4.18
-			identity = identity_military_treaty_organization
-			principle = principle_defensive_cooperation_3
+            founding_date = 1968.4.18
+            identity = identity_military_treaty_organization
+            principle = principle_defensive_cooperation_3
 
-			member = c:NOR
-			member = c:DEN
-			member = c:WGE
-			member = c:NET
-			member = c:BEL
-			member = c:ITA
-			member = c:SPA
-			member = c:BRI
-			member = c:LIE
-			member = c:CAT
-			member = c:BAV
-			member = c:ICL
-			member = c:OCC
-			member = c:LUX
-
-
-
-		}
-	}
-	c:RUS ?= {
-		create_power_bloc = {
-			name = WARSAW_PACT
-
-			map_color = { 164 35 65 }
-
-			founding_date = 1955.5.14
-
-			identity = identity_ideological_union
-			principle = principle_ideological_truth_1
-
-			member = c:POL
-			member = c:CZH
-			member = c:EGE
-			member = c:AUS
-			member = c:VEN
-			member = c:HUN
-			member = c:WAL
-			member = c:BUL
-			member = c:GRE
-			member = c:ALB
-			member = c:MGL
-			member = c:COR
+            member = c:NOR
+            member = c:DEN
+            member = c:WGE
+            member = c:NET
+            member = c:BEL
+            member = c:ITA
+            member = c:SPA
+            member = c:BRI
+            member = c:LIE
+            member = c:CAT
+            member = c:BAV
+            member = c:ICL
+            member = c:OCC
+            member = c:LUX
 
 
-		}
-	} 
-	c:EGY ?= {
-		create_power_bloc = {
-			name = ARAB_UNION
 
-			map_color = { 160 220 90 }
+        }
+    }
+    c:RUS ?= {
+        create_power_bloc = {
+            name = WARSAW_PACT
 
-			founding_date = 1958.2.1
+            map_color = { 164 35 65 }
 
-			identity = identity_ideological_union
-			principle = principle_creative_legislature_1
-			member = c:ARA
-			member = c:TRI
-			member = c:IRQ
+            founding_date = 1955.5.14
 
-		}
-	}
-	c:SAF ?= {
-		create_power_bloc = {
-			name = BOER_UNION
+            identity = identity_ideological_union
+            principle = principle_ideological_truth_1
 
-			map_color = { 255 140 0 }
+            member = c:POL
+            member = c:CZH
+            member = c:EGE
+            member = c:AUS
+            member = c:VEN
+            member = c:HUN
+            member = c:WAL
+            member = c:BUL
+            member = c:GRE
+            member = c:ALB
+            member = c:MGL
+            member = c:COR
 
-			founding_date = 1961.5.31
 
-			identity = identity_sovereign_empire
-			principle = principle_exploit_members_1
+        }
+    }
+    c:EGY ?= {
+        create_power_bloc = {
+            name = ARAB_UNION
 
-			member = c:MNC
-			member = c:MTB
-			member = c:TSW
-			member = c:TRN
-			member = c:ZUL
+            map_color = { 160 220 90 }
 
-		}
-	}
+            founding_date = 1958.2.1
+
+            identity = identity_ideological_union
+            principle = principle_creative_legislature_1
+            member = c:ARA
+            member = c:TRI
+            member = c:IRQ
+
+        }
+    }
+    c:SAF ?= {
+        create_power_bloc = {
+            name = BOER_UNION
+
+            map_color = { 255 140 0 }
+
+            founding_date = 1961.5.31
+
+            identity = identity_sovereign_empire
+            principle = principle_exploit_members_1
+
+            member = c:MNC
+            member = c:MTB
+            member = c:TSW
+            member = c:TRN
+            member = c:ZUL
+
+        }
+    }
 
 }

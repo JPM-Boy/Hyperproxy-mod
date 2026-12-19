@@ -1,0 +1,12 @@
+﻿bpm_on_election_campaign_end_effect = {
+	bpm_remove_political_stability_small = yes
+	bpm_reset_hog = yes
+	bpm_initialize_government_mandate = yes
+	bpm_reload_government_mandate = yes
+
+	set_variable = bpm_has_election_results
+	set_variable = {
+		name = polhook_main_reload
+		days = 1
+	}
+}

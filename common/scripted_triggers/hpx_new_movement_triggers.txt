@@ -11,34 +11,34 @@ hpx_interest_group_is_activated_liberal = {
 	hpx_has_movement_interaction = { int = hpx_liberal_split }
 }
 hpx_interest_group_is_activated_academia = {
-	hpx_has_movement_interaction = { int = hpx_liberal_split }
+	hpx_has_movement_interaction = { int = hpx_academia_split }
 }
 hpx_interest_group_is_activated_reformist_communist = {
-	hpx_has_movement_interaction = { int = hpx_communist_split }
+	hpx_has_movement_interaction = { int = hpx_revisionist_split }
 }
 hpx_interest_group_is_activated_anarchist = {
-	hpx_has_movement_interaction = { int = hpx_counterculture_split }
+	hpx_has_movement_interaction = { int = hpx_anarchist_split }
 }
 hpx_interest_group_is_activated_new_leftism = {
-	hpx_has_movement_interaction = { int = hpx_counterculture_split }
+	hpx_has_movement_interaction = { int = hpx_new_left_split }
 }
 hpx_interest_group_is_activated_security = {
-	hpx_has_movement_interaction = { int = hpx_militar_modernizer }
+	hpx_has_movement_interaction = { int = hpx_security_split }
 }
 hpx_interest_group_is_activated_trade_unions = {
-	hpx_has_movement_interaction = { int = hpx_capital_modernizer }
+	hpx_has_movement_interaction = { int = hpx_trade_union_split }
 }
 hpx_interest_group_is_activated_industrialists = {
-	hpx_has_movement_interaction = { int = hpx_capital_modernizer }
+	hpx_has_movement_interaction = { int = hpx_industrial_split }
 }
 hpx_interest_group_is_activated_ecologist = {
-	hpx_has_movement_interaction = { int = hpx_environmental_mov }
+	hpx_has_movement_interaction = { int = hpx_environmental_split }
 }
 hpx_interest_group_is_activated_neoliberal = {
-	hpx_has_movement_interaction = { int = hpx_neoliberal_mov }
+	hpx_has_movement_interaction = { int = hpx_neoliberal_split }
 }
 hpx_interest_group_is_activated_neocon = {
-	hpx_has_movement_interaction = { int = hpx_neoliberal_mov }
+	hpx_has_movement_interaction = { int = hpx_neocon_split }
 }
 
 
@@ -61,7 +61,7 @@ hpx_interest_group_is_activated = {
 			}
 			custom_tooltip = {
 				text = "BPM_IS_RULER_IG"
-				owner.ruler.interest_group = this
+				owner.ruler.interest_group ?= this
 			}
 		}
 	}

@@ -82,8 +82,8 @@ european_unification = {
             save_scope_as = euro_law
         }
     } else_if = {
-        limit = {c:EURO = {has_law = law_type:law_republic}}
-        law_type:law_republic = {
+        limit = {c:EURO = {has_law = law_type:law_presidential_republic}}
+        law_type:law_presidential_republic = {
             save_scope_as = euro_law
         }
     } else_if = {
@@ -92,7 +92,7 @@ european_unification = {
             save_scope_as = euro_law
         }
     } else = {
-        law_type:law_republic = {
+        law_type:law_parliamentary_republic = {
             save_scope_as = euro_law
         }
     }

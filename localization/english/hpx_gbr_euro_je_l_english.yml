@@ -17,8 +17,8 @@ hpx_EU_event.1.f: "Article 1 (ex Article A)\n\nBy this Treaty, the HIGH CONTRACT
 hpx_EU_event.1.a: "Long live the European Union!"
 
 french_english_progress_bar_name: "Internal Influence in the Anglo-French Union"
-french_english_progress_bar_britain_desc: "#O [ROOT.Var('french_progress').GetValue] - French Influence"
-french_english_progress_bar_france_desc: "#blue British Influence - [ROOT.Var('anglo_progress').GetValue]"
+french_english_progress_bar_britain_desc: "#O [ROOT.Var('hpx_french_progress').GetValue] - French Influence"
+french_english_progress_bar_france_desc: "#blue British Influence - [ROOT.Var('hpx_anglo_progress').GetValue]"
 
 je_hpx_anglo_french_influence: "Dual Influence in the Union"
 je_hpx_anglo_french_influence_reason: "The Anglo-French Union, established on 1953 created a third superpower to the world. Competing with both the Soviet Union and the United States.\n\nIt is divided in two parts, the #O French Republican State#! and the #blue British Monarchist State#!.\n\n#b Levels of Influence:\n#blue British Influence#!#!\n+50 Influence: The Capital becomes London\n+75 Influence: The Anglo-French Union becomes a Monarchy\n+100 Influence:The French State declares Independence\n\n#b #O French Influence#!#!\n+50 Influence: The Capital becomes Paris\n+75 Influence: The Anglo-French Union becomes a Republic\n+100 Influence: The British State declares Independence"

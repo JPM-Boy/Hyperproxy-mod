@@ -3,8 +3,8 @@ types politics_panel_types
 	type bpm_repeatable_active_law = vbox {
 		layoutpolicy_horizontal = preferred
 		layoutpolicy_vertical = expanding
-		onmousehierarchyenter = "[PdxGuiWidget.FindChild('approval_info').TriggerAnimation('show')]"
-		onmousehierarchyleave = "[PdxGuiWidget.FindChild('approval_info').TriggerAnimation('hide')]"
+		#onmousehierarchyenter = "[PdxGuiWidget.FindChild('approval_info').TriggerAnimation('show')]"
+		#onmousehierarchyleave = "[PdxGuiWidget.FindChild('approval_info').TriggerAnimation('hide')]"
 		using = tooltip_ws
 		tooltip = "DATA_LAW_NAME_TOOLTIP_CONDENSED"
 
@@ -17,13 +17,13 @@ types politics_panel_types
 			layoutpolicy_vertical = fixed
 			size = { 0 75 }
 
-			onmousehierarchyenter = "[PdxGuiWidget.FindChild('approval_info').TriggerAnimation('show')]"
-			onmousehierarchyleave = "[PdxGuiWidget.FindChild('approval_info').TriggerAnimation('hide')]"
+			#onmousehierarchyenter = "[PdxGuiWidget.FindChild('approval_info').TriggerAnimation('show')]"
+			#onmousehierarchyleave = "[PdxGuiWidget.FindChild('approval_info').TriggerAnimation('hide')]"
 
 			button = {
 				using = default_button
 				size = { 100% 100% }
-				onclick = "[InformationPanelBar.OpenChangeLaw(Law.AccessSelf)]"
+				onclick = "[InformationPanelBar.OpenChangeLaw(Law.GetGroup)]"
 			}
 
 			hbox = {
@@ -289,7 +289,7 @@ types politics_panel_types
 
 			textbox = {
 				block "header" {
-					text = "Foundation"
+					text = "FOUNDATION_LAWS"
 				}
 				size = { 100% 100% }
 				align = center|nobaseline
@@ -368,20 +368,18 @@ types politics_panel_types
 		visible = "[Law.IsBeingEnacted]"
 		size = { 0 200 }
 		
-		state = {
-			name = _show
-			next = show2
-			duration = 0
-			alpha = 0
-			size = { 0 0 }
-		}
-		state = {
-			name = show2
-			duration = 0.5
-			using = Animation_Curve_Default
-			alpha = 1
-			size = { 0 200 }
-		}
+		# state = {
+		# 	name = _show
+		# 	alpha = 1
+		# 	duration = 0.3
+		# }
+
+		# state = {
+		# 	name = _hide
+		# 	alpha = 0
+		# 	duration = 0.3
+		# }
+
 		
 		vbox = {
 			layoutpolicy_horizontal = expanding
@@ -632,6 +630,8 @@ types politics_panel_types
 								value = "[GetPlayer.MakeScope.ScriptValue('bpm_law_enactment_yea_votes_cached_value')]"
 								min = 0
 								max = 1
+							}
+							blockoverride "progress_icon" {
 							}
 						}
 						textbox = {

@@ -1,4 +1,4 @@
-on_half_yearly_pulse_country = {
+﻿on_half_yearly_pulse_country = {
     on_actions = {
         bpm_reload_cabinet
         bpm_reload_cabinet_pool
@@ -46,7 +46,7 @@ on_election_campaign_end = {
 
 on_character_death = {
     on_actions = {
-        bpm_reload_hog_chr
+        bpm_update_chars
     }
 }
 
@@ -54,35 +54,17 @@ on_monthly_pulse_country = {
     on_actions = {
         bpm_reload_cabinet_picks_expectations
         bpm_reload_urban_collectivization_modifier
-        bpm_reload_cab_maxinvestment_from_skills
     }
 }
 
-on_monthly_pulse_character = {
-    on_actions = {
-        bpm_send_to_void_if_not_anchored_oa
-    }
-}
-
-bpm_reload_hog_chr = {
+bpm_update_chars = {
     effect = {
-        if = {
-            limit = {
-                owner.var:bpm_headofgov ?= THIS
-            }
-            owner = {
-                set_variable = BPMTEST
-                remove_variable = bpm_headofgov
-                if = {
-                    limit = {
-                        NOR = {
-                            has_law = law_type:law_advisory_body
-                            has_law = law_type:law_answers_to_legislature
-                        }
-                    }
-                    bpm_choose_hog = yes
-                }
-            }
+        owner = {
+            bpm_auto_cabinet_appoint = yes
+            bpm_choose_hog = yes
+            bpm_choose_regent = yes
+            bpm_choose_acting_hog = yes
+            bpm_update_hog_heir = yes
         }
     }
 }
@@ -102,17 +84,6 @@ bpm_reload_urban_collectivization_modifier = {
     }
 }
 
-bpm_reload_cab_maxinvestment_from_skills = {
-    effect = {
-        if = {
-            limit = {
-                has_variable = bpm_has_cabinet
-            }
-            bpm_reload_cabinet_max_level_from_skill = yes
-        }
-    }
-}
-
 bpm_reload_cabpool = {
     effect = {
         if = {
@@ -127,18 +98,6 @@ bpm_reload_cabpool = {
         set_variable = {
             name = bpm_recent_election
             days = 90
-        }
-    }
-}
-
-bpm_send_to_void_if_not_anchored_oa = {
-    effect = {
-        if = {
-            limit = {
-                has_variable = bpm_send_to_void_if_not_anchored
-                NOT = { bpm_character_is_anchored = yes }
-            }
-            place_character_in_void = 10000
         }
     }
 }

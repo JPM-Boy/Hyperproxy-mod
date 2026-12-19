@@ -1,4 +1,4 @@
-bpm_cabinet_character_pool_ig_weight = {
+﻿bpm_cabinet_character_pool_ig_weight = {
     value = 0 
     if = {
         limit = {
@@ -42,7 +42,7 @@ bpm_cabinet_character_pool_direct = {
                     any_in_list = {
                         variable = bpm_CAB_char_select_pool
                         count > 2
-                        interest_group = prev
+                        interest_group = root
                     }
                 }
             }
@@ -106,7 +106,7 @@ bpm_cabinet_character_pool_legis = {
     }
     if = {
         limit = {
-            owner = { has_law = law_type:law_hereditary_bureaucrats }
+            owner = { has_law_or_variant = law_type:law_hereditary_bureaucrats }
         }
         if = { 
             limit = {
@@ -122,7 +122,7 @@ bpm_cabinet_character_pool_legis = {
     # IG weight 
     if = {
         limit = {
-            country_has_voting_franchise = yes
+            owner = { country_has_voting_franchise = yes }
         }
         multiply = party.bpm_party_clout
     }

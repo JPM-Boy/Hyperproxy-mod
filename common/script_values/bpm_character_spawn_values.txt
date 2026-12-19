@@ -39,7 +39,7 @@ bpm_female_character_spawn_chance = {
 	if = {
 		limit = {
 			owner = {
-				has_law = law_type:law_womens_suffrage
+				has_law_or_variant = law_type:law_womens_suffrage
 			}
 
 		}
@@ -51,10 +51,22 @@ bpm_female_character_spawn_chance = {
 	if = {
 		limit = {
 			owner = {
-				has_law = law_type:law_womens_suffrage
+				has_law_or_variant = law_type:law_womens_suffrage
 			}
 			bpm_ig_is_sexist = no
 			bpm_ig_is_institutional = no
+		}
+		add = {
+			value = 0.1
+		}
+	}
+
+	if = {
+		limit = {
+			owner = {
+				has_law = law_type:law_womens_suffrage_upgraded # Feminism Won
+			}
+
 		}
 		add = {
 			value = 0.1
@@ -70,8 +82,13 @@ bpm_female_commander_spawn_chance = {
 	if = {
 		limit = {
 			owner = {
-				has_law = law_type:law_womens_suffrage
-				has_law = law_type:law_elected_officers
+				OR = {
+					AND = {
+						has_law = law_type:law_womens_suffrage
+						has_law = law_type:law_elected_officers
+					}
+					has_law = law_type:law_womens_suffrage_upgraded
+				}
 			}
 			bpm_ig_is_sexist = no
 		}
@@ -81,11 +98,21 @@ bpm_female_commander_spawn_chance = {
 	}
 }
 
-# A factor to consider the officer based on laws
-bpm_commander_assignment_from_laws_factor = {
+bpm_commander_weight = {
 	value = 1.0
 
-	# Noble officers  
+	# Only samurai can be officers
+	if = {
+		limit = {
+			owner = {
+				has_law = law_type:law_warrior_caste
+			}
+			NOT = { is_interest_group_type = ig_armed_forces }
+		}
+		multiply = 0
+	}
+
+	# Noble officers
 	if = {
 		limit = {
 			owner = {
@@ -160,6 +187,11 @@ bpm_commander_assignment_from_laws_factor = {
 		}
 		multiply = 0.05
 	}
+
+	if = {
+		limit = {hpx_interest_group_is_activated = no}
+		multiply = 0
+	}
 }
 
 bpm_base_agitator_weight = {
@@ -171,26 +203,23 @@ bpm_base_agitator_weight = {
 			bpm_ig_is_institutional = yes
 			NOT = { is_interest_group_type = ig_trade_unions }
 		}
-		multiply = {
-			value = -1.0
-		}
+		multiply = 0.1
 	}
 	# Agitators tend to show up more often for radical opposition
 	if = {
 		limit = {
 			bpm_ig_is_radical_opposition = yes
 		}
-		multiply = {
-			value = 2.0
-		}
+		multiply = 2
 	}
 	# Agitators will never be part of a marginalized IG
 	if = {
 		limit = {
-			bpm_ig_is_marginal = yes
+			OR = {
+				bpm_ig_is_marginal = yes
+				hpx_interest_group_is_activated = no
+			}
 		}
-		multiply = {
-			value = 0.0
-		}
+		multiply = 0
 	}
 }

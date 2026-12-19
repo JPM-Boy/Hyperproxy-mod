@@ -1,0 +1,278 @@
+# You can ignore the `bpm_faction_cusloc` custom loc unless you add a new movement, it won't matter
+# If you want to add a custom loc for a new movement, you can add it here just like any custom localization
+# However note that you can't just localize the key you put, instead you should localize `key` + `_name`
+# As well as `key` + `_singificant` and `key` + `_leading` for the historically significant and leading faction tooltips
+# You can see examples in BPM_movement_splits_l_english.yml
+
+bpm_faction_cusloc = {
+	type = political_movement
+	random_valid = no
+
+	text = {
+		trigger = {
+			is_political_movement_type = hpx_movement_environmental
+		}
+		localization_key = hpx_movement_environmental_faction
+	}
+
+	text = {
+		trigger = {
+			is_political_movement_type = hpx_movement_neoliberal
+		}
+		localization_key = hpx_movement_neoliberal_faction
+	}
+
+	text = {
+		trigger = {
+			is_political_movement_type = hpx_movement_capital_modernizer
+		}
+		localization_key = hpx_movement_capital_modernizer_faction
+	}
+
+	text = {
+		trigger = {
+			is_political_movement_type = hpx_movement_counterculture
+		}
+		localization_key = hpx_movement_counterculture_faction
+	}
+
+	text = {
+		trigger = {
+			is_political_movement_type = hpx_movement_communist
+		}
+		localization_key = hpx_movement_communist_faction
+	}
+
+	text = {
+		trigger = {
+			is_political_movement_type = hpx_movement_liberal
+		}
+		localization_key = hpx_movement_liberal_faction
+	}
+
+	text = {
+		trigger = {
+			is_political_movement_type = movement_cultural_majority
+		}
+		localization_key = bpm_cultural_majority_movement_faction
+	}
+
+	text = {
+		trigger = {
+			is_political_movement_type = movement_religious_majority
+		}
+		localization_key = bpm_religious_majority_movement_faction
+	}
+
+	text = {
+		trigger = {
+			is_political_movement_type = hpx_movement_military_modernizer
+		}
+		localization_key = hpx_movement_military_modernizer_faction
+	}
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = bpm_nothing
+	}
+}
+hpx_movement_neoliberal_faction = {
+	type = interest_group
+	random_valid = no
+
+	text = {
+		trigger = {
+			OR = {
+				is_interest_group_type = ig_cons
+				is_interest_group_type = ig_reactionary
+			}
+		}
+		localization_key = hpx_movement_neoliberal_faction_neoliberal
+	}
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = hpx_movement_neoliberal_faction_default
+	}
+}
+hpx_movement_environmental_faction = {
+	type = interest_group
+	random_valid = no
+
+	text = {
+		trigger = {
+			OR = {
+				is_interest_group_type = ig_rural_folk
+			}
+		}
+		localization_key = hpx_movement_environmental_faction_rural_folk
+	}
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = hpx_movement_environmental_faction_default
+	}
+}
+hpx_movement_capital_modernizer_faction = {
+	type = interest_group
+	random_valid = no
+
+	text = {
+		trigger = {
+			OR = {
+				is_interest_group_type = ig_intelligentsia
+			}
+		}
+		localization_key = hpx_movement_capital_modernizer_faction_intelligentsia
+	}
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = hpx_movement_capital_modernizer_faction_default
+	}
+}
+
+hpx_movement_military_modernizer_faction = {
+	type = interest_group
+	random_valid = no
+
+	text = {
+		trigger = {
+			OR = {
+				is_interest_group_type = ig_armed_forces
+			}
+		}
+		localization_key = hpx_movement_military_modernizer_faction_armed_forces
+	}
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = hpx_movement_military_modernizer_faction_default
+	}
+}
+
+hpx_movement_counterculture_faction = {
+	type = interest_group
+	random_valid = no
+
+	text = {
+		trigger = {
+			OR = {
+				is_interest_group_type = ig_socdem
+			}
+		}
+		localization_key = hpx_movement_counterculture_faction_socdem
+	}
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = hpx_movement_counterculture_faction_default
+	}
+}
+
+hpx_movement_communist_faction = {
+	type = interest_group
+	random_valid = no
+
+	text = {
+		trigger = {
+			OR = {
+				is_interest_group_type = ig_orthodox_communist
+			}
+		}
+		localization_key = hpx_movement_communist_faction_communist
+	}
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = hpx_movement_communist_faction_default
+	}
+}
+
+hpx_movement_liberal_faction = {
+	type = interest_group
+	random_valid = no
+
+	text = {
+		trigger = {
+			OR = {
+				is_interest_group_type = ig_liberal
+			}
+		}
+		localization_key = hpx_movement_liberal_faction_orthodox
+	}
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = hpx_movement_liberal_faction_default
+	}
+}
+
+bpm_cultural_majority_movement_faction = {
+	type = interest_group
+	random_valid = no
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = bpm_cultural_majority_movement_faction_default
+	}
+}
+
+bpm_religious_majority_movement_faction = {
+	type = interest_group
+	random_valid = no
+
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = bpm_religious_majority_movement_faction_default
+	}
+
+	text = {
+		trigger = {
+			is_interest_group_type = ig_devout
+		}
+		localization_key = bpm_religious_majority_movement_faction_church
+	}
+}
+
+
+bpm_nothing = {
+	text = {
+		trigger = {
+			always = no
+		}
+		fallback = yes
+		localization_key = bpm_nothing
+	}
+
+}

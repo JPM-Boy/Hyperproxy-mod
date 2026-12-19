@@ -5,7 +5,7 @@ hpx_GBR_event.1 = {# Dissolution
 	placement = root
 
 	event_image = { texture = "gfx/event_pictures/mitterand.dds" }
-	gui_window = superevent
+	#gui_window = superevent
 	is_popup = yes
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/political_extremism"
@@ -18,6 +18,14 @@ hpx_GBR_event.1 = {# Dissolution
 	option = {
 		name = hpx_GBR_event.1.a
 		default_option = yes
+		add_to_global_variable_list = {
+			name = eu_memberlist
+			target = c:FRA
+		}
+		add_to_global_variable_list = {
+			name = eu_memberlist
+			target = c:GBR
+		}
 	}
 }
 
@@ -37,11 +45,11 @@ hpx_GBR_event.2 = {
 	option = {
 		name = hpx_GBR_event.2.a
 		change_variable = {
-			name = anglo_progress
+			name = hpx_anglo_progress
 			add = 10
 		}
 		change_variable = {
-			name = french_progress
+			name = hpx_french_progress
 			add = -10
 		}
 		refresh_anglo_french = yes
@@ -50,11 +58,11 @@ hpx_GBR_event.2 = {
 	option = {
 		name = hpx_GBR_event.2.b
 		change_variable = {
-			name = french_progress
+			name = hpx_french_progress
 			add = 10
 		}
 		change_variable = {
-			name = anglo_progress
+			name = hpx_anglo_progress
 			add = -10
 		}
 		refresh_anglo_french = yes
@@ -78,11 +86,11 @@ hpx_GBR_event.3 = {
 	option = {
 		name = hpx_GBR_event.3.a
 		change_variable = {
-			name = anglo_progress
+			name = hpx_anglo_progress
 			add = 10
 		}
 		change_variable = {
-			name = french_progress
+			name = hpx_french_progress
 			add = -10
 		}
 		refresh_anglo_french = yes
@@ -91,11 +99,11 @@ hpx_GBR_event.3 = {
 	option = {
 		name = hpx_GBR_event.3.b
 		change_variable = {
-			name = french_progress
+			name = hpx_french_progress
 			add = 10
 		}
 		change_variable = {
-			name = anglo_progress
+			name = hpx_anglo_progress
 			add = -10
 		}
 		refresh_anglo_french = yes
@@ -119,11 +127,11 @@ hpx_GBR_event.4 = {
 	option = {
 		name = hpx_GBR_event.4.a
 		change_variable = {
-			name = anglo_progress
+			name = hpx_anglo_progress
 			add = 10
 		}
 		change_variable = {
-			name = french_progress
+			name = hpx_french_progress
 			add = -10
 		}
 		refresh_anglo_french = yes
@@ -132,11 +140,11 @@ hpx_GBR_event.4 = {
 	option = {
 		name = hpx_GBR_event.4.b
 		change_variable = {
-			name = french_progress
+			name = hpx_french_progress
 			add = 10
 		}
 		change_variable = {
-			name = anglo_progress
+			name = hpx_anglo_progress
 			add = -10
 		}
 		refresh_anglo_french = yes

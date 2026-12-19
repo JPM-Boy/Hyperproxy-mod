@@ -1,4 +1,4 @@
-# bpm_synergy_of_charset = {
+﻿# bpm_synergy_of_charset = {
 #     # we have a variable list called bpm_synergy_calculation_charset
 #     # we go through each law and check the highest opinion and lowest opinion
 #     # we then calculate the difference between the highest and lowest opinion
@@ -39,7 +39,20 @@ bpm_cab_synergy_value = {
 
     if = {
         limit = {
+            bpm_has_gov_regency = no
             ruler.interest_group ?= {
+                is_in_government = yes
+            }
+        }
+        add = {
+            desc = "BPM_CABINET_SYNERGY_FROM_HOS_IN_GOVERNMENT"
+            value = modifier:country_synergy_from_hos_in_government
+        }
+    }
+    else_if = {
+        limit = {
+            bpm_has_gov_regency = yes
+            var:bpm_regent.interest_group ?= {
                 is_in_government = yes
             }
         }
@@ -70,6 +83,148 @@ bpm_cab_char_synergy_value = {
     value = 0
 
     add = var:bpm_cab_char_synergy
+}
+
+bpm_synergy_with_executive = {
+    save_temporary_scope_as = char
+    value = 1
+    subtract = { owner = {
+        if = {
+			limit = { modifier:country_bpm_hog_veto = yes }
+			if = {
+                limit = { bpm_has_acting_hog = yes }
+                var:bpm_acting_hog ?= {
+			    	save_temporary_scope_as = ochar
+			    }
+            }
+            else = {
+                var:bpm_headofgov ?= {
+		        	save_temporary_scope_as = ochar
+		        }
+            }
+		}
+		else = {
+			if = {
+                limit = { bpm_has_gov_regency = yes }
+			    var:bpm_regent ?= {
+			    	save_temporary_scope_as = ochar
+			    }
+            }
+            else = {
+                ruler ?= {
+                    save_temporary_scope_as = ochar
+                }
+            }
+		}
+        every_law = {
+            limit = {
+                save_temporary_scope_as = bpm_law_to_check
+                NOT = { scope:ochar.bpm_character_law_stance_as_number = 0 }
+                NOT = { scope:char.bpm_character_law_stance_as_number = 0 }
+            }
+            save_temporary_scope_as = bpm_law_to_check
+            add = {
+                value = scope:char.bpm_character_law_stance_as_number_abs
+                subtract = scope:ochar.bpm_character_law_stance_as_number_abs
+                if = {
+                    limit = {
+                        scope:char.bpm_character_law_stance_as_number_abs < scope:ochar.bpm_character_law_stance_as_number_abs
+                    }
+                    multiply = -1
+                }
+                divide = 4
+            }
+        }
+        divide = bpm_synergy_of_pair_divisor
+    } }
+}
+
+bpm_synergy_with_ruler = {
+    save_temporary_scope_as = char
+    value = 1
+    subtract = { owner = {
+        if = {
+            limit = { bpm_has_gov_regency = yes }
+		    var:bpm_regent ?= {
+		    	save_temporary_scope_as = ochar
+		    }
+        }
+        else = {
+            ruler ?= {
+                save_temporary_scope_as = ochar
+            }
+        }
+        every_law = {
+            limit = {
+                save_temporary_scope_as = bpm_law_to_check
+                NOT = { scope:ochar.bpm_character_law_stance_as_number = 0 }
+                NOT = { scope:char.bpm_character_law_stance_as_number = 0 }
+            }
+            save_temporary_scope_as = bpm_law_to_check
+            add = {
+                value = scope:char.bpm_character_law_stance_as_number_abs
+                subtract = scope:ochar.bpm_character_law_stance_as_number_abs
+                if = {
+                    limit = {
+                        scope:char.bpm_character_law_stance_as_number_abs < scope:ochar.bpm_character_law_stance_as_number_abs
+                    }
+                    multiply = -1
+                }
+                divide = 4
+            }
+        }
+        divide = bpm_synergy_of_pair_divisor
+    } }
+}
+
+bpm_synergy_with_hog = {
+    save_temporary_scope_as = char
+    value = 1
+    subtract = { owner = {
+        if = {
+            limit = { bpm_has_acting_hog = yes }
+            var:bpm_acting_hog ?= {
+		    	save_temporary_scope_as = ochar
+		    }
+        }
+        else = {
+            var:bpm_headofgov ?= {
+		    	save_temporary_scope_as = ochar
+		    }
+        }
+        every_law = {
+            limit = {
+                save_temporary_scope_as = bpm_law_to_check
+                NOT = { scope:ochar.bpm_character_law_stance_as_number = 0 }
+                NOT = { scope:char.bpm_character_law_stance_as_number = 0 }
+            }
+            save_temporary_scope_as = bpm_law_to_check
+            add = {
+                value = scope:char.bpm_character_law_stance_as_number_abs
+                subtract = scope:ochar.bpm_character_law_stance_as_number_abs
+                if = {
+                    limit = {
+                        scope:char.bpm_character_law_stance_as_number_abs < scope:ochar.bpm_character_law_stance_as_number_abs
+                    }
+                    multiply = -1
+                }
+                divide = 4
+            }
+        }
+        divide = bpm_synergy_of_pair_divisor
+    } }
+}
+
+bpm_synergy_of_pair_divisor = {
+    every_law = {
+        limit = {
+            save_temporary_scope_as = bpm_law_to_check
+            NOT = { scope:ochar.bpm_character_law_stance_as_number = 0 }
+            NOT = { scope:char.bpm_character_law_stance_as_number = 0 }
+        }
+        add = 1
+    }
+    min = 1
 }
 
 bpm_synergy_of_charset_divisor = {
@@ -134,15 +289,15 @@ bpm_character_law_stance_as_number = {
         }
         add = -2
     }
-    else_if = {
-        interest_group = {
+    else = {
+        interest_group ?= {
             add = bpm_interest_group_law_stance_as_number
         }
     }
 }
 
 bpm_interest_group_law_stance_as_number = {
-        if = {
+    if = {
         limit = {
             law_stance = {
                 law = scope:bpm_law_to_check.type
@@ -179,6 +334,48 @@ bpm_interest_group_law_stance_as_number = {
         add = -2
     }
 }
+
+bpm_interest_group_law_enactment_stance_as_number = {
+    scope:ig_to_check = {
+        if = {
+            limit = {
+                law_enactment_stance = {
+                    law = prev.type
+                    value >= strongly_approve
+                }
+            }
+            add = 2
+        }
+        else_if = {
+            limit = {
+                law_enactment_stance = {
+                    law = prev.type
+                    value = approve
+                }
+            }
+            add = 1
+        }
+        else_if = {
+            limit = {
+                law_enactment_stance = {
+                    law = prev.type
+                    value = disapprove
+                }
+            }
+            add = -1
+        }
+        else_if = {
+            limit = {
+                law_enactment_stance = {
+                    law = prev.type
+                    value <= strongly_disapprove
+                }
+            }
+            add = -2
+        }
+    }
+}
+
 bpm_antagonism_cached = {
     value = var:bpm_cached_antagonism
 }

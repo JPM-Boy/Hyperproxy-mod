@@ -1,7 +1,7 @@
 ﻿namespace = single_party_state
 
 # Advance Event
-bpm_single_party.1 = { 
+single_party_state.1 = { 
 	type = country_event
 	placement = root
 

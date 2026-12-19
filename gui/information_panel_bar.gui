@@ -183,18 +183,6 @@ types information_panel_bar_types {
 
 					using = hud_shiny_effect
 				}
-				icon = {
-					texture = "gfx/interface/main_hud/sidebar_skin_bg_grey.dds"
-					size = { 50 40 }
-
-					using = hud_shiny_effect
-				}
-				icon = {
-					texture = "gfx/interface/main_hud/sidebar_skin_bg_grey.dds"
-					size = { 50 40 }
-
-					using = hud_shiny_effect
-				}
 			}
 		}
 
@@ -223,6 +211,28 @@ types information_panel_bar_types {
 						onclick = "[InformationPanelBar.OpenPanelCycleTabs('power_bloc_panel', 'default|members|modifiers')]"
 						input_action = "open_power_bloc"
 					}
+                    background = {
+                        using = default_background
+                        alpha = 0.9
+                        margin_left = 10
+                        margin_right = 50
+                        margin_top = 3
+                        margin_bottom = 3
+
+                        modify_texture = {
+                            texture = "gfx/interface/masks/fade_horizontal_center.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = alphamultiply
+                        }
+
+                        modify_texture = {
+                            texture = "gfx/interface/main_hud/sidebar_skin_bg_purple.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = overlay
+                        }
+                    }
 				}
 
 				sidebar_label_button = {
@@ -277,6 +287,29 @@ types information_panel_bar_types {
 						onclick = "[GetVariableSystem.Clear('politics_overview_exile_pool')]"
 						input_action = "open_politics"
 					}
+                    background = {
+                        using = default_background
+                        alpha = 0.9
+                        margin_left = 10
+                        margin_right = 50
+                        margin_top = 3
+                        margin_bottom = 3
+
+                        modify_texture = {
+                            texture = "gfx/interface/masks/fade_horizontal_center.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = alphamultiply
+                        }
+
+                        modify_texture = {
+                            texture = "gfx/interface/main_hud/sidebar_skin_bg_blue.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = overlay
+                        }
+                    }
+
 				}
 				sidebar_label_text = {
 					position = { -100 @politics_position }
@@ -341,6 +374,28 @@ types information_panel_bar_types {
 						onclick = "[InformationPanelBar.OpenPanelCycleTabs('budget', 'default|states|assets')]"
 						input_action = "open_budget"
 					}
+                    background = {
+                        using = default_background
+                        alpha = 0.9
+                        margin_left = 10
+                        margin_right = 50
+                        margin_top = 3
+                        margin_bottom = 3
+
+                        modify_texture = {
+                            texture = "gfx/interface/masks/fade_horizontal_center.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = alphamultiply
+                        }
+
+                        modify_texture = {
+                            texture = "gfx/interface/main_hud/sidebar_skin_bg_yellow.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = overlay
+                        }
+                    }
 				}
 				sidebar_label_text = {
 					position = { -100 @budget_position }
@@ -378,6 +433,28 @@ types information_panel_bar_types {
 						onclick = "[InformationPanelBar.OpenCompactBuildingBrowserPanelCycleFilters( GetPlayer.Self, '|is_development|is_rural|is_urban' )]"
 						input_action = "open_buildings"
 					}
+                    background = {
+                        using = default_background
+                        alpha = 0.9
+                        margin_left = 10
+                        margin_right = 50
+                        margin_top = 3
+                        margin_bottom = 3
+
+                        modify_texture = {
+                            texture = "gfx/interface/masks/fade_horizontal_center.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = alphamultiply
+                        }
+
+                        modify_texture = {
+                            texture = "gfx/interface/main_hud/sidebar_skin_bg_green.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = overlay
+                        }
+                    }
 				}
 				sidebar_label_text = {
 					position = { -100 @buildings_position }
@@ -415,6 +492,28 @@ types information_panel_bar_types {
 						onclick = "[InformationPanelBar.OpenMarketPanelCycleTabs(AccessPlayer.AccessFirstMarket.Self, 'market', 'default|world_market_trade|food_security|states')]"
 						input_action = "open_market"
 					}
+                    background = {
+                        using = default_background
+                        alpha = 0.9
+                        margin_left = 10
+                        margin_right = 50
+                        margin_top = 3
+                        margin_bottom = 3
+
+                        modify_texture = {
+                            texture = "gfx/interface/masks/fade_horizontal_center.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = alphamultiply
+                        }
+
+                        modify_texture = {
+                            texture = "gfx/interface/main_hud/sidebar_skin_bg_orange.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = overlay
+                        }
+                    }
 				}
 				sidebar_label_text = {
 					position = { -100 @trade_position }
@@ -452,6 +551,28 @@ types information_panel_bar_types {
 						onclick = "[InformationPanelBar.OpenPanelCycleTabs('military', 'army|mobilization|navy')]"
 						input_action = "open_military"
 					}
+                    background = {
+                        using = default_background
+                        alpha = 0.9
+                        margin_left = 10
+                        margin_right = 50
+                        margin_top = 3
+                        margin_bottom = 3
+
+                        modify_texture = {
+                            texture = "gfx/interface/masks/fade_horizontal_center.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = alphamultiply
+                        }
+
+                        modify_texture = {
+                            texture = "gfx/interface/main_hud/sidebar_skin_bg_red.dds"
+                            spriteType = Corneredstretched
+                            spriteborder = { 0 0 }
+                            blend_mode = overlay
+                        }
+                    }
 				}
 				sidebar_label_text = {
 					position = { -100 @military_position }
@@ -496,7 +617,7 @@ types information_panel_bar_types {
 					enabled = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
 					position = { -100 @diplomatic_position }
 					blockoverride "onclick" {
-						onclick = "[InformationPanelBar.OpenPanelCycleTabs('diplomatic_overview', 'default|subjects|release_subject|country_browser')]"
+						onclick = "[InformationPanelBar.OpenPanelCycleTabs('diplomatic_overview', 'default|subjects|release_subject|nation_formation|country_browser')]"
 						input_action = "open_diplomatic"
 					}
 				}
@@ -521,7 +642,7 @@ types information_panel_bar_types {
 						blockoverride "button_selected" {
 							visible = "[InformationPanelBar.IsPanelOpen('diplomatic_overview')]"
 						}
-						onclick = "[InformationPanelBar.OpenPanelCycleTabs('diplomatic_overview', 'default|subjects|release_subject|country_browser')]"
+						onclick = "[InformationPanelBar.OpenPanelCycleTabs('diplomatic_overview', 'default|subjects|release_subject|nation_formation|country_browser')]"
 					}
 				}
 				sidebar_tooltip_area_small = {
@@ -811,83 +932,83 @@ types information_panel_bar_types {
 					input_action = map_list
 				}
 
-				### SPACE RACE
-				sidebar_label_button_small = {
-					enabled = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
-					position = { -100 @spacerace_position }
-					blockoverride "onclick" {
-						onclick = "[GetScriptedGui('toggle_space_race').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					}
-				}
+                ### SPACE RACE
+                sidebar_label_button_small = {
+                    enabled = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
+                    position = { -100 @spacerace_position }
+                    blockoverride "onclick" {
+                        onclick = "[GetScriptedGui('toggle_space_race').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    }
+                }
 
-				sidebar_label_text_small = {
-					position = { -100 @spacerace_position }
-					text = "Space Race"
-				}
+                sidebar_label_text_small = {
+                    position = { -100 @spacerace_position }
+                    text = "Space Race"
+                }
 
-				widget = {
-					position = { 0 @spacerace_position }
-					using = clickthrough_blocker
-					using = sidebar_button_size_small
-					using = selected_sidepanel_animation_small
-					blockoverride "selected_visibility" {
-						visible = "[MapListPanelManager.IsVisible]"
-					}
-					sidepanel_button_small = {
-						blockoverride "icon" {
-							texture = "gfx/interface/icons/military_icons/overseas_supply.dds"
-						}
-						 blockoverride "icon_size" {
-            				size = { 25 25 }
-       					}
-						blockoverride "button_selected" {
-							visible = "[MapListPanelManager.IsVisible]"
-						}
-						onclick = "[GetScriptedGui('toggle_space_race').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					}
-				}
+                widget = {
+                    position = { 0 @spacerace_position }
+                    using = clickthrough_blocker
+                    using = sidebar_button_size_small
+                    using = selected_sidepanel_animation_small
+                    blockoverride "selected_visibility" {
+                        visible = "[MapListPanelManager.IsVisible]"
+                    }
+                    sidepanel_button_small = {
+                        blockoverride "icon" {
+                            texture = "gfx/interface/icons/military_icons/overseas_supply.dds"
+                        }
+                        blockoverride "icon_size" {
+                            size = { 25 25 }
+                        }
+                        blockoverride "button_selected" {
+                            visible = "[MapListPanelManager.IsVisible]"
+                        }
+                        onclick = "[GetScriptedGui('toggle_space_race').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    }
+                }
 
-				sidebar_tooltip_area_small = {
-					position = { 0 @spacerace_position }
-					tooltip = "Space Race"
-				}
-				### ORGANIZATIONS
-				sidebar_label_button_small = {
-					enabled = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
-					position = { -100 @organizations_position }
-					blockoverride "onclick" {
-						onclick = "[GetScriptedGui('toggle_organization').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					}
-				}
+                sidebar_tooltip_area_small = {
+                    position = { 0 @spacerace_position }
+                    tooltip = "Space Race"
+                }
+                ### ORGANIZATIONS
+                sidebar_label_button_small = {
+                    enabled = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
+                    position = { -100 @organizations_position }
+                    blockoverride "onclick" {
+                        onclick = "[GetScriptedGui('toggle_organization').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    }
+                }
 
-				sidebar_label_text_small = {
-					position = { -100 @organizations_position }
-					text = "Organizations"
-				}
+                sidebar_label_text_small = {
+                    position = { -100 @organizations_position }
+                    text = "Organizations"
+                }
 
-				widget = {
-					position = { 0 @organizations_position }
-					using = clickthrough_blocker
-					using = sidebar_button_size_small
-					using = selected_sidepanel_animation_small
-					blockoverride "selected_visibility" {
-						visible = "[MapListPanelManager.IsVisible]"
-					}
-					sidepanel_button_small = {
-						blockoverride "icon" {
-							texture = "gfx/interface/main_hud/pol_btn.dds"
-						}
-						blockoverride "button_selected" {
-							visible = "[MapListPanelManager.IsVisible]"
-						}
-						onclick = "[GetScriptedGui('toggle_organization').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					}
-				}
+                widget = {
+                    position = { 0 @organizations_position }
+                    using = clickthrough_blocker
+                    using = sidebar_button_size_small
+                    using = selected_sidepanel_animation_small
+                    blockoverride "selected_visibility" {
+                        visible = "[MapListPanelManager.IsVisible]"
+                    }
+                    sidepanel_button_small = {
+                        blockoverride "icon" {
+                            texture = "gfx/interface/main_hud/pol_btn.dds"
+                        }
+                        blockoverride "button_selected" {
+                            visible = "[MapListPanelManager.IsVisible]"
+                        }
+                        onclick = "[GetScriptedGui('toggle_organization').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    }
+                }
 
-				sidebar_tooltip_area_small = {
-					position = { 0 @organizations_position }
-					tooltip = "Organizations"
-				}
+                sidebar_tooltip_area_small = {
+                    position = { 0 @organizations_position }
+                    tooltip = "Organizations"
+                }
 			}
 		}
 	}

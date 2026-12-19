@@ -1,7 +1,6 @@
 ﻿NGame = {
 	START_DATE = "1970.1.1"
 	END_DATE = "2100.1.1"
-	SAVE_VERSION = 0
 	MP_LAG_TICKS_BOUNDS = 28 # Host will advance up to a week ahead of players ( 7 * 4 )
 	DEAD_OBJ_UNDESTROYED_DAYS = 22	# number of days "killed"/removed objects will persist in memory before ultimately destroyed as they are referenced by events etc. Needs to be bigger than MESSAGE_FEED_NUMBER_OF_DAYS_SHOWN in order to not risk notifications regarding dead people etc returning null_objs.
 	MAX_NUMBER_OF_AUTOSAVES = 5 	# The game will only keep the MAX_NUMBER_OF_AUTOSAVES latest autosaves.
@@ -17,6 +16,7 @@ NJominiMap = {
 NCountry = {
 	DEFAULT_COUNTRY_TYPE = "recognized"
 	COMPANY_COUNTRY_TYPE = "company"
+	COMPANY_FALLBACK_COUNTRY_TYPE = "colonial"
 	DEFAULT_MAX_NUM_COUNTRY_FORMATION_CANDIDATES = 3		# If nothing is specified in the country formation, this is used
 	MOVE_CAPITAL_COOLDOWN_YEARS = 5
 	MOVE_MARKET_CAPITAL_COOLDOWN_YEARS = 5
@@ -28,31 +28,37 @@ NCountry = {
 	SPLIT_STATE_PRIME_LAND_WEIGHT = 5.0
 	CAPITAL_CULTURE_CORE_WEIGHT = 10
 	CAPITAL_NON_INCORPORATED_WEIGHT = 0.001
-	DEFAULT_SUBSISTENCE_BUILDING = "building_subsistence_farms"
+	DEFAULT_SUBSISTENCE_BUILDING = "building_subsistence_farm"
 	CONSTRUCTION_CAMP_BUILDING = "building_construction_sector"
-	BARRACKS_BUILDING = "building_barracks"
-	NAVAL_BASE_BUILDING = "building_naval_base"
+	BARRACKS_BUILDING = "building_barrack"
+	NAVAL_ADMINISTRATION_BUILDING = "building_naval_administration"
+	NAVAL_FORTIFICATION_BUILDING = "building_naval_fortification"
 	PORT_BUILDING = "building_port"
 	URBAN_CENTER_BUILDING = "building_urban_center"
 	CONSCRIPTION_CENTER_BUILDING = "building_conscription_center"
+	NAVAL_LOGISTICS_CENTER_BUILDING = "building_naval_logistics_center"
+	LAND_LOGISTICS_CENTER_BUILDING = "building_army_logistics_center"
 	CONSCRIPTION_CENTER_LEVEL_POPULATION_DIVISOR = 1000 # Civilian population is divded by this amount to calculate maximum conscription center level [>=1]
 	TRADE_CENTER_BUILDING = "building_trade_center"
 	MANOR_HOUSE_BUILDING = "building_manor_house"
 	FINANCIAL_DISTRICT_BUILDING = "building_financial_district"
 	RAILWAY_BUILDING = "building_railway"
 	POWER_BLOC_STATUE_BUILDING = "building_power_bloc_statue"
+	COSSACK_HOST_BUILDING = "building_cossack_host"
 	COMPANY_HEADQUARTER_BUILDING = "building_company_headquarter"
 	COMPANY_REGIONAL_HEADQUARTER_BUILDING = "building_company_regional_headquarter"
 	CONSTRUCTION_QUEUE_INCREMENT_SHIFT = 5  # Increment/Decrement used for buildings construction queue when holding down Shift
 	CONSTRUCTION_QUEUE_INCREMENT_CONTROL = 10 # Increment/Decrement used for buildings construction queue when holding down Ctrl
 	WEEKS_TO_STORE_LOYALIST_RADICAL_STATISTICS = 52 # Number of weeks of statistics for loyalists/radicals that is stored and shown
 	INCORPORATION_TIME_SAME_CULTURE = 2				# Years if the state is a Homeland of one of the country's primary cultures
-	INCORPORATION_TIME_SAME_HERITAGE = 5			# Years if the state is a Homeland of a culture that matches of one of the country's primary cultures' Heritage traits
-	INCORPORATION_TIME_SAME_TRAIT = 10				# Years if the state is a Homeland of a culture with any trait in common with a country's primary cultures
-	INCORPORATION_TIME_NO_MATCH = 20				# Years if the state's Homeland cultures have nothing in common with the country's primary cultures
+	INCORPORATION_TIME_SAME_HERITAGE_AND_LANGUAGE = 5			# Years if the state is a Homeland of a culture that matches of one of the country's primary cultures' Heritage and Language traits
+	INCORPORATION_TIME_SAME_HERITAGE_OR_LANGUAGE = 10			# Years if the state is a Homeland of a culture that matches of one of the country's primary cultures' Heritage or Language traits
+	INCORPORATION_TIME_SAME_TRAIT_GROUP = 15				# Years if the state is a Homeland of a culture with any trait in common with a country's primary cultures
+	INCORPORATION_TIME_NO_MATCH = 25				# Years if the state's Homeland cultures have nothing in common with the country's primary cultures
 	INCORPORATION_TIME_MIN_MULTIPLIER = 0.1			# Incorporation speed cannot be reduced below this by modifiers
 	JOURNAL_ENTRY_UPDATE_ACTIVE = 4					# Number of days between each update of Active (Possible) Journal Entries, can be overriden on journal entry type
 	JOURNAL_ENTRY_UPDATE_INACTIVE = 14				# Number of days between each update of Inactive Journal Entries, can be overriden on journal entry type
+	MAX_TRADITION_TRAITS_PER_CULTURE = 4			# How many tradition traits a culture is allowed to have at most
 }
 
 NPolitics = {
@@ -61,7 +67,10 @@ NPolitics = {
 	TARIFF_LAW_GROUP = "lawgroup_trade_policy"	# Law from this group is shown to player as their tariff law
 	TAX_LAW_GROUP = "lawgroup_taxation"	# Law from this group is shown to player as their tax law
 
+	NUM_TIMES_TO_LOOP_THROUGH_LAWS = 3	# When creating a law set, how many times do we loop through all law groups? This is done more than once in order to allow laws that are unlocked by other laws to be changed
+
 	DEFAULT_IDEOLOGY = "ideology_moderate" # Used as a fallback if an ideology cannot be selected for a character
+    CHILD_IDEOLOGY = "ideology_child" 	 # Children use this ideology, which is swapped out once they turn 16
 
 	MIN_POP_NUMBER_JOIN_OR_LEAVE_IG = 10		# Min for maximum amount of pops/support that will change IG in a single update (overrides below max fraction)
 	MAX_POP_FRACTION_JOIN_OR_LEAVE_IG = 0.05	# Maximum amount of a pop that can change IGs in a single update (for each IG)
@@ -105,8 +114,14 @@ NPolitics = {
 	MOVEMENT_RADICALISM_FROM_BOLSTERING = 0.0 # Bolstered movements become this much less radical
 
 	# The chance for a character from an IG to pick an ideology is increased with the amount of pressure exerted from movements espousing that ideology
-	# At 100% pressure, the weight for the ideology is multiplied by ( 1 + this )
-	MOVEMENT_PRESSURE_IDEOLOGY_FACTOR = 4.0
+	# At 100% pressure, this value is added to the weight for the ideology
+	MOVEMENT_PRESSURE_IDEOLOGY_FACTOR = 1000
+
+	# The chance for the next leader of the IG to follow an ideology is increased with the total prominence of potential leaders espousing that ideology
+	# Unlike movement pressure this effect is not applied when generating ideology for other characters from that IG
+	# This value is also affected by role-specific weights on IGs, such as commander_leader_weight for prominence from commanders
+	# The contribution is additive: base + ( this * total prominence multiplied by role weights )
+	CHARACTER_PROMINENCE_AND_ROLE_LEADER_IDEOLOGY_FACTOR = 1.0
 
 	IG_MAX_INFLUENCING_MOVEMENTS = 3 # An interest group cannot have more than this number of influencing movements
 	IG_SUPPORTING_MOVEMENT_MIN_SUPPORTING_CLOUT = 0.05 # A movement must be supported by at least this % of the clout in an IG to be shown as a supporting IG for the movement
@@ -151,10 +166,10 @@ NPolitics = {
 	GOVERNMENT_RADICAL_PETITION_THRESHOLD = 100
 
 	LAW_ENACTMENT_MIN_TOTAL_DAYS = 1		# Minimum number of total days that an enactment checkpoint can take [>=1]
+	LAW_ENACTMENT_MIN_SPEED_FACTOR = 0.1	# Minimum value of (1 + enactment_speed), preventing extreme slowdowns [>0]
 	LAW_ENACTMENT_DEFAULT_BASE_DAYS = 100	# Default number of base days required to reach an enactment checkpoint [>=1]
 	LAW_ENACTMENT_COOLDOWN_DAYS = 730		# When an enactment fails, or is manually stopped after at least one checkpoint, that law can't be tried to be enacted for this many days [>=0]
 	LAW_ENACTMENT_ADVANCE_FACTOR = 2		# The _base_ advance chance is the success chance multiplied by this factor [>=1]
-	LAW_ENACTMENT_RULER_IDEOLOGY_EFFECT = 0.05 # Ruler ideology has this impact on a law's chance to pass or stall depending on relative approval
 	LAW_ENACTMENT_LAW_COMMITMENT_EFFECT = 0.05 # Committing to enacting a law via treaty adds this much to pass chance, scaled by the number of ranks the country the comittee has on the committer
 	LAW_ENACTMENT_MOVEMENT_SUPPORT_PASS_EFFECT = 1.0 # Movement support has this impact on a law's chance to pass
 	LAW_ENACTMENT_MOVEMENT_SUPPORT_STALL_EFFECT = 1.0 # Movement support has this impact on a law's chance to stall
@@ -164,9 +179,9 @@ NPolitics = {
 	LAW_ENACTMENT_IG_ANGRY_MULT = 1.5 # Stall effect of opposing IG is multiplied by this for angry IGs
 	LAW_ENACTMENT_MAX_PHASES = 3			# Law enactment is successfully completed when it advances to this phase
 	LAW_MIN_SUCCESS_CHANCE = 0.01			# Law must have at least this minimum chance to be considered.
-	
+
 	STATE_BUREAUCRACY_BASE_COST = 10		# The base cost per incorporated state
-	STATE_BUREAUCRACY_POP_BASE_COST = 3		# The base BUR multiplier per population multiple
+	STATE_BUREAUCRACY_POP_BASE_COST = 4		# The base BUR multiplier per population multiple
 	STATE_BUREAUCRACY_POP_MULTIPLE = 250000	# Number of people BUR cost is based on
 	MINIMUM_INVESTMENT_COST = 10			# The absolute minimum cost in BUR per investment level
 
@@ -176,17 +191,28 @@ NPolitics = {
 	IG_TRAIT_STICKINESS = 2				# If an IG trait is already active, this is the amount of Approval difference required to deactivate it
 	MARGINAL_IG_THRESHOLD = 0.05		# Interest Groups with Clout above this value are considered relevant while those below are marginal (if not also In Government)
 	MARGINAL_IG_CUTOFF = 0.04			# Interest Groups who are already relevant will only become marginal again if they drop below this value.
+	MARGINAL_IG_TRAIT_PENALTY = 0.5		# The effects of all trait modifiers from IGs whose clout would make them marginal are reduced by this, 1 = -100%
+
+	MARGINAL_IG_JOIN_PARTY_POPULATION_THRESHOLD = 0.03 # Marginal IGs that are supported by at least this % of the population are able to join parties and become non-marginal
+	MARGINAL_IG_STAY_IN_PARTY_POPULATION_THRESHOLD = 0.02 # IGs with marginal clout that are not supported by at least this % of the population will be forced to leave their party
+
+	MIN_AMENABILITY = 0
+	MAX_AMENABILITY = 100
+	MIN_AMENABILITY_TENSE_NEGOTIATION = 25
+	MIN_AMENABILITY_NORMAL_NEGOTIATION = 50
+	MIN_AMENABILITY_FRIENDLY_NEGOTIATION = 75
 
 	RECENT_PARTY_DAYS = 14				# Party is considered recently formed if activated within RECENT_PARTY_DAYS days range
 
-	MAX_GOVERNMENT_ALTERNATIVES_TO_CONSIDER_AI = 12					# When evaluating government reform options (for AI), only consider this many constellations (sorted by average clout, descending) [>=1]
+	MAX_GOVERNMENT_ALTERNATIVES_TO_CONSIDER_AI = 64					# When evaluating government reform options (for AI), only consider this many constellations (sorted by average clout, descending) [>=1]
 	MAX_GOVERNMENT_ALTERNATIVES_TO_CONSIDER_PLAYER = 256			# When evaluating government reform options (the 3 suggested to the player in the UI), only consider this many constellations (sorted by average clout, descending) [>=3]
 	MAX_GOVERNMENT_ALTERNATIVES_OPTIONS_WANTED_FOR_VALIDATION = 8	# When evaluating government reform options during government validation stage
 	MAX_GOVERNMENT_ALTERNATIVES_TO_CONSIDER_FOR_VALIDATION = 256	# When evaluating government reform options during government validation stage
 
 	DEFAULT_LAW_ACTIVATION_DATE = "1836.1.1"
 
-	CIVIL_WAR_COOLDOWN_MONTHS = 6									# After a civil war concludes, it takes this long before another one can start
+	CIVIL_WAR_COOLDOWN_MONTHS = 9									# After a civil war concludes, it takes this long before another one can start
+	FAILED_CIVIL_WAR_START_COOLDOWN_MONTHS = 3						# If a movement fails to get any supporting states or (for revolutions) supporting army units when trying to start a civil war, wait this long before trying again
 
 	# If there are multiple civil wars that could start, and the current active one has lower activism, it can potentially be replaced by a more viable civil war
 	# This is the minimum delta required for another civil war to replace the active one
@@ -216,11 +242,19 @@ NPolitics = {
 	CIVIL_WAR_COLONIAL_UPRISING_CHANCE_WEALTH_SUPPORT_FACTOR = 2.0 # Chance for each colonial area to rebel, multiplied by insurrectionary movement wealth support
 	CIVIL_WAR_COLONIAL_UPRISING_CHANCE_CLOUT_FACTOR = 1.0 # Chance for each colonial area to rebel, multiplied by insurrectionary IG clout in the area
 
-	CIVIL_WAR_UPRISING_STATE_EXCESSIVE_ARMY_FRACTION = 0.5 # If a state contains at least this much of the area's army
 	CIVIL_WAR_UPRISING_ARMY_FRACTION_MILITARY_SUPPORT_FACTOR = 0.75 # Target fraction of the army that should rebel, multiplied by insurrectionary movement military support
 	CIVIL_WAR_UPRISING_ARMY_FRACTION_CLOUT_FACTOR = 0.25 # Target fraction of the army that should rebel, multiplied by insurrectionary IG clout in the area
 	CIVIL_WAR_UPRISING_NAVY_FRACTION_MILITARY_SUPPORT_FACTOR = 0.75 # Target fraction of the navy that should rebel, multiplied by insurrectionary movement military support
 	CIVIL_WAR_UPRISING_NAVY_FRACTION_CLOUT_FACTOR = 0.25 # Target fraction of the navy that should rebel, multiplied by insurrectionary IG clout in the area
+
+	# Insurrectionary countries receive an injection of military goods in their capital, below values control which goods and in which quantities
+	# Multiplies are based on the states assigned to the civil war and the pre-civil war market sell & buy orders
+	CIVIL_WAR_STOCKPILE_SMALL_ARMS_GOODS_TYPE = "small_arms"
+	CIVIL_WAR_STOCKPILE_SMALL_ARMS_MULTIPLIER = 0.50
+	CIVIL_WAR_STOCKPILE_AMMUNITION_GOODS_TYPE = "ammunition"
+	CIVIL_WAR_STOCKPILE_AMMUNITION_MULTIPLIER = 0.50
+	CIVIL_WAR_STOCKPILE_ARTILLERY_GOODS_TYPE = "artillery"
+	CIVIL_WAR_STOCKPILE_ARTILLERY_MULTIPLIER = 0.40
 
 	CIVIL_WAR_MAX_PROGRESS_AT_CHECKPOINT = 0.25	# A civil war can advance at most this amount per checkpoint, regardless of radicalism
 	MIN_RADICALISM_FOR_CIVIL_WAR_PROGRESSION = 0.75	# A political movement must have this much radicalism for a civil war to start organizing
@@ -230,10 +264,10 @@ NPolitics = {
 	CIVIL_WAR_CHECKPOINT_INTERVAL_BASE_WEEKS = 8   # civil war progress will be updated every this many weeks (may be affected by modifiers)
 	CIVIL_WAR_CHECKPOINT_INTERVAL_MAXIMUM_WEEKS = 52	# This serves as a limit, to protect modifiers from reducing the progress speed to zero
 
-	CIVIL_WAR_CONSCRIPTION_RATE_POPULAR_SUPPORT_MULTIPLIER = 0.25 # At 100% popular support, insurrectionary states gain this multiplier of civil_war_conscription modifier
+	CIVIL_WAR_CONSCRIPTION_RATE_POPULAR_SUPPORT_MULTIPLIER = 0.15 # At 100% popular support, insurrectionary states gain this multiplier of civil_war_conscription modifier
 	CIVIL_WAR_CONSCRIPTION_RATE_CLOUT_MULTIPLIER = 0.05 # At 100% clout from supporting IGs, insurrectionary states gain this multiplier of civil_war_conscription modifier
 	CIVIL_WAR_CONSCRIPTION_RATE_MAX_MULTIPLIER = 0.1 # Total multiplier of civil_war_conscription modifier cannot exceed this number (this is intentionally much lower than the possible maximum scaling above, as movements very rarely have >10-20% popular support)
-	CIVIL_WAR_LOSER_IG_AND_MOVEMENT_DEBUFF_YEARS = 10			# Debuff duration in years for IG that looses in a revolution
+	CIVIL_WAR_LOSER_IG_AND_MOVEMENT_DEBUFF_YEARS = 20			# Debuff duration in years for IG that looses in a revolution
 
 	SECESSION_WON_LOYALISTS_INCREASED_PERCENTAGE = 0.5		# This percentage of pops in the secession country of the seceded culture will become more loyal after a secession is victorious
 	SECESSION_START_RADICALS_REDUCED_PERCENTAGE = 1.0		# The number of radicals of pops of the seceded culture in states that seceded will decrease by this amount when a secession war begins
@@ -251,14 +285,23 @@ NPolitics = {
 	TURMOIL_STATE_HIGH_EFFECTS_THRESHOLD = 0.50			# Above this turmoil, add a harsher modifier
 	TURMOIL_STATE_EXTREME_EFFECTS_THRESHOLD = 0.75		# Above this turmoil, add the harshest modifier
 
+	OBSTINANCE_MAX = 0.2								# Maximum amount of obstinance a state can have (when at max the state will get 100% effect of the obstinance modifier)
+	OBSTINANCE_MOVEMENT_REQUIRED_RADICALISM = 0.5		# Minimum amount of radicalism/activism required for a movement to contribute to a state's obstinance
+
 	MIN_INSTITUTION_INVESTMENT = 1						# Lowest Investment Level for active Institutions (modifier is clamped to this)
 	MAX_INSTITUTION_INVESTMENT = 5						# Highest Investment Level for active Institutions (modifier is clamped to this)
 	DAILY_INSTITUTION_SIZE_CHANGE = 0.0028				# Percent increase / decrease in Institution Size per day (0.0028 ~ 1/365)
 
-	INITIAL_MOMENTUM_VARIANCE = 0.5						# How much Momentum should vary at the start of the election period
+	INITIAL_MOMENTUM_MIN = 0.5							# Minimum randomly assigned Momentum at the start of the election period
+	INITIAL_MOMENTUM_MAX = 1.5							# Maximum randomly assigned Momentum at the start of the election period
 	POPULARITY_MOMENTUM_FACTOR = 0.005					# How much Momentum does a party gain or lose from their leader's popularity
 	ELECTION_INTERVAL_YEARS = 4							# How many years normally pass between elections
 	CAMPAIGN_PERIOD_MONTHS = 6							# How long the Campaign Period before the election is
+
+	MIN_AFFILIATION_TO_STAY_IN_PARTY = 0.5				# An IG must have this much affiliation with a party to want to stay in it
+	MIN_AFFILIATION_TO_JOIN_PARTY = 1					# An IG must have this much affiliation with a party to want to join it
+	MAX_ELECTORAL_CONFIDENCE = 1.0						# Electoral confidence can never be higher than this
+	INITIAL_ELECTORAL_CONFIDENCE = 1.0					# Starting electoral confidence at start of game or when elections are first introduced
 
 	REFORM_GOVERNMENT_PERIOD = 6 						# How many months after election you can reform government for free
 	REFORM_GOVERNMENT_RADICALIZATION_RATE = 0.25 		# How many percent of a IG's supporters that will get radicalized when removed from government.
@@ -272,8 +315,7 @@ NPolitics = {
 	SUPPORT_DOMINANT_THRESHOLD = 0.5
 	SUPPORT_UNIVERSAL_THRESHOLD = 0.75
 
-	INCOHERENCE_FACTOR = 5								# The amount to multiply the approval value with to get an incoherence score for legitimacy
-	INCOHERENCE_FROM_SECONDARY_PARTY_MEMBERS = 0.5		# The amount to multiply the approval value with if the interest group is in a party but is not the party whip
+	INCOHERENCE_FACTOR = 1.8								# The amount to multiply the approval value with to get an incoherence score for legitimacy
 	LEGITIMACY_PENALTY_FOR_EACH_EXCESS_ENTITY = 20		# How much Legitimacy is lost for each group in government above the allowance determined by country_legitimacy_govt_size_add
 
 	SHOW_CONFIRMATION_BELOW_LEGITIMACY = 25
@@ -318,16 +360,21 @@ NEconomy = {
 	NUM_TIMES_TO_INITIALIZE_WEALTH = 10
 	NUM_TIMES_TO_UPDATE_TRADE_DURING_INITIALIZATION = 10 # Extra times that separate trade update step is run
 
-	COUNTRY_GDP_MODIFIER_DIVISOR = 1000					# Scale the country_gdp static modifier by this divisor
-	COUNTRY_GDP_MODIFIER_MAX_MULTIPLIER = 200000		# The country_gdp modifier multiplier cannot be higher than this
+	COUNTRY_GDP_MODIFIER_DIVISOR = 1000						# Scale the country_gdp static modifier by this GDP divisor
+	COUNTRY_GDP_MODIFIER_MAX_MULTIPLIER = 200000			# The country_gdp modifier multiplier cannot be higher than this
+	COUNTRY_GDP_CONSTRUCTION_MODIFIER_DIVISOR = 2000000	# Scale the country_gdp_construction static modifier by this GDP divisor
+	COUNTRY_GDP_CONSTRUCTION_MODIFIER_BASE_MULTIPLIER = 0.2	# Always added to the country_gdp_construction multiplier, regardless of GDP
+	COUNTRY_GDP_CONSTRUCTION_MODIFIER_SCALED_MULTIPLIER = 0.8	# The country_gdp_construction modifier multiplier is scaled against this
+	COUNTRY_GDP_CONSTRUCTION_MODIFIER_MAX_MULTIPLIER = 1.0	# The country_gdp_construction modifier multiplier cannot be higher than this
 
 	ECONOMY_OF_SCALE_START_LEVEL = 1					# Level at which buildings start getting economy of scale bonuses. Levels lower than this value provide no bonus [>=1]
+	USE_NATIONALIZED_ECONOMY_OF_SCALE_PENALTY = no		# Whether ECONOMY_OF_SCALE_NATIONALIZED_FRACTION_MULT should be applied to economy of scale modifier for buildings with nationalized levels
 	ECONOMY_OF_SCALE_NATIONALIZED_FRACTION_MULT = 0.5	# Non-government building economy of scale modifier if multiplied by (1 - the fraction of nationalized levels * this)
 
 	IN_DEFAULT_MINIMUM_PENALTY_SCALE = 0.1				# This amount of the 'in default' throughput penalty is applied right away
 	IN_DEFAULT_DAYS_TO_FULL_PENALTY = 365				# How many days of being in default does it take to get the full throughput penalty
 	DECLARE_BANKRUPTCY_PENALTY_DURATION_YEARS = 10		# How many years does it take for penalties from declaring bankruptcy to fully decay
-	DECLARE_BANKRUPTCY_RADICALIZATION_BASE_FACTOR = 0.25 # Radicalize this percentage of all pops when declaring bankruptcy
+	DECLARE_BANKRUPTCY_RADICALIZATION_BASE_FACTOR = 0.1 # Radicalize this percentage of all pops when declaring bankruptcy
 	DECLARE_BANKRUPTCY_RADICALIZATION_SHARES_FACTOR = 0.05 # For each per-pop shares in their building, radicalize this percentage of a pop on declaring bankruptcy
 
 	FIRED_POP_RADICALIZATION_FRACTION = 0.1				# This percentage of a pop becomes radicalized when they lose their job, for instance due to a building being downsized
@@ -359,6 +406,10 @@ NEconomy = {
 	GOODS_LEADERBOARD_SIZE = 10					# How many spots there are on each goods leaderboard
 	MIN_SPOT_PRESTIGE_AWARD = 3					# How many spots on the goods leaderboard get awarded Prestige
 
+	GOODS_LEADERBOARD_GLOBAL_GDP_SCALING = 10000000000	# At this amount of global yearly GDP, max scaling to top goods producer prestige is applied
+	GOODS_LEADERBOARD_PRESTIGE_BASE = 0.25		# This multiplier of prestige from being top goods producer is always awarded
+	GOODS_LEADERBOARD_PRESTIGE_SCALED = 2.75	# This multiplier of prestige from being top goods producer is scaled against global GDP
+
 	MIN_GOODS_PRICE	= 1							# A good cannot have a lower base price than this
 	PRICE_RANGE = 0.75							# min price of a good is base * (1 - PRICE_RANGE), Max price is base * (1 + PRICE_RANGE), PRICE_RANGE is locked to [0-1]
 	BUY_SELL_DIFF_AT_MAX_FACTOR = 2				# the difference between buy/consumption and sell/production at min/max pricing, e.g. if set to 4 then if buy orders are 4x sell orders price is maxed
@@ -379,11 +430,25 @@ NEconomy = {
 	# This is so that it's always profitable to be the first country exporting something
 	WORLD_MARKET_GOODS_DEMAND_BUFFER = 10
 
-	WORLD_MARKET_HUB_SCORE_STICKYNESS = 3.0			# If a state is a World Market Hub, another state needs to exceed its hub score by this factor to replace it as the new hub
+	WORLD_MARKET_HUB_SCORE_STICKYNESS = 2.0			# If a state is a World Market Hub, another state needs to exceed its hub score by this factor to replace it as the new hub
 	WORLD_MARKET_HUB_SCORE_PORT_FACTOR = 10  # Applied to hub score for each level of port present
 	WORLD_MARKET_HUB_SCORE_GDP_FACTOR_DIVISOR = 100000		# 1 hub score is added for each this amount of GDP in the state
 	WORLD_MARKET_HUB_SCORE_TRADE_CAPACITY_FACTOR = 0.1  	# Applied to hub score for each Trade Capacity in the state
 	WORLD_MARKET_HUB_SCORE_MARKET_CAPITAL_FACTOR = 100		# This amount of hub score is added for the market capital
+	WORLD_MARKET_HUB_SCORE_MODERATE_COLD_MULT = 0.75	# Hub score is multiplied by this for states whose sea region has moderate cold at the peak of winter
+	WORLD_MARKET_HUB_SCORE_SEVERE_COLD_MULT = 0.5		# Hub score is multiplied by this for states whose sea region has severe cold at the peak of winter
+
+	WORLD_MARKET_LOCATION = "x9137A4" # This province is used for the purpose of determining if a state has access to the world market or not. The province itself is not exposed to the player directly.
+	WORLD_MARKET_MAX_HUBS_PER_MARKET_AREA = 4 # A market area can have up to this many world market hubs, the first chosen by score and the rest from ports separated from every other hub
+	WORLD_MARKET_HUB_MIN_SEA_DISTANCE = 700 # Two world market hubs in the same sea basin count as separated if the sea distance between their naval exits is at least this
+	WORLD_MARKET_HUB_FALLBACK_DISTANCE = 1000 # A state trading through a world market hub other than its nearest one has its world market access reduced linearly with the distance to that hub, reaching the minimum at this distance
+	WORLD_MARKET_HUB_FALLBACK_MIN_ACCESS_FACTOR = 0.25 # The lowest share of world market access a state keeps when trading through a distant world market hub other than its nearest one
+	WORLD_MARKET_HUB_OTHER_BASIN_WEIGHT = 0.1 # When finding the nearest world market hub of a coastal state, hubs in a different sea basin are weighted by this, making them count as this much less close
+	WORLD_MARKET_HUB_MODERATE_COLD_DISTANCE_FACTOR = 1.25 # When finding the nearest world market hub of a state, hubs whose sea region has moderate cold at the peak of winter count as this much farther away
+	WORLD_MARKET_HUB_SEVERE_COLD_DISTANCE_FACTOR = 1.5 # When finding the nearest world market hub of a state, hubs whose sea region has severe cold at the peak of winter count as this much farther away
+	WORLD_MARKET_HUB_COLD_NO_WINTER_STATE_MULT = 2.0 # The extra distance from a hub's cold is multiplied by this for states that have no cold at the peak of winter
+	WORLD_MARKET_HUB_COLD_MODERATE_WINTER_STATE_MULT = 0.5 # The extra distance from a hub's cold is multiplied by this for states that have moderate cold at the peak of winter
+	WORLD_MARKET_HUB_COLD_SEVERE_WINTER_STATE_MULT = 0.25 # The extra distance from a hub's cold is multiplied by this for states that have severe cold at the peak of winter
 
 	# How many days must pass between updating trade potential in states that do not have a Trade Center
 	# The lower this is the more recent data the AI will have for evaluating new Trade Center construction, but performance will be impacted
@@ -401,18 +466,21 @@ NEconomy = {
 	TRADE_CENTER_ADVANTAGE_TRADE_AGREEMENT_FACTOR = 100 					# Trade Centers get this amount of export/import advantage, scaled against % of opposite-direction trade is from markets covered by trade agreements
 	TRADE_CENTER_ADVANTAGE_TREATY_PORT_FACTOR = 200 						# Trade Centers get this amount of export/import advantage, scaled against % of opposite-direction trade from Treaty Ports owned by their parent country
 
-	# Only one of the penalties below is ever applied, in the following priority order: Embargo, War, Lack of Interest
-	TRADE_CENTER_ADVANTAGE_NO_INTEREST_FACTOR = -50 						# Trade Centers lose this amount of export/import advantage, scaled against % of opposite-direction trade is from markets where the owner has no interest
-	TRADE_CENTER_ADVANTAGE_AT_WAR_FACTOR = -75 								# Trade Centers lose this amount of export/import advantage, scaled against % of opposite-direction trade is from markets where the owner is at war with the market controller
+	# Only one of the penalties below is ever applied, in the following priority order: Embargo, War
 	TRADE_CENTER_ADVANTAGE_EMBARGO_FACTOR = -100							# Trade Centers lose this amount of export/import advantage, scaled against % of opposite-direction trade is from markets where the owner is embargoed by the market controller
+	TRADE_CENTER_ADVANTAGE_AT_WAR_FACTOR = -75 								# Trade Centers lose this amount of export/import advantage, scaled against % of opposite-direction trade is from markets where the owner is at war with the market controller
+	TRADE_CENTER_PRESTIGE_MERCHANT_MARINE_ADVANTAGE_MULT = 0.25				# Trade Centers gain this multiplier on trade advantage when 100% of their merchant marine input is prestige goods
 
 	# Weights for Trade Center preference in importing/exporting to other specific Trade Centers
-	TRADE_CENTER_PREFERENCE_BASE = 1										# Base weight in preference for each other Trade Center
 	TRADE_CENTER_PREFERENCE_SAME_POWER_BLOC_MULTIPLIER = 0.5				# Added to weight multiplier if both Trade Centers are part of the same Power Bloc
 	TRADE_CENTER_PREFERENCE_TRADE_AGREEMENT_MULTIPLIER = 4.0				# Added to weight multiplier for each Trade Agreement between the two countries
 	TRADE_CENTER_PREFERENCE_EMBARGO_DIVISOR = 2.0							# Added to weight divisor for each Embargo between the two countries
 	TRADE_CENTER_PREFERENCE_NO_INTEREST_DIVISOR = 0.25						# Added to weight divisor for each side that lacks an Interest in the other's market
-	TRADE_CENTER_PREFERENCE_DISTANCE_DIVISOR = 0.25							# Weight is divided by 1 + ( distance in sea nodes * this ) between the two Trade Centers' hubs, this is done last after other multipliers/divisors
+	TRADE_CENTER_PREFERENCE_DISTANCE_DIVISOR = 0.25							# Added to weight divisor per multiple of expected distance between the two Trade Centers' hubs
+	TRADE_CENTER_PREFERENCE_TOLL_DIVISOR = 0.05								# Weight is divided by 1 + ( toll rate in whole percent * this ) for strait tolls along the route between two Trade Centers' hubs
+	SEA_DISTANCE_EXPECTED_TRAVEL_DISTANCE = 1000							# Expected sea travel distance - distances below this do not apply any scaling, distances above scale linearly
+	MAX_TRADE_ROUTE_ALTERNATIVES = 3										# Maximum number of alternate sea paths calculated between world market hubs
+	TRADE_ROUTE_PREFERENCE_VARIANCE = 0.1									# Each pair of world market hubs scales the cost of each alternate sea path by a fixed random factor within +/- this, so trade spreads over routes of similar cost
 
 	MARKET_SHARE_FROM_GDP = 1.0					# Get this many points of market share per pound of GDP in states
 	MARKET_SHARE_MARKET_CONTROLLER_FACTOR = 1.33	# Market controller's market points count for this much more
@@ -422,26 +490,34 @@ NEconomy = {
 	COUNTRY_MIN_CREDIT_BASE = 100000			# Added to the total Building Cash Reserves to determine credit limit (base)
 	COUNTRY_MIN_CREDIT_SCALED = 0.5 			# Added to the total Building Cash Reserves to determine credit limit (multiplied by GDP)
 	CREDIT_RATIO_MAX_OVERRUN = 0.01 			# Countries can accumulate this percentage more of a debt "hole" than their credit limit when in default
-	GOLD_RESERVE_RATIO_AT_START = 0.5			# Unless a country history's 'treasury' parameter is set to a non-zero value, countries start with this ratio of their gold reserve in gold
+	GOLD_RESERVE_RATIO_AT_START = 0.25			# Unless a country history's 'treasury' parameter is set to a non-zero value, countries start with this ratio of their gold reserve in gold
 	BUILDING_INITIAL_WAGE_WEEKS = 2				# A building will not adjust its wages for the first this many weeks of its existence
 	MAX_WAGE_STEP_CHANGE = 0.1					# Wage rates can change at most this much each week
 	SUBSIDIES_MIN_GAIN = 0						# If a building is subsidized, it will always collect enough subsidies to ensure at least this weekly cash reserve growth
 	DEFAULT_MIN_HIRING_RATE = 0.01 				# Default weekly min hiring limit applied in a building per profession as a ratio of full employment
 	DEFAULT_MAX_HIRING_RATE = 0.1 				# Default weekly max hiring limit applied in a building per profession as a ratio of full employment
 	HIRING_RANGE_WEEKLY_CHANGE = 0.01 			# Weekly hiring range of a building is decreased or increased by this based on whether it is failing to hire at its current rate or not
-	EMPLOYMENT_PROPORTIONALITY_LIMIT = 0.1		# A building cannot have a difference of ratio of full employment between any two professions greater than this limit
+	EMPLOYMENT_PROPORTIONALITY_LIMIT = 0.1		# A building cannot hire if the difference of ratio of full employment between any two professions is greater than this limit
+	EMPLOYMENT_PROPORTIONALITY_FIRING_EXTRA_TOLERANCE = 0.2	# Additional tolerance added on top of a building's proportionality limit before overrepresented professions are fired, so buildings stop hiring long before they start firing
 	MINIMUM_EMPLOYEES = 10						# If a building has fewer employees than this, it will always attempt to hire
-	BUILDING_RAISE_WAGES_DIVIDEND_INCOME_FACTOR = 0.5 # A pop with dividend income has its wealth multiplied by 1 - ( the fraction of their income that is dividends * this ) to ensure buildings don't start wage dumping just because all employees are getting dividends
-	BUILDING_RAISE_WAGES_OWNERSHIP_BUILDING_FACTOR = 0.5 # Buildings that own other buildings multiply their target wages by this to ensure profitability
-	BUILDING_RAISE_WAGES_MIN_RELEVANT_POP_SIZE = 50 # Pops with less workforce than this are ignored when checking whether a profitable building should raise wages because of radicalizing workers
-	BUILDING_RAISE_WAGES_DISCRIMINATION_FACTOR = 0.66 # Profitable buildings only care to raise wages for discriminated pops if their wealth to expected SoL ratio is less than this
-	BUILDING_LOWER_WAGES_TARGET_WEALTH_MULT = 1.2 # Buildings will consider lowering wages if all significant pops working in them have this * the target wealth to expected SoL ratio
+	BUILDING_WAGES_DIVIDEND_INCOME_FACTOR = 0.5 # A pop with dividend income has its wealth multiplied by 1 - ( the fraction of their income that is dividends * this ) to ensure buildings don't start wage dumping just because all employees are getting dividends
+	BUILDING_WAGES_WELFARE_INCOME_FACTOR = 0.8 # A pop with welfare income has its wealth multiplied by 1 - ( the fraction of their income that is welfare * this ) to ensure buildings don't start wage dumping just because all employees are getting welfare
+	BUILDING_WAGES_OWNERSHIP_BUILDING_FACTOR = 0.75 # Buildings that own other buildings multiply their target wages by this to ensure profitability
+	BUILDING_WAGES_MIN_RELEVANT_POP_SIZE = 50 # Pops with less workforce than this are ignored when checking whether a profitable building should raise wages because of radicalizing workers
+	BUILDING_WAGES_MIN_EMPLOYEES_FOR_RELEVANT_POP_SIZE_CHECK = 200 # For the BUILDING_WAGES_MIN_RELEVANT_POP_SIZE to be checked, the buildings must have at least this many employees to avoid small buildings wage dumping
+	BUILDING_RAISE_WAGES_TARGET_WEALTH_MULT = 0.9 # Buildings will consider raising wages if any significant pops working in them have this or lower * the target wealth to expected SoL ratio
+	BUILDING_LOWER_WAGES_TARGET_WEALTH_MULT = 1.2 # Buildings will consider lowering wages if all significant pops working in them have this or higher * the target wealth to expected SoL ratio
+	BUILDING_WAGES_AVERAGE_PRODUCTIVITY_THRESHOLD = 0.75 # At which ratio to the average productivity of the same building type does BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR start kicking in
+	BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR = 0.5 # How much more generous will buildings with high productivity compared to average for the building type be about wages, so long as they are turning an OK profit
+	BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR_MAX = 2.5 # Beyond this ratio of productivity compared to average, the effects of BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR will be capped
 	BUILDING_PREFER_LAYOFFS_TARGET_WEALTH_MULT = 0.66 # Buildings will prefer laying off pops if any significant pops working in them have this * the target wealth to expected SoL ratio or below
+	BUILDING_WAGES_EXPECTED_SOL_TARGET_FACTOR = 0.67 # Buildings target this fraction of a pop's expected standard of living when setting wages, scaling all three target wealth multipliers above
+	BUILDING_FOREIGN_OWNERSHIP_WAGE_FACTOR = -0.25	# Buildings with foreign owners will have their wage targets adjusted by this amount (multiplied by foreign owned fraction), as the owners are less likely to care about radicals generated by low wages
 	BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES = 3  # Non-subsidized buildings will not hire if it would result in their annual earnings/employee falling below this threshold (default value, can be overridden for building group)
-	BUILDING_PROFIT_TARGET_TO_RAISE_WAGES = 0.25	# Required profit margin to consider raising wages for SoL or employment reasons, with BUILDING_WEEKS_BETWEEN_PAY_CHANGES weeks cooldown
-	BUILDING_PROFIT_TARGET_TO_LOWER_WAGES = 0.15	# If profit margin is this or below, buildings should lower their wages, with BUILDING_WEEKS_BETWEEN_PAY_CHANGES weeks cooldown
-	BUILDING_PROFIT_TARGET_TO_WITHDRAW_CASH = 0.15	# If profit margin is this or below, buildings should withdraw money from the cash reserves to make up the difference
-	BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES = 0.25	# If profit margin is this or above, buildings should try to hire new workers
+	BUILDING_PROFIT_TARGET_TO_RAISE_WAGES = 0.20	# Required profit margin to consider raising wages for SoL or employment reasons, with BUILDING_WEEKS_BETWEEN_PAY_CHANGES weeks cooldown
+	BUILDING_PROFIT_TARGET_TO_LOWER_WAGES = 0.10	# If profit margin is this or below, buildings should lower their wages, with BUILDING_WEEKS_BETWEEN_PAY_CHANGES weeks cooldown
+	BUILDING_PROFIT_TARGET_TO_WITHDRAW_CASH = 0.10	# If profit margin is this or below, buildings should withdraw money from the cash reserves to make up the difference
+	BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES = 0.15	# If profit margin is this or above, buildings should try to hire new workers
 	OWNERSHIP_BUILDING_PROFIT_TARGET_TO_RAISE_WAGES = 0.5	# Overrides BUILDING_PROFIT_TARGET_TO_RAISE_WAGES for buildings that own other buildings
 	OWNERSHIP_BUILDING_PROFIT_TARGET_TO_LOWER_WAGES = 0.3	# Overrides BUILDING_PROFIT_TARGET_TO_LOWER_WAGES for buildings that own other buildings
 	OWNERSHIP_BUILDING_PROFIT_TARGET_TO_WITHDRAW_CASH = 0.3	# Overrides BUILDING_PROFIT_TARGET_TO_WITHDRAW_CASH for buildings that own other buildings
@@ -453,6 +529,7 @@ NEconomy = {
 	BUILDING_WEEKS_BETWEEN_PAY_CHANGES = 0		# Cooldown between changes in pay, so buildings don't overcompensate for a temporary change in circumstances. If the building is unprofitable it uses BUILDING_WEEKS_BETWEEN_PAY_CHANGES_WHEN_UNPROFITABLE instead.
 	BUILDING_WEEKS_BETWEEN_PAY_CHANGES_WHEN_UNPROFITABLE = 0 # Cooldown between changes in pay, so buildings don't overcompensate for a temporary change in circumstances. Only used when unprofitable.
 	MIN_RAISE_TO_HIRE = 0.10					# The minimum required increase in wages for an employee to switch jobs (1.0 = +100% = x2)
+	MIN_JOB_ATTRACTIVENESS = 0.10				# Job attractiveness cannot be lower than this from stacking modifiers
 	BASE_RESOURCE_DISCOVER_CHANCE = 0.02 		# Per day (1.0 = 1%)
 	EMPLOYMENT_RESOURCE_DEPLETE_CHANCE = 0.005	# Multiplied by number of fully employed levels of the building
 	RESOURCE_DISCOVER_MIN_FRACTION = 0.2		# Min fraction of resources that will be discovered for each successful roll
@@ -463,7 +540,6 @@ NEconomy = {
 	QUALITY_OF_LIFE_MIN = 1
 	QUALITY_OF_LIFE_MAX = 100
 	SUBSISTENCE_OUTPUT_AVERAGE_WAGE_RATE_FACTOR = 150   # Each 1.0 of subsistence output counts as this much wage rate when setting normal wages
-	PEASANT_STARTING_WAGE_RATE_FACTOR = 1.0		# For the sake of calculating starting normal wages, treat peasants as having this pop type wage multiplier
 	STARTING_WAGE_RATE_MULTIPLIER = 1.0			# Starting wage rate is multiplied by this (for easy balancing)
 	STARTING_WAGE_RATE_SUBSISTENCE_MULTIPLIER = 0.5		# STARTING_WAGE_RATE_MULTIPLIER is further multiplied by this for subsistence buildings
 	NORMAL_WAGE_RATE_FALLBACK = 500.0			# If it's impossible to compute a normal wage rate (e.g. if every incorporated pop works in government buildings) set it to this (weekly £ per POP_SIZE_PACKAGE employees)
@@ -479,7 +555,6 @@ NEconomy = {
 	BUILDING_PAUSE_HIRES_CASH_RESERVES_THRESHOLD = 0.75 	# If cash reserves are higher than this, and employment fraction is below BUILDING_MAX_EMPLOYMENT_FRACTION_TO_CONSIDER_CASH_RESERVES, then allow hiring even if profits are low
 	BUILDING_MIN_EMPLOYMENT_FRACTION_TO_PAUSE_HIRES = 0.1 	# If building has at least this employment, it's OK to pause hiring
 	BUILDING_MAX_EMPLOYMENT_FRACTION_TO_CONSIDER_CASH_RESERVES = 0.5 	# If a building has at least this employment fraction, then ignore the cash reserves override for hiring
-	BUILDING_MAX_PROFIT_TO_PAUSE_HIRES = 0.2				# If building is making less than this fraction of revenue in profit, it's OK to pause hiring
 
 	PRICE_REPORT_MAX_ENTRIES = 10
 
@@ -501,10 +576,16 @@ NEconomy = {
 	SLAVE_BASKET_SCALED_MAX = 1					# Multiplied by lowest non-slave wealth in the building
 	SLAVE_BASKET_SUBSISTENCE_GOODS_MULT = 0.05 	# Goods consumed for slaves in subsistence buildings are multiplied by this
 
-	DEBT_SLAVERY_ENSLAVEMENT_RATE = 0.005		# Under debt slavery up to this much of a state's populace can be enslaved for their debts each week
-	DEBT_SLAVERY_ENSLAVEMENT_RATE_PER_POP = 0.1 # No more than this fraction of a single pop can be enslaved each week
-	DEBT_SLAVERY_ENSLAVEMENT_RATE_DROP_OFF_PER_WEALTH = 0.01 # Each point of wealth reduces max enslavement rate on a pop by this
-	DEBT_SLAVERY_MAX_STATE_SLAVE_FRACTION = 0.15 # If more than this % of a state's population are slaves, do not enslave any more pops under debt slavery
+	COLONIAL_SLAVERY_ENSLAVEMENT_RATE = 0.005						# Under colonial slavery up to this much of a state's populace can be enslaved for their debts each week
+	COLONIAL_SLAVERY_ENSLAVEMENT_RATE_PER_POP = 0.15				# No more than this fraction of a single pop can be enslaved each week
+	COLONIAL_SLAVERY_ENSLAVEMENT_RATE_DROP_OFF_PER_WEALTH = 0.01	# Each point of wealth reduces max enslavement rate on a pop by this
+	COLONIAL_SLAVERY_MAX_STATE_SLAVE_FRACTION = 0.25				# If more than this % of a state's population are slaves, do not enslave any more pops under colonial slavery
+	COLONIAL_SLAVERY_ACCEPTANCE_THRESHOLD = 60						# Pops with this or more acceptance in their state do not get enslaved under colonial slavery
+
+	DEBT_SLAVERY_ENSLAVEMENT_RATE = 0.005							# Under debt slavery up to this much of a state's populace can be enslaved for their debts each week
+	DEBT_SLAVERY_ENSLAVEMENT_RATE_PER_POP = 0.1						# No more than this fraction of a single pop can be enslaved each week
+	DEBT_SLAVERY_ENSLAVEMENT_RATE_DROP_OFF_PER_WEALTH = 0.01		# Each point of wealth reduces max enslavement rate on a pop by this
+	DEBT_SLAVERY_MAX_STATE_SLAVE_FRACTION = 0.15					# If more than this % of a state's population are slaves, do not enslave any more pops under debt slavery
 
 	SLAVE_TRADE_MIN_VACANCIES_NEEDED_TO_IMPORT = 500 # There needs to be at least this many (non-subsistence) vacancies in buildings that can be filled by slaves in order for slave import to happen
 	SLAVE_TRADE_MIN_POPULATION_TO_EXPORT = 100000	 # There needs to be at least this many people in the state in order for it to be selected, or remain valid, as a slave import target
@@ -548,13 +629,23 @@ NEconomy = {
 
 	GOODS_DEFAULT_TRADE_QUANTITY = 10				# Base quantity traded by trade centers if not otherwise specified in goods type
 
+	MIN_POPS_PER_PROFESSION = 3						# A building can hire at least this many pops in a profession, even if it has fewer than this number of pops available
+	POPS_PER_PROFESSION_LOG_BASE = 10				# The number of pops in a profession is calculated as logarithm of employees count with this base
+
 	ESTABLISH_COLONY_PROVIDE_PORT = yes				# If establishing a colony should build a port for coastal colonies in order to immediately connect them to the market.
 	ESTABLISH_COLONY_PORT_COST = 100000				# How much money it costs to establish a coastal colony that builds a port
 	ESTABLISH_COLONY_PORT_LEVEL = 1					# What level port you get when establishing a coastal colony
 
-	SHIPPING_LANE_CONVOY_COST_SCALING = 0.1			# The cost for a shipping lane for each node beyond the first. So at 0.1 it goes 1.0, 1.1, 1.2 and so on.
-	GOODS_DEFAULT_CONVOY_COST_MULTIPLIER = 1			# The convoy cost of shipping a single unit of goods (can be overriden in defines)
-	OVERSEAS_INFRASTRUCTURE_CONVOY_COST_MULTIPLIER = 2	# Convoy cost for each infrastructure usage in overseas state for port connection shipping lanes
+	SHIPPING_LANE_MERCHANT_MARINE_COST_SCALING = 0.15	# Added to shipping lane cost multiplier for each multiple of expected distance beyond the first
+	GOODS_DEFAULT_MERCHANT_MARINE_COST_MULTIPLIER = 1	# The merchant marine cost of shipping a single unit of goods (can be overridden in defines)
+	OVERSEAS_INFRASTRUCTURE_MERCHANT_MARINE_COST_MULTIPLIER = 0.1	# Merchant marine cost for each infrastructure usage in overseas state for port connection shipping lanes
+	MERCHANT_MARINE_GOODS_KEY = "merchant_marine"		# The goods key used for merchant marine demand
+
+	SUPPLY_NETWORK_SHORTAGE_THRESHOLD = 0.5				# If merchant marine sell/buy ratio is lower than this, start applying supply network strength penalties
+	SUPPLY_NETWORK_SHORTAGE_INCREASE_SPEED = 0.1		# Supply network shortage penalty increases by this fraction of the target each week
+	SUPPLY_NETWORK_SHORTAGE_DECREASE_SPEED = 0.1		# Supply network shortage penalty decreases by this fraction of MAX each week
+	SUPPLY_NETWORK_SHORTAGE_PENALTY_MIN = 0.05			# Minimum supply network shortage penalty when any shortage exists
+	SUPPLY_NETWORK_SHORTAGE_PENALTY_MAX = 0.5			# Maximum supply network shortage penalty
 
 	DEFAULT_EXPORT_TARIFFS = low_tariffs					# The default export tariff level that is applied when nothing is set in history
 	DEFAULT_IMPORT_TARIFFS = low_tariffs					# The default import tariff level that is applied when nothing is set in history
@@ -569,8 +660,6 @@ NEconomy = {
 	SUBVENTION_LEVEL_EFFECT_HIGH = 0.5					# The fraction of subvention rate applied at high level
 	SUBVENTION_LEVEL_EFFECT_MAXIMUM = 1.0				# The fraction of subvention rate applied at maximum level
 
-	REINVESTMENT_EFFICIENCY_MAX = 3.0					# Maximum conversion of reinvestment to investment pool
-	REINVESTMENT_BASE_EFFICIENCY_THRESHOLD = 50000000	# Below this amount of GDP, increase reinvestment multiplier on a linear scale up to REINVESTMENT_EFFICIENCY_MAX at 0
 	REINVESTMENT_SUBSISTENCE_FRACTION_REDUCTION = 0.5	# Reinvestment from pops in ownership buildings is multiplied by ( 1 - this * the share of levels owned that are subsistence buildings )
 
 	COMPANY_OVER_LIMIT_BONUS_PENALTY_MIN = 0.33			# If the number of companies in the country exceeds the limit, all company bonuses get penalty. The penalty is scaled proportionally to the limit (exceeding the limit by 100% reduces bonuses by 100%) and the minimum value is this
@@ -585,9 +674,9 @@ NEconomy = {
 	COMPANY_PROSPERITY_PRODUCTIVITY_MAX = 100				# Max target prosperity from productivity
 	COMPANY_PROSPERITY_EMPLOYED_LEVELS_MULTIPLIER = 1			# Companies gain this much target prosperity from number of fully employed building levels
 	COMPANY_PROSPERITY_EMPLOYED_LEVELS_MAX = 50					# Max target prosperity from fully employed building levels
-	COMPANY_PROSPERITY_POPULARITY_MULTIPLIER = 0.2				# Companies gain this much target prosperity, scaled by the popularity of its executive
-	COMPANY_PROSPERITY_POPULARITY_MAX = 20						# Max target prosperity from popularity
-	COMPANY_PROSPERITY_POPULARITY_MIN = -20						# Min target prosperity from popularity
+	COMPANY_PROSPERITY_POPULARITY_MULTIPLIER = 0.1				# Companies gain this much target prosperity, scaled by the popularity of its executive
+	COMPANY_PROSPERITY_POPULARITY_MAX = 10						# Max target prosperity from popularity
+	COMPANY_PROSPERITY_POPULARITY_MIN = 0						# Min target prosperity from popularity
 	COMPANY_PROSPERITY_WEEKLY_INCREASE_BASE = 0.2				# Base amount of prosperity increase towards target value each week
 	COMPANY_PROSPERITY_WEEKLY_INCREASE_SCALED = 0.04			# Prosperity increase towards target value each week, for each fully employed building level the company has
 	COMPANY_PROSPERITY_WEEKLY_INCREASE_SCALED_MAX = 0.8			# Max value for weekly prosperity increase from employed levels
@@ -610,7 +699,7 @@ NEconomy = {
 	COLLECTIVIZATION_DEBT_RATIO = 0.5					# Ratio of the country max debt can be used for collectivizing
 	MIN_COLLECTIVIZATION_BUDGET = 1000000				# Min size of a collectivizing budget
 	DYNAMIC_INDUSTRY_CHARTER = no						# Do we want to use dynamic industry charter instead of scripted ones
-	COMPANY_INFLUENCE_LEVEL_STEPS = { 10 25 50 100 250 500 }
+	COMPANY_INFLUENCE_LEVEL_STEPS = { 10 50 100 250 500 1000 1500 2500 5000 10000 }
 	COMPANY_CHARTER_AUTHORITY_COST = 100				# Cost of establishing a company charter
 
 	# Currently only used in loc, not logic
@@ -621,26 +710,40 @@ NEconomy = {
 	COUNTRY_MONOPOLY_MAX_COUNT = 5						# Maximum number of country monopolies a country can have
 	COUNTRY_MONOPOLY_AUTHORITY_COST = 100				# Cost of establishing a country monopoly
 
-	WORLD_MARKET_MONOPOLY_MIN_SHARE	= 0.5				# For a market to be considered to have a world market monopoly, it has to control a greater share of exports than this
 	MONOPOLY_PRICE_IMPACT = 0.2							# The price of a good is increased by this multiplier based on how much of its supply is considered to be under a monopoly
 
 	PRIVATIZATION_DISCOUNT_MONOPOLY = 0.2				# The cost of privatizing a building is multiplied by this for companies with a monopoly on that building type
+	PRIVATIZATION_DISCOUNT_COMPANY_ONLY = 0.1 			# The cost of a company privatizing a building is multiplied by this when non company privatization is forbidden (cumulative with PRIVATIZATION_DISCOUNT_MONOPOLY)
 
 	PRESTIGE_GOODS_INPUT_THROUGHPUT_BONUS = 0.2			# Bonus to throughput, scaled against proportion of input goods base value that is prestige goods
+
+	TOLL_RATE_NO_TOLLS = 0.0							# Toll rate on No Tolls setting. Value is multiplied with goods value crossing a strait
+	TOLL_RATE_LOW_TOLLS = 0.05							# Toll rate on Low Tolls setting. Value is multiplied with goods value crossing a strait
+	TOLL_RATE_MEDIUM_TOLLS = 0.10						# Toll rate on Medium Tolls setting. Value is multiplied with goods value crossing a strait
+	TOLL_RATE_HIGH_TOLLS = 0.20							# Toll rate on High Tolls setting. Value is multiplied with goods value crossing a strait
+	TOLL_RATE_MULTIPLIER_FULL_CONTROL = 2.0				# Multiplie on the above value if a country controls both sides of a strait
+	STRAIT_TOLL_RATE_COOLDOWN_MONTHS = 6				# After changing a toll rate on a strait, you must wait this long to change it again
+	STRAIT_ACCESS_SETTING_COOLDOWN_MONTHS = 6			# After changing an access setting on a strait, you must wait this long to change it again
+	STRAIT_SETTING_COOLDOWN_GRACE_PERIOD_DAYS = 7		# After changing a strait setting, it takes this many days before the cooldown activates (to give you a chance to change your mind)
+	MAX_PIRATED_GOODS_PER_HUB = 0.25 					# Max % of goods that can be pirated in one Hub->Hub connection
+	PIRACY_SHIP_SPEED_TO_GOODS_RATIO = 0.003 			# The % of goods trade quantity that are stolen per speed of a ship.
+	PIRATED_GOODS_SALE_DISCOUNT = 0.5 					# How much % value goods we get when being sold and turned into income for the country
+	PIRACY_SELL_ORDERS_MIN_GOODS = 0.1					# The total amount of a good pirated needs to be at least this much to add it to sell orders, otherwise it's 100% lost
+
+	COSSACK_HOST_ARABLE_LAND_FRACTION = 0.2				# The fraction of a state's total arable land that a Cossack Host reserves, and grows into as land frees up
+	COSSACK_HOST_REMOVAL_COOLDOWN_MONTHS = 120			# How long the country that established a Cossack Host must wait before it can disband it again
+	COSSACK_HOST_REMOVAL_RADICALIZATION_FACTOR = 0.5	# Radicalize this percentage of every pop working in a Cossack Host when it is disbanded
+	COSSACK_HOST_RECENT_REMOVAL_YEARS = 5				# How long after a Cossack Host is disbanded the state still counts as having recently removed one
 }
 
 NMilitary = {
 	POWER_PROJECTION_DIVISOR = 1000 				# Average of Offense and Defense is multiplied by manpower and divided by this to determine a unit's power projection
-	INITIAL_MANPOWER_COST_MULTIPLIER = 10 			# there is an extra cost for training new recruits, compared to maintenence of said recruits
-	MANPOWER_DIVISOR = 10000 						# the strategic goods needed by soldiers are counted in sets of
 	ATTRITION_RISK_EXILED_ARMY_ADD = 0.2			# Exiled formation has attrition risk increased by this
 	ATTRITION_RISK_ON_ENEMY_TERRITORY_ADD = 0.3		# Exiled formation on enemy territory has attrition risk additionally increased by this
 	MANPOWER_LOST_DUE_TO_ATTRITION_PER_WEEK_MIN = 0.04 	# The minimum percentage of manpower a unit can lose each week due to attrition
 	MANPOWER_LOST_DUE_TO_ATTRITION_PER_WEEK_MAX = 0.12 	# The maximum percentage of manpower a unit can lose each week due to attrition
 	ATTRITION_RECOVERY_RATE_BASE = 0.7				# Base recovery rate for units not participating in battles affected by attrition, e.g. casualties with 0.7 recovery rate would consist of 70% wounded and 30% deaths
 	ATTRITION_RECOVERY_RATE_RANDOM_RANGE = 0.1		# Randomness range for recovery rate for units not participating in battles affected by attrition
-	MIN_VARIABLE_DISTRIBUTION_PER_POP = 0
-	MAX_VARIABLE_DISTRIBUTION_PER_POP = 100
 	BATTLE_LETHALITY_MIN = 0.001
 	BATTLE_LETHALITY_MAX = 0.005
 	BATTLE_RAW_MANPOWER_INFLICTED_CASUALTY_RATIO = 0.5		# applied to the number of casualties caused by raw number of troops, ie without considering Offense/Defense - increasing this makes CE less important and battles more lethal
@@ -648,50 +751,27 @@ NMilitary = {
 	BATTLE_MAX_CASUALTY_DISADVANTAGE_PENALTY = 1.0  # a limit for the battle_casualties_disadvantage static modifier. 1.0 means a maximum of 100% penalty is applied.
 	MAX_CE_ADVANTAGE = 1
 	MIN_MANPOWER_CASUALTY_PER_ROUND = 5					# Minimum manpower losses per round
-	CASUALTY_MULTIPLIER_FOR_HIGHEST_PAID = 0.5		# Pops that are not the lowest paid profession in the building (e.g. officers) will have its casualties moderated by this multiplier (between 0-1)
 	MIN_USABLE_MANPOWER = 100						# Lowest manpower engaged in a battle limit (otherwise determined by combat width)
-	COMBAT_UNITS_PER_LEVEL = 1						# Number of combat units each level of military building can support. Must be the same for all recruitable buildings (barracks/conscription centers/naval bases)
 	BASE_MORALE_RECOVERED_PER_DAY = 0.03			# Default morale recovered is 3% per day
 
 	# Travel related
-    GENERAL_TRAVEL_PIXELS_TO_DAYS_SCALE = 0.045     # Used to convert a travel distance from pixels to days. Example: a travel of 500px becomes 500 * 0.05 = 25 days
-    GENERAL_TRAVEL_CAP = 50                         # Limits the travel time to GENERAL_TRAVEL_CAP days. The overseas penalty (GENERAL_TRAVEL_OVERSEAS_SCALE) is still applied.
-    GENERAL_AUTO_TRAVEL_MAX_DAYS = 30               # Disables auto traveling if the travel takes more than `GENERAL_AUTO_TRAVEL_MAX_DAYS`. Makes general standby the nearest HQ.
-    GENERAL_TRAVEL_OVERSEAS_SCALE = 1.25            # Used if a general is traveling overseas. So the total duration of the travel becomes Duration * GENERAL_TRAVEL_OVERSEAS_SCALE
-    GENERAL_TRAVEL_AUTO_REASSIGN_INSTANTLY = 15		# If General is being auto reassigned (front destruction for example) and travel time is below this number of days make them travel instantly
-    GENERAL_INVALID_TRAVEL_DAYS = 0                 # If our system fails to compute travel time due to invalid front/HQ position, then use this value as travel time instead. This prevents such cases from causing >300 days travels. This ignores GENERAL_TRAVEL_AUTO_REASSIGN_INSTANTLY.
+    COMMANDER_TRAVEL_PIXELS_TO_DAYS_SCALE = 0.045     # Used to convert a travel distance from pixels to days. Example: a travel of 500px becomes 500 * 0.05 = 25 days
+    COMMANDER_TRAVEL_MIN = 3                        	# Minimum travel time for commander to reach their new formation
+	COMMANDER_TRAVEL_MAX = 50                         # Limits the travel time to GENERAL_TRAVEL_MAX days.
+    EMBARKATION_MAX_DOCKED_FLEET_TRAVEL_DAYS = 30   # If the army's travel to a docked fleet's port exceeds this many days, search for a closer coastal state instead
 
 	FORMATION_TRAVEL_NETWORK_SPEED = 15				# (Temp) base speed of formations when they travel via the travel network
+	EMPTY_FLEET_MOVEMENT_SPEED = 100				# Movement speed of fleets with no ships, so they can still be moved
 
 	BATTLE_PLAN_ADVANCE_PROGRESS_TO_LAUNCH = 100 			# required accumulated advance progress to launch
 
-	BATTLE_BASE_MIN_PROVINCES_TAKEN = 4
-	BATTLE_BASE_MAX_PROVINCES_TAKEN = 12
-	BATTLE_PROVINCES_TAKEN_FRONT_PROVINCES_NUM_DIVISOR = 5		# Attacker takes (num provinces in front) divided by this as extra, clamped to BATTLE_BASE_MIN_PROVINCES_TAKEN and BATTLE_BASE_MAX_PROVINCES_TAKEN
-	BATTLE_PROVINCES_TAKEN_THEATER_PROVINCES_NUM_DIVISOR = 50	# Attacker takes (num provinces in theater) divided by this as extra, clamped to BATTLE_BASE_MIN_PROVINCES_TAKEN and BATTLE_BASE_MAX_PROVINCES_TAKEN
-	BATTLE_PROVINCES_TAKEN_ATTACKING_UNIT_SCALE = 0.02			# Multiply provinces taken by ( 1 + this * number of attacking units left at end of battle)
-	BATTLE_PROVINCES_TAKEN_MAX_DEPTH_MIN = 2					# Maximum distance from battle provinces that provinces can be taken by attacker (minimum)
-	BATTLE_PROVINCES_TAKEN_MAX_DEPTH_MAX = 10					# Maximum distance from battle provinces that provinces can be taken (maximum)
-	BATTLE_PROVINCES_TAKEN_MAX_DEPTH_FRONT_PROVINCES_NUM_DIVISOR = 50	# Num provinces in front is divided by this and added to maximum depth attacker can take provinces at
-	BATTLE_PROVINCES_TAKEN_MAX_DEPTH_THEATER_PROVINCES_NUM_DIVISOR = 500	# Num provinces in theater is divided by this and added to maximum depth attacker can take provinces at
-	DEFENSIVE_PROVINCES_RETAKEN_MAX_DEPTH = 1					# Maximum distance from battle provinces that provinces can be retaken in defensive battle
-	BATTLE_PROVINCES_TAKEN_THEATER_UNIT_SCALE = 2				# Scales number of provinces captured by theater-provinces / ( units-in-theater * this-define )
-	BATTLE_PROVINCES_TAKEN_MAX_EXTRA = 3                  		# If the selected provinces will cause split, capture the new theater as long as it has up to BATTLE_PROVINCES_TAKEN_MAX_EXTRA provinces. This might not respect the distance limit (BATTLE_PROVINCES_TAKEN_MAX_DEPTH).
-	BATTLE_PROVINCES_TAKEN_THEATER_MIN_SCALE = 0.01			# Number of provinces captured cannot result in a lower scaling factor than this due to BATTLE_PROVINCES_TAKEN_THEATER_UNIT_SCALE
-	BATTLE_PROVINCES_TAKEN_ABSOLUTE_MIN = 1					# The absolute least number of provinces that can be captured in a successful advance, after all scaling has been applied
 
-	CONVOY_RAIDING_STRENGTH_MULT = 0.3					# How strong each Convoy raiding point is ( num flotillas * ce offense )
-	CONVOY_RAIDING_COOLDOWN_DAYS_MIN = 10					# Min days until the next convoy raiding in the sea node
-	CONVOY_RAIDING_COOLDOWN_DAYS_MAX = 30					# Max days until the next convoy raiding in the sea node
+	CONVOY_RAIDING_STRENGTH_MULT = 0.3						# How strong each Convoy raiding point is
 	CONVOY_RAIDING_DAMAGE_MIN_RANDOM_FACTOR = 0.5			# Actual convoy raiding damage is scaled between CONVOY_RAIDING_DAMAGE_MIN_RANDOM_FACTOR and CONVOY_RAIDING_DAMAGE_MAX_RANDOM_FACTOR to provide some random variability
 	CONVOY_RAIDING_DAMAGE_MAX_RANDOM_FACTOR = 1.0			# Actual convoy raiding damage is scaled between CONVOY_RAIDING_DAMAGE_MIN_RANDOM_FACTOR and CONVOY_RAIDING_DAMAGE_MAX_RANDOM_FACTOR to provide some random variability
-	CONVOY_RAIDING_DEFENSE_MULT = 0.15						# How much is Convoy raiding strength reduced by patrolling flotillas  ( num flotillas * ce defense )
-	CONVOY_RAIDING_MAX_DEFENSE = 0.90						# Example: the defender can never block more than 90% of the convoy damage they're currently taking
+	CONVOY_RAIDING_DEFENSE_MULT = 0.15						# How much is Convoy raiding strength reduced by patrolling ships  ( num ships * ce defense )
 
 	# Convoy recovery rate after being raided is based on a global and a local rate, using whichever is lower
-	CONVOY_RAIDING_GLOBAL_RECOVERY_RATE = 0.001				# The rate at which damaged convoys are replaced each day, relative to total number of produced convoys in the raided country
-	CONVOY_RAIDING_LOCAL_RECOVERY_RATE = 0.01				# The rate at which damaged convoys are replaced each day, relative to total number of convoys passing through the sea node
-	CONVOY_RAIDING_RECOVERY_RATE_PEACETIME_FACTOR = 4		# While a country is at peace, convoys will be restored this much faster
 
 	MIN_OFFENSE_DEFENSE = 1									# The absolute lowest Offense or Defense a unit can have
 
@@ -705,17 +785,24 @@ NMilitary = {
 	MIN_MOBILIZATION_PER_DAY = 0.05				# minimum mobilization gained per day by each mobilizing battalion (the last unit to gain mobilization in a state might have to do with whatever is left)
 	MAX_MOBILIZATION_PER_DAY = 0.20				# maximum mobilization gained per day by each mobilizing battalion
 
-	BASE_BATTALION_CONVOY_COST = 10				# Cost in convoys per Battalion for shipping lanes
-
 	FRONT_MARKER_ADVANTAGE_PREDICTION_MIN_COMBAT_POWER = 0.01 # Used as a minimum value when calculating the Front Advantage
 	BATTLE_CONDITION_MIN_TICKS_BETWEEN_UPDATE_DEFAULT = 40	# Unless otherwise specified on the battle condition type, battle conditions will not update until at least this many ticks has passed
 	BATTLE_CONDITION_CHANCE_TO_UPDATE_PER_EXTRA_TICK = 0.01 # For each tick that has passed since the minimum number of ticks, this chance to refresh battle conditions (i.e. 13 ticks after min, there's 13% chance of switching)
 
-	DEFAULT_ORDER_GENERAL = "advance"						# Default order for generals
-	DEFAULT_ORDER_ADMIRAL = "interception_coast"			# Default order for admirals
+	DEFAULT_ORDER = "advance"						# Default order for generals
 
-	MAX_NUM_COMMANDERS_PER_FORMATION = 4	# The maximum number of commanders in a given Military Formation
-	MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER = 10		# Default command limit if formation has no commander
+	MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER = 20		# Default command limit if formation has no commander
+	LOW_COMMAND_LIMIT_GRACE_PERIOD_DAYS = 30				# How many days will it take for a formation whose units exceeds its command limit to start suffering penalties
+
+	INVALID_NAVAL_MISSION_GRACE_PERIOD_DAYS = 10			# How many days a fleet with an invalid naval mission will wait before going back to port
+
+	FORMATION_AUTO_MERGE_GRACE_PERIOD_DAYS = 3			# Only auto-merge units into formations created within this many days
+	FORMATIONS_MERGE_DISTANCE = 1						# Formations can be merged instantly within this distance
+
+	COMMANDER_SUFFICIENT_CAPACITY_MULT = 1.5				# Commanders of a type are considered sufficient if their cumulative command limit is at least this times the total active combat units of that type
+
+	UNNECESSARY_PROMOTION_PENALTY_YEARS = 5				# Duration in years of the interest group approval penalty for unnecessary promotions
+	RECENTLY_PROMOTED_YEARS = 5							# Duration in years of the loyalty bonus for recently promoted commanders
 
 	MILITARY_FORMATION_ORGANIZATION_MIN = 0										# The minimum amount of Organization a Military Formation will always retain despite exceeding their Command Limit
 	MILITARY_FORMATION_ORGANIZATION_MAX = 100									# The maximum amount of Organization a Military Formation requires to be considered at full Organization
@@ -724,16 +811,23 @@ NMilitary = {
 	MILITARY_FORMATION_ORGANIZATION_GAIN_MIN = 0.1								# The minimum amount of Organization a Military Formation can gain in a day
 	MILITARY_FORMATION_ORGANIZATION_SPECIAL_UNITS_ADD = -50						# Military Formation with too many special units gain this Organization penalty: Target = Target + ( excess ratio * this )
 	MILITARY_FORMATION_ORGANIZATION_EXILE_MULT = -1								# Exiled Military Formation has its Target Organization modified: Target = Target * ( 1 + this )
-	MILITARY_FORMATION_ORGANIZATION_SUPPLY_SHORTAGE_EFFECT_THRESHOLD = 0.05		# Supply shortage has to be at least this to have any effect
+	MILITARY_FORMATION_ORGANIZATION_SUPPLY_SHORTAGE_EFFECT_THRESHOLD = 0.25		# Organization penalty starts when supply drops below this ratio
+	MILITARY_FORMATION_SHORTAGE_BATTALION_ORG_WEIGHT = 0.25						# Organization-target weight of a battalion whose required goods are fully in shortage (1 = no penalty); interpolated by the battalion's goods shortage severity
+	MILITARY_FROMATION_MAX_RESUPPLY_RATIO_PER_WEEK = 0.1						# Each week, a military formation can resupply this fraction of its total supply need
+	MILITARY_FORMATION_MIN_RESUPPLY_PER_WEEK = 10								# Each week, a military formation can resupply at least this amount of its supply need
 	MOBILIZATION_OPTION_DIFFERENCE_ORGANIZATION_IMPACT = 20 # The penalty to Organization gained for each difference by merging units between Formations with different Mobilization Options
-	FLEET_PRESENCE_GAIN_PER_DAY = 0.02						# The amount of Presence a Fleet gains per day while stationary in a Sea Node
+	MOBILIZATION_OPTION_TOGGLE_PENALTY_MIN_MOBILIZATION = 0.5 # Toggling a Mobilization Option has no while-mobilized effects on an Army that is less than this mobilized
+	FLEET_PRESENCE_GAIN_PER_DAY = 0.02						# The amount of Presence a Fleet gains per day while in Mission Area
+	FLEET_PRESENCE_DECAY_PER_DAY = 0.02						# The amount of Presence a Fleet decays per day while not in Mission Area
+	FLEET_PRESENCE_TRANSPORTING_OR_INVADING = 1.0			# Sea Presence forced on fleets transporting armies or supporting a naval invasion
+	FLEET_GUARANTEED_BATTLE_SIZE = 0.5 						# It's guaranteed that half of the ships arrive regardless of sea presence
+	FLEET_SPOT_BASE_CHANCE = 0.00005						# Base chance to spot an enemy fleet, multiplied by the spotter's average Detection and the target's average Visibility
+	FLEET_SPOT_SCALING_MULTIPLIER = 0.01					# Scaling factor multiplier per total ship count when spotting a fleet
 
 	MILITARY_FORMATION_WEEKLY_MAX_UNIT_UPGRADES_ARMY = 0.1		# Each week a mobilized army can upgrade this (0.0-1.0) fraction of its total number of units.
 	MILITARY_FORMATION_WEEKLY_MAX_UNIT_UPGRADES_FLEET = 0.05	# Each week a mobilized fleet can upgrade this (0.0-1.0) fraction of its total number of units.
 
-	MANPOWER_RATIO_REQUIRED_TO_CLEAR_DEFEATED_ADMIRALS = 0.75	# A Defeated fleet without at least this ratio of current/max manpower will remain Defeated
-
-	MILITARY_FORMATION_AUTO_DEPLOY_DISTANCE_LIMIT = 150			# Armies are not auto-deployed to fronts that are located further than this pixel-distance from the army's current position
+	MILITARY_FORMATION_AUTO_DEPLOY_DISTANCE_LIMIT = 250			# Armies are not auto-deployed to fronts that are located further than this pixel-distance from the army's current position
 
 	BASECAMP_WANTED_FORMATIONS_SCORE = 1.0			# The more formations we need to add to the basecamp the higher the score
 	BASECAMP_DISTANCE_SCORE_THRESHOLD = 100			# Is multiplied with penalties below and then is subtracted from the basecamp score
@@ -744,19 +838,98 @@ NMilitary = {
 	BASECAMP_NUM_PROVINCES_SCORE = 0.05				# The more provinces around basecamp the higher the score
 
 	# Defines below control how much blockade strength is required to fully blockade a state
-	BLOCKADE_TARGET_STRENGTH_BASE = 10						# Base value for each coastal state
-	BLOCKADE_TARGET_STRENGTH_PER_TRADED_UNIT = 1			# Each unit of imports/exports in the market area increases required blockade strength by this (only for world market hubs)
-	BLOCKADE_TARGET_STRENGTH_PER_PRODUCED_UNIT = 1			# Each unit of goods produced in buildings affected by blockades (such as fisheries and shipyards) increases required blockade strength by this
-	BLOCKADE_TARGET_STRENGTH_PER_CONVOY = 1					# Each convoy passing through the state's port increases required blockade strength by this
+	# The base target strength is equal to the state_blockade_resistance_add modifier
+	BLOCKADE_TARGET_STRENGTH_MAXIMUM = 100000					# Required blockade strength cannot be higher than this
+	BLOCKADE_TARGET_STRENGTH_PER_TRADED_UNIT = 0.05				# Each base value of imports/exports in the market area increases required blockade strength by this (only for world market hubs)
+	BLOCKADE_TARGET_STRENGTH_PER_PRODUCED_UNIT = 0.075			# Each base value of goods produced in buildings affected by blockades (such as fisheries and shipyards) increases required blockade strength by this
+	BLOCKADE_TARGET_STRENGTH_PER_MERCHANT_MARINE = 10			# Each convoy passing through the state's port increases required blockade strength by this
 
-	BLOCKADE_WORLD_MARKET_ACCESS_IMPACT_SCALING = 0.75		# Reduction of world market access for blockaded world market hubs, scales against blockade level
-	BLOCKADE_SHIPPING_LANE_IMPACT_SCALING = 0.75			# Reduction of efficiency for blockaded shipping lanes, scales against blockade level of either start or end point, whichever is most blockaded
-	BLOCKADE_THROUGHPUT_IMPACT_SCALING = 0.75				# Reduction of throughput for buildings affected by blockades, scales against blockade level
+	BLOCKADE_WORLD_MARKET_ACCESS_IMPACT_SCALING = 0.75			# Reduction of world market access for blockaded world market hubs, scales against blockade level
+	BLOCKADE_SHIPPING_LANE_IMPACT_SCALING = 0.75				# Reduction of efficiency for blockaded shipping lanes, scales against blockade level of either start or end point, whichever is most blockaded
+	BLOCKADE_THROUGHPUT_IMPACT_SCALING = 0.75					# Reduction of throughput for buildings affected by blockades, scales against blockade level
+	BLOCKADE_SEA_PRESENCE_THRESHOLD = 0.5						# At what level of sea presence is the blockade effective
+	BLOCKADE_FORCED_BATTLE_LEVEL = 1.0							# A fleet undocking from a state with at least this blockade level will be forced into a battle with the blockading fleet
+
+	# Defines below control port bombardment effects on enemy coastal states
+	BOMBARDMENT_DEVASTATION_MAX = 25.0							# Maximum devastation that can be generated by port bombardment
+	BOMBARDMENT_DEVASTATION_RATE = 0.20							# Per day devastation increase, scales with effective bombardment level
+	BOMBARDMENT_BUILDING_DAMAGE_BASE_CHANCE = 0.02				# Base daily chance to reduce the level of a random coastal building, scales with effective bombardment level
+	BOMBARDMENT_SEA_PRESENCE_THRESHOLD = 0.1					# At what level of sea presence is the port bombardment effective
+
+	OFFICERS_TO_SERVICEMEN_RATIO_THRESHOLD = 0.75					# If the officer to servicemen ratio falls below this percentage from its ideal ratio for a building, the combat units provided by that building will start applying the effectiveness factor defined below. A threshold value means the effectiveness factor kicks in in later (when lacking more officers) [>= 0 and <= 1]
+	OFFICERS_TO_SERVICEMEN_RATIO_EFFECTIVENESS_FACTOR_MIN = -0.5	# The effectiveness factor to offense and defense applied to units provided by a building that completely lacks officers. -1 means -100%. Total offense and defence cannot drop below MIN_OFFENSE_DEFENCE. [>= -1 and <= 0]
+	OFFICERS_TO_SERVICEMEN_RATIO_EFFECTIVENESS_FACTOR_MAX = 0		# The effectiveness factor to offense and defense applied to units provided by a building that doesn't lack any officer. 0 means -0%, therefore units supplied by buildings that don't lack officers will fight at their full effectiveness allowed by their circumstances [>= OFFICERS_TO_SERVICEMEN_RATIO_EFFECTIVENESS_FACTOR_MIN and <= 0]
+
+	SAILORS_PER_ASSIGNMENT_SLOT = 50							# The number of sailors per ship assignment slot on Naval Administration buildings
+	SAILORS_PER_BUILDING_LEVEL = 1000							# The number of sailors per building level of Naval Administration
+	ACTIVE_SHIP_LIVING_CREW_PERCENTAGE = 0.1					# If a ship has this percentage of living crew or less, it is rendered inactive
+	DESTROYED_SHIP_LIVING_CREW_PERCENTAGE = 0					# If a ship has this percentage of living crew or less, it is destroyed while not in port
+	MINIMUM_SHIP_CREW_PERCENTAGE_TO_DEPLOY = 0.1				# A fleet cannot be deployed while any of its ships has less than this percentage of living crew, and at-sea fleets with such ships are sent home to re-crew
+	SHIP_PARTICIPATE_IN_UPRISING_CREW_PERCENTAGE = 0.33			# If at least this ratio of a ship's crew is from a rebelling state, the ship can participate in an uprising
+
+	SHIP_MAINTENANCE_SHIPYARD_PREMIUM_FACTOR = 0.2              # The profit margin shipyards get on maintenance costs (GoodsCost * (1 + this))
+	SHIP_MAINTENANCE_GOODS_TO_CONSTRUCTION_GOODS_FACTOR = 0.002	# The ratio of maintenance goods cost to construction goods cost for ships. Used to determine how many goods are needed for maintenance paid by shipyards
+	SHIP_UPKEEP_GOODS_TO_CONSTRUCTION_GOODS_FACTOR = 0.002		# The ratio of upkeep goods cost to construction goods cost for ships. Used to determine how many goods are needed for upkeep based on how many were needed for construction
+	SHIP_UPKEEP_GOODS_DOCKED_MULT = -0.8						# If the ship is docked, its upkeep goods cost is changed by this mult value
+	SHIP_CONSTRUCTION_COST_MODIFICATION_LEVEL_FACTOR = 1.05		# The construction cost of a ship is multiplied by this^(total modification levels)
+	SHIP_TEMPLATE_DEFAULT_MODIFICATION_LEVEL = 2				# Default modification level per slot used to calculate the default level cost for ship goods balancing
+	LOGISTICS_CENTER_SUPPLY_PER_LEVEL = 10						# Spawn a new level of logistics center for each this much base supply consumption from formations using this state as a supply hub
+	SUPPLY_SHIP_TYPE = "ship_type_supply_ship"  				# What ship type is code-side treated as the supply ship type. Changing this will very likely break things
+	SUPPLY_SHIP_MAINTENANCE_COST_PER_SHIP = 1					# Weekly maintenance cost per supply ship
+	SHIP_CONSTRUCTION_MAINTENANCE_FRACTION = 0.0003				# Fraction of a ship's total construction cost consumed weekly as construction point maintenance
+	SHIP_CONSTRUCTION_MAINTENANCE_PENALTY_THRESHOLD = 0.5		# Fulfillment ratio at or below which the maintenance penalty reaches 100%
+	SHIP_CONSTRUCTION_MAINTENANCE_MAX_HP_PENALTY_FRACTION = 0.05	# Max fraction of a ship's total HP lost per week at full maintenance penalty
+	SHIP_CONSTRUCTION_MAINTENANCE_DAMAGE_RATIO = 0.2			# Fraction of ships randomly selected to receive maintenance damage each week (0-1)
+	SUPPLY_SHIP_CONSTRUCTION_MAINTENANCE_FRACTION = 0.0003		# Fraction of supply ship construction cost consumed weekly as construction point maintenance
+	SUPPLY_SHIP_MAINTENANCE_STOCKPILE_REMOVAL_FRACTION = 0.05	# Max fraction of supply ships removed per week at full maintenance penalty
+	FLEET_RESUPPLY_SURPLUS = 0.25								# How much above the maintenance rate (where delivered supply equals consumed supply) will a fleet get supplied when attempting to increase it's supply level
+	ARMY_RESUPPLY_SURPLUS = 0.25								# How much above the maintenance rate (where delivered supply equals consumed supply) will an army get supplied when attempting to increase it's supply level
+	FLEET_SUPPLY_REPLENISH_SHIP_MULT = 1.1						# How much more supply ships requested by fleets when under max supply stockpile
+
+	SHIP_CREW_STARTING_VETERANCY_EXPERIENCE = 0						# The amount of experience crew for a ship starts with when recruited
+	SHIP_MAX_VETERANCY_EXPERIENCE = 1000 							# Experience cap for a ship. Should be higher than the highest veterancy level experience threshold.
+	SHIP_VETERANCY_EXPERIENCE_DECAY_RATE = 0.01						# Percentage of experience lost per week when not on a mission.
+	SHIP_VETERANCY_EXPERIENCE_MIN_DECAY = 1							# Minimum amount of experience lost per week due to decay (if decay applies), regardless of current experience
+	SHIP_VETERANCY_BASE_EXPERIENCE_GAIN_BATTLE_VICTORY = 5 		# Base experience gain for a ship that was in a battle that was won by its side.
+	SHIP_VETERANCY_BASE_EXPERIENCE_GAIN_BATTLE_DEFEAT = 2			# Base experience gain for a ship that was in a battle that was lost by its side.
+	SHIP_VETERANCY_BASE_EXPERIENCE_GAIN_BATTLE_SUNK_ENEMY_SHIP = 1	# Base experience gain for a ship for each ship it has sunk in battle.
+
+	SHIP_COMBAT_POWER_HULL_DAMAGE_MULTIPLIER = 0.75				# The multiplier applied to a ship's hull damage in calculating its combat power
+	SHIP_COMBAT_POWER_CREW_DAMAGE_MULTIPLIER = 0.25				# The multiplier applied to a ship's crew damage in calculating its combat power
+	SHIP_COMBAT_POWER_SPEED_MULTIPLIER = 3.0					# The multiplier applied to a ship's speed in calculating its combat power
+	SHIP_COMBAT_POWER_CREW_TO_HIT_POINTS_RATIO = 4				# How many hit points one point of crew is worth when deciding which of the two limits a ship's staying power
+	SHIP_COMBAT_POWER_ARMOR_EXPONENT = 0.15					# Armor is raised to this power in calculating combat power, so heavier armor helps but does not dominate
+	SHIP_COMBAT_POWER_READINESS_BASE = 10				# A ship's readiness gain is divided by this when scoring its combat power, so a ship at this much gain scores exactly its offensive capacity
+
+	COMBAT_UNIT_GROUP_MARINES_GROUP = "combat_unit_group_marines" # Marines type
+
+	FLAGSHIP_CHANGE_COOLDOWN_MONTHS = 60						# After changing flagship, you have to wait this many months before changing it again
+	FLAGSHIP_ON_WON_FAIR_COMBAT_POWER_RATIO_THRESHOLD = 0.5 	# The ratio between the combat power of the opposing side and the flagship's side needs to be at least this for on_flagship_battle_won to trigger
+
+	NAVAL_MISSION_SUPPLY_COST_FACTOR_SCALING = 0.1				# Additional supply cost (percent, 0-1) incurred per sea region beyond the first in a naval mission
+
+	NAVAL_MISSION_BASE_MAX_SEA_REGIONS = 2						# Base max number of sea regions that can be assigned to a fleet mission (before modifiers)
+
+
+	FRIENDLY_PORT_MAX_SUPPLY_DISTANCE_DISCOUNT = 0.5			# Maximum supply distance discount (0-1) when a formation is near a friendly port
+	FRIENDLY_PORT_MAX_DISTANCE = 2500							# Travel network distance at which the friendly port discount reaches zero
+
+	AI_FIND_FLEET_EXPECTED_DISTANCE = 25000						# Expected map distance for normalizing fleet-to-army distance scoring
+	DEFAULT_ARMY_COLOR = "army_color_6"
+	DEFAULT_FLEET_COLOR = "fleet_color_8"
+	ARMY_BUILDING_GROUP = "bg_army"
+	NAVAL_MISSION_TYPE_PROJECT_POWER = "naval_mission_type_project_power"
+	NAVAL_MISSION_TYPE_INTERCEPT = "naval_mission_type_intercept"
+	NAVAL_MISSION_TYPE_PROTECT_SUPPLY = "naval_mission_type_protect_supply"
 }
 
 NDiplomacy = {
 	DEFAULT_DIPLOMATIC_PLAY = "dp_default_treaty_article"
-	DEFAULT_WAR_GOAL_IS_HUMILIATION = yes # If this is false, default war goal is instead money transfer
+
+	# Default wargoal on the defender side,	only works for country-target wargoals.
+	# If treaty article is used, this will be money transfer.
+	# If left empty, no default wargoal is added.
+	DEFAULT_WAR_GOAL = ""
 
 	DEFAULT_TRUCE_MONTHS = 60
 	PEACE_DEAL_DURATION_IN_DAYS = 30
@@ -769,12 +942,13 @@ NDiplomacy = {
 	RECENTLY_CONQUERED_DURATION_MONTHS = 120
 	RECENTLY_LIBERATED_DURATION_MONTHS = 120
 
-	DIPLOMATIC_DEMAND_PENDING_APPROVAL_DAYS = 14  # Number of days before a demand is auto-declined and a diplomatic play starts
-	DIPLOMATIC_DEMAND_TIMEOUT_DAYS = 14  # Number of days before an accepted or rejected demand is deleted
+	DIPLOMATIC_DEMAND_PENDING_APPROVAL_DAYS = 14		# Number of days before a demand is auto-declined and a diplomatic play starts
+	DIPLOMATIC_DEMAND_TIMEOUT_DAYS = 14					# Number of days before an accepted or rejected demand is deleted
+	DIPLOMATIC_DEMAND_OBLIGATION_INFAMY_THRESHOLD = 25	# A demand with more Infamy than this is not reasonable: refusing it while an Obligation is called in does not repudiate the Obligation
 
-	DIPLOMATIC_ACTION_COOLDOWN_DAYS = 0				# Number of days you must wait between diplomatic actions/proposals
-	DIPLOMATIC_ACTION_PENDING_APPROVAL_DAYS = 30	# Number of days before a pending action is auto-declined
-	TREATY_PROPOSAL_PENDING_APPROVAL_DAYS = 30		# Number of days before a pending treaty proposal is auto-declined
+	DIPLOMATIC_ACTION_COOLDOWN_DAYS = 0					# Number of days you must wait between diplomatic actions/proposals
+	DIPLOMATIC_ACTION_PENDING_APPROVAL_DAYS = 30		# Number of days before a pending action is auto-declined
+	TREATY_PROPOSAL_PENDING_APPROVAL_DAYS = 30			# Number of days before a pending treaty proposal is auto-declined
 
 	DIPLOMATIC_PACT_COST_DEFAULT = 0					# The default maintenance in Influence for a pact
 	DIPLOMATIC_PACT_COST_MULT_FROM_INFAMOUS = 0.25		# Maintenance cost of a pact is increased by this when at Infamous level of infamy
@@ -782,13 +956,13 @@ NDiplomacy = {
 	DIPLOMATIC_PACT_COST_MULT_FROM_PARIAH = 1.00		# Maintenance cost of a pact is increased by this when at Pariah level of infamy
 	DIPLOMATIC_PACT_COST_LOBBY_CLOUT_MULT = 0.01		# Each point of clout from pro/anti-country lobbies reduces or increases the influence cost multiplier of maintaining pacts with them by this amount, depending on whether the pact matches their goals
 	DIPLOMATIC_PACT_COST_LOBBY_CLOUT_MAX = 0.5			# Cost multiplier impact of pro/anti-country lobbies cannot be greater than this
-	
+
 	TREATY_ARTICLE_COST_LOBBY_CLOUT_MULT = 0.01			# Each point of clout from pro/anti-country lobbies reduces or increases the influence cost multiplier of maintaining treaty articles with them by this amount
 	TREATY_ARTICLE_COST_LOBBY_CLOUT_MAX = 0.5			# Cost multiplier impact of pro/anti-country lobbies cannot be greater than this
 
-	RIVALRY_BASE_SCALING = 1.0
-	RIVALRY_SCALING_PER_INTEREST = 0.5
-	RIVALRY_MAX_SCALING = 2
+	RIVALRY_BASE_SCALING = 0.25							# Rivalry always gives at least this amount of influence scaling
+	RIVALRY_SCALING_PER_INTEREST_LEVEL = 0.25			# Rivalry gives this amount of influence scaling for each overlapping interest level
+	RIVALRY_MAX_SCALING = 2.0							# Rivalry influence scaling cannot exceed this number
 
 	RIVALRY_LOWER_RANK_SCALING_MULT = 0.5
 	RIVALRY_SCALING_LOBBY_CLOUT_MULT = 0.01 			# Each point of clout from pro/anti-country lobbies reduces or increases the influence gain from rivalry by this amount (anti increases, pro decreases)
@@ -807,7 +981,7 @@ NDiplomacy = {
 	REQUIRED_DAMAGE_RELATIONS_PROGRESS = -100		# How much change relations progress is needed to decrease relations by 1 point
 
 	INITIAL_LIBERTY_DESIRE = 50             							# Liberty Desire value which the Diplomatic Pact gets initialized to.
-	WEEKLY_LIBERTY_DESIRE_FROM_SUPPORT_INDEPENDENCE_TOTAL_MAX = 1		# Maximum weekly increase in liberty desire from all Support Independence targeting the country
+	WEEKLY_LIBERTY_DESIRE_FROM_SUPPORT_INDEPENDENCE_TOTAL_MAX = 0.5		# Maximum weekly increase in liberty desire from all Support Independence targeting the country
 
 	MIN_INFAMY = 0							# Infamy can't be lower than this
 	MAX_INFAMY = 1000						# Infamy can't be higher than this
@@ -840,37 +1014,10 @@ NDiplomacy = {
 	SWAY_OFFER_TRANSFER_STATE_MANEUVERS_COST = 10
 	SWAY_OFFER_TRANSFER_SUBJECT_MANEUVERS_COST = 10
 	SWAY_OFFER_BECOME_SUBJECT_MANEUVERS_COST = 5
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_JOIN_POWER_BLOC = 10
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_LEAVE_POWER_BLOC = 10
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_COLONIZATION_RIGHTS = 10
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_FORCE_NATIONALIZATION = 10
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_HUMILIATION = 20
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_UNIFICATION_LEADERSHIP = 30
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_OPEN_MARKET = 20
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_REGIME_CHANGE = 8
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_ANNEX_COUNTRY = 10
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_LIBERATE_COUNTRY = 30
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_MAKE_PROTECTORATE = 8
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_REDUCE_AUTONOMY = 5
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_INCREASE_AUTONOMY = 10
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_MAKE_TRIBUTARY = 8
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_MAKE_DOMINION = 8
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_CONQUER_STATE = 10
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_RETURN_STATE = 10
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_REVOKE_CLAIM = 5
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_REVOKE_ALL_CLAIMS = 0 # Can't be added, only for special plays
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_CONTAIN_THREAT = 1000
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_TRANSFER_SUBJECT = 8
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_LIBERATE_SUBJECT = 20
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_UNIFICATION = 100
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_INDEPENDENCE = 20
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_SECESSION = 100
-    SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_FACTOR = 1000000 # The amount of population by which the factor below is multiplied
+	SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_FACTOR = 10000 # The amount of population by which the factor below is multiplied
 	SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER = 0.03 # For each SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_FACTOR population in a country/state, multiply maneuvers cost by this
 	SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER_MAX_PER_STATE = 2.5 # Maneuvers population multiplier can't be higher than this for each state affected
 	SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER_MAX_TOTAL = 5 # Maneuvers population multiplier can't be higher than this, regardless of number of states affected
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_HOMELAND_FACTOR = -0.25 # Maneuvers cost is adjusted by this if the states taken/puppeted etc are Homelands of the aggressor
-	SWAY_OFFER_WARGOAL_MANEUVERS_COST_UNINCORPORATED_FACTOR = -0.5 # Maneuvers cost is adjusted by this if the states taken/puppeted etc are unincorporated
 
 	MAKE_WARGOAL_PRIMARY_DEMAND_MANEUVERS_COST = 0.5 	# Fraction of the wargoal's base maneuver cost that it costs to turn it into a primary demand
 	MAKE_WARGOAL_PRIMARY_DEMAND_INFAMY_AMOUNT = 0.5 	# Fraction of the wargoal's base infamy that is accured when you turn it into a primary demand
@@ -878,96 +1025,110 @@ NDiplomacy = {
 	ALLY_WARGOAL_MAX_MANEUVERS_COST = 25				# When an ally adds a 'free' wargoal in a play, it cannot have a maneuvers cost higher than this
 
 	PERSONAL_UNION_ACTION_NAME = "personal_union"
+	SUPPORT_SEPARATISM_ACTION_NAME = "support_separatism"
+	CULTURAL_MINORITY_MOVEMENT_TYPE = "movement_cultural_minority"
 	INCREASE_AUTONOMY_OF_SELF_NAME = "da_increase_autonomy_of_self"
 	INCREASE_AUTONOMY_OF_SUBJECT_ACTION_NAME = "da_increase_autonomy_of_subject"
 	DECREASE_AUTONOMY_OF_SUBJECT_ACTION_NAME = "da_decrease_autonomy"
 
+	WAR_GOAL_TRANSFER_SUBJECT_TYPE = "transfer_subject"
+	WAR_GOAL_UNIFICATION_TYPE = "unification"
+	WAR_GOAL_CONTAIN_THREAT_TYPE = "contain_threat"
+	WAR_GOAL_INDEPENDENCE_TYPE = "independence"
+	WAR_GOAL_HUMILIATION_TYPE = "humiliation"
+	WAR_GOAL_ENFORCE_TREATY_ARTICLE_TYPE = "enforce_treaty_article"
+	WAR_GOAL_CONQUER_STATE_TYPE = "conquer_state"
+	WAR_GOAL_REVOKE_ALL_CLAIMS_TYPE = "revoke_all_claims"
+	WAR_GOAL_RETURN_STATE_TYPE = "return_state"
+	WAR_GOAL_LIBERATE_COUNTRY_TYPE = "liberate_country"
+	WAR_GOAL_OPEN_MARKET_TYPE = "open_market"
+	WAR_GOAL_FOREIGN_INVESTMENT_RIGHTS_TYPE = "foreign_investment_rights"
+	WAR_GOAL_JOIN_POWER_BLOC_TYPE = "join_power_bloc"
+	WAR_GOAL_ANNEX_COUNTRY_TYPE = "annex_country"
+	WAR_GOAL_LIBERATE_SUBJECT_TYPE = "liberate_subject"
+	WAR_GOAL_RELEASE_AS_SUBJECT_TYPE = "release_as_subject"
+
 	WAR_GOAL_REPARATIONS_MONTHS = 60	# [>= 0]
+	WAR_GOAL_REPARATIONS_NATIONALIZATION_MIN_INCOME_FRACTION = 0.05	# [>= 0] Reparations mirror for force_nationalization: share of the enforcer's income transferred when almost nothing was nationalized
+	WAR_GOAL_REPARATIONS_NATIONALIZATION_MAX_INCOME_FRACTION = 0.20	# [>= 0] Reparations mirror for force_nationalization: share of the enforcer's income transferred when their entire GDP was nationalized
+	WAR_GOAL_REPARATIONS_OPEN_MARKET_INCOME_FRACTION = 0.10	# [>= 0] Reparations mirror for open_market: fixed share of the enforcer's income transferred
 	WAR_GOAL_COLONIZATION_RIGHTS_PACT_TYPE = "colonization_rights"
 	WAR_GOAL_COLONIZATION_RIGHTS_MONTHS = 60	# [>= 0]
 	WAR_GOAL_OPEN_MARKET_MONTHS = 60	# [>= 0]
 	WAR_GOAL_HUMILIATION_PACT_TYPE = "humiliation"
 	WAR_GOAL_HUMILIATION_MONTHS = 60	# [>= 0]
 	WAR_GOAL_CONTAIN_THREAT_MONTHS = 60	# [>= 0]
-	WAR_GOAL_MAKE_PROTECTORATE_SUBJECT_TYPE = "subject_type_protectorate"
-	WAR_GOAL_MAKE_TRIBUTARY_SUBJECT_TYPE = "subject_type_tributary"
-	WAR_GOAL_MAKE_DOMINION_SUBJECT_TYPE = "subject_type_dominion"
 	WAR_GOAL_TREATY_PORT_BUILDING_LEVEL = 1
 	WAR_GOAL_LIBERATE_COUNTRY_LIBERATOR_START_RELATIONS = 50
 	WAR_GOAL_LIBERATE_COUNTRY_OPPRESSOR_START_RELATIONS = -50
 	WAR_GOAL_CONTAIN_THREAT_YEARS_SINCE_CONQUEST = 10
 	WAR_GOAL_REGIME_CHANGE_MONTHS = 60 # Government in country with forced regime change is locked in for this number of months [>= 0]
-	WAR_GOAL_REGIME_CHANGE_MAX_IDEOLOGICAL_OPINION = -5 # If ideological opinion is above this, regime change can't be used
-	WAR_GOAL_REGIME_CHANGE_MIN_LAW_PROGRESSIVENESS_DIFFERENCE = 50 # If the difference between the target wargoal holder's laws in a law group are not at least this, don't change it as part of regime change
-	WAR_GOAL_REGIME_CHANGE_NUM_TIMES_TO_LOOP_THROUGH_LAWS = 3	# How many times do we loop through the laws to check what to change? This is done more than once in order to allow laws that are unlocked by other laws to be changed
 	WAR_GOAL_INCREASE_AUTONOMY_MIN_LIBERTY_DESIRE = 75 # A subject must have at least this much LD to use the increase autonomy wargoal
 	WAR_GOAL_INDEPENDENCE_MIN_LIBERTY_DESIRE = 90 # A subject must have at least this much LD to use the independence wargoal
-	
-	WAR_GOAL_INFAMY_POPULATION_SCALING_FACTOR = 1000000 # The amount of population by which the factor below is multiplied
+
+	WAR_GOAL_INFAMY_WORLD_SHARE_SCALE = 10000 # Infamy generated by taking a share of the world equal to 1, i.e. everything. Population and GDP shares are scaled by this
+	WAR_GOAL_INFAMY_POPULATION_WEIGHT = 0.375 # Weight of a state's share of world population in its base infamy value
+	WAR_GOAL_INFAMY_GDP_WEIGHT = 0.375 # Weight of a state's share of world GDP in its base infamy value
+	WAR_GOAL_INFAMY_FORCE_NATIONALIZATION_GDP_WEIGHT = 0.25 # Weight of the share of world GDP a country owns inside another when forcing its nationalization
+	WAR_GOAL_INFAMY_POPULATION_SHARE_MAX = 15 # A single state's population share can't contribute more base infamy than this
+	WAR_GOAL_INFAMY_GDP_SHARE_MAX = 15 # A single state's GDP share can't contribute more base infamy than this
+	WAR_GOAL_INFAMY_SHARE_SOFT_CAP = 10 # Above this, each of a state's population and GDP share contributions grows more slowly, until it reaches its max
+	WAR_GOAL_INFAMY_SHARE_SOFT_CAP_SLOPE = 0.5 # Fraction of a share contribution above WAR_GOAL_INFAMY_SHARE_SOFT_CAP that counts towards base infamy
+	WAR_GOAL_INFAMY_STATE_BASELINE = 1 # GDP and population of states always contribute at least this much infamy
+	INFAMY_GAME_RULE_VERY_LOW_MULT = 0.5 # Calculated infamy is multiplied by this under the Very Low infamy game rule
+	INFAMY_GAME_RULE_LOW_MULT = 0.75 # Calculated infamy is multiplied by this under the Low infamy game rule
+	INFAMY_GAME_RULE_HIGH_MULT = 1.25 # Calculated infamy is multiplied by this under the High infamy game rule
+	INFAMY_GAME_RULE_VERY_HIGH_MULT = 1.5 # Calculated infamy is multiplied by this under the Very High infamy game rule
+	WAR_GOAL_INFAMY_MAJOR_DEMAND_MIN = 3 # Floor for a major non-territorial demand, e.g. a law commitment
+	WAR_GOAL_INFAMY_MAJOR_DEMAND_MAX = 10 # Ceiling for a major non-territorial demand
+	WAR_GOAL_INFAMY_MODERATE_DEMAND_MIN = 2 # Floor for a moderate non-territorial demand, e.g. military access
+	WAR_GOAL_INFAMY_MODERATE_DEMAND_MAX = 5 # Ceiling for a moderate non-territorial demand
+	WAR_GOAL_INFAMY_MINOR_DEMAND_MIN = 1 # Floor for a minor non-territorial demand, e.g. transit rights
+	WAR_GOAL_INFAMY_MINOR_DEMAND_MAX = 3 # Ceiling for a minor non-territorial demand
+	WAR_GOAL_INFAMY_MONEY_TRANSFER_TARGET_SHARE_MULT = 80 # Infamy from the share of the target's income being demanded, multiplied by this
+	WAR_GOAL_INFAMY_MONEY_TRANSFER_SELF_SHARE_MULT = 40 # Infamy from the demanded money as a share of the demander's own tax income, multiplied by this
+	WAR_GOAL_INFAMY_MONEY_TRANSFER_SHARE_MIN = 2 # Floor for each of the two money transfer infamy factors
+	WAR_GOAL_INFAMY_MONEY_TRANSFER_SHARE_MAX = 20 # Ceiling for each of the two money transfer infamy factors
+	WAR_GOAL_INFAMY_MONEY_TRANSFER_DEFENDER_MULT = 0.5 # Infamy is multiplied by this when enforcing money transfer against a country that started the diplomatic play
+	WAR_GOAL_INFAMY_GOODS_TRANSFER_SHARE_MULT = 10 # Infamy from each goods transfer share factor, multiplied by this. A share of 1 is the entire market supply on either side
+	WAR_GOAL_INFAMY_GOODS_TRANSFER_SHARE_MIN = 2 # Floor for each of the two goods transfer infamy factors
+	WAR_GOAL_INFAMY_GOODS_TRANSFER_SHARE_MAX = 10 # Ceiling for each of the two goods transfer infamy factors
+	WAR_GOAL_INFAMY_GOODS_TRANSFER_GRAIN_MULT = 2.0 # Infamy is multiplied by this when the goods demanded are grain
+	WAR_GOAL_INFAMY_GOODS_TRANSFER_STAPLE_FOOD_MULT = 1.5 # Infamy is multiplied by this when the goods demanded are another staple food
+	WAR_GOAL_INFAMY_NON_COLONIZATION_FRACTION = 0.25 # Fraction of the total infamy value of the decentralized states in a region that a non colonization agreement costs
+	WAR_GOAL_INFAMY_NON_COLONIZATION_CLAIM_MULT = 1.5 # Infamy is multiplied by this if the target has a claim on a state in the region
+	WAR_GOAL_INFAMY_MINIMUM = 1 # Floor for a single state's infamy value, and for a war goal's total infamy after all multipliers
+	WAR_GOAL_INFAMY_STANDING_INCORPORATED_CAPITAL = 2.0 # Base infamy is multiplied by this if the state is its owner's incorporated capital
+	WAR_GOAL_INFAMY_STANDING_INCORPORATED_HOMELAND = 1.5 # Base infamy is multiplied by this if the state is an incorporated Homeland of its owner's primary cultures
+	WAR_GOAL_INFAMY_STANDING_INCORPORATED = 1.0 # Base infamy is multiplied by this if the state is incorporated but neither capital nor Homeland
+	WAR_GOAL_INFAMY_STANDING_UNINCORPORATED = 0.5 # Base infamy is multiplied by this if the state is unincorporated
+	WAR_GOAL_INFAMY_SHARED_LANGUAGE_FACTOR = -0.15 # Infamy is adjusted by this if the state is a Homeland of a culture present in it that shares a language with the aggressor's primary cultures
+	WAR_GOAL_INFAMY_SHARED_LANGUAGE_BONUS_FACTOR = -0.1 # Infamy is further adjusted by this on top of WAR_GOAL_INFAMY_SHARED_LANGUAGE_FACTOR if the aggressor has country_shared_language_infamy_reduction_bool
+	WAR_GOAL_INFAMY_CLAIM_FACTOR = -0.75 # Infamy is adjusted by this if the aggressor has a claim on the state
+	WAR_GOAL_INFAMY_ADJACENCY_FACTOR = -0.1 # Infamy is adjusted by this if the aggressor is adjacent to the state
+	WAR_GOAL_INFAMY_SCRIPTED_UNIFICATION_FACTOR = -0.7 # Infamy is adjusted by this if the aggressor and the state's owner qualify for one of the scripted unification plays against each other
+	WAR_GOAL_INFAMY_POPULATION_SCALING_FACTOR = 10000 # The amount of population by which the factor below is multiplied
 	WAR_GOAL_INFAMY_POPULATION_SCALING_MULTIPLIER = 0.03 # For each WAR_GOAL_INFAMY_POPULATION_SCALING_FACTOR population in a country/state, multiply infamy by this
 	WAR_GOAL_INFAMY_POPULATION_SCALING_MULTIPLIER_MAX_PER_STATE = 5 # Infamy population multiplier can't be higher than this for each state affected
-	WAR_GOAL_INFAMY_POPULATION_SCALING_MULTIPLIER_MAX_TOTAL = 50 # Infamy population multiplier can't be higher than this, regardless of number of states affected
 	WAR_GOAL_INFAMY_HOMELAND_FACTOR = -0.25 # Infamy is adjusted by this if the states taken/puppeted etc are Homelands of the aggressor
+	WAR_GOAL_INFAMY_HOMELAND_BONUS_FACTOR = -0.1 # Infamy is further adjusted by this on top of WAR_GOAL_INFAMY_HOMELAND_FACTOR if the aggressor has country_homeland_infamy_reduction_bool
 	WAR_GOAL_INFAMY_UNINCORPORATED_FACTOR = -0.5 # Infamy is adjusted by this if the states taken/puppeted etc are unincorporated
 	WAR_GOAL_INFAMY_REBELLING_SUBJECT_MULT = 0.25 # Infamy is multiplied by this for wargoals targeting a rebellious subject
 	WAR_GOAL_INFAMY_LOW_LIBERTY_DESIRE_SUBJECT_MULT = 0.25 # Infamy is multiplied by this for wargoals targeting a subject whose LD is below WAR_GOAL_INFAMY_LOW_LIBERTY_DESIRE_THRESHOLD
+	WAR_GOAL_INFAMY_REDUCE_AUTONOMY_LOW_LIBERTY_DESIRE_MULT = 0.5 # Reduce autonomy infamy is multiplied by this instead, so it costs a fifth of subjugation against a subject whose LD is below the threshold rather than two fifths
 	WAR_GOAL_INFAMY_LOW_LIBERTY_DESIRE_THRESHOLD = 25 # Threshold for WAR_GOAL_INFAMY_LOW_LIBERTY_DESIRE_SUBJECT_MULT
 	WAR_GOAL_INFAMY_RELATIONS_TARGET_IMPACT = -1 # Each point of infamy generated by an incident also has this impact on relations with the target
 	WAR_GOAL_INFAMY_RELATIONS_INTEREST_IMPACT = -0.5 # Each point of infamy generated by an incident also has this impact on relations with countries that have an interest in the target
 
-	WAR_GOAL_INFAMY_CONQUER_STATE = 5.0
-	WAR_GOAL_INFAMY_RETURN_STATE = 2.0
-	WAR_GOAL_INFAMY_MAKE_PROTECTORATE = 2.0
-	WAR_GOAL_INFAMY_MAKE_TRIBUTARY = 2.0
-	WAR_GOAL_INFAMY_MAKE_DOMINION = 2.0
-	WAR_GOAL_INFAMY_REDUCE_AUTONOMY = 2.0
-	WAR_GOAL_INFAMY_TRANSFER_SUBJECT = 2.0
-	WAR_GOAL_INFAMY_ANNEX_COUNTRY = 5.0
-	WAR_GOAL_INFAMY_REGIME_CHANGE = 0.5
-	WAR_GOAL_INFAMY_FORCE_NATIONALIZATION = 5.0
 
 	WAR_GOAL_INFAMY_DIPLO_PLAY_BACK_DOWN_REFUND = -0.75 # Refund of infamy for war goals that are dropped due to one side backing down in a diplo play (applied to initiator/target)
 	WAR_GOAL_INFAMY_DIPLO_PLAY_BACKER_REFUND = -1.00 	# Refund of infamy for war goals that are dropped for backers in a diplo play (due to play not escalating to war or backer switching sides)
 	WAR_GOAL_INFAMY_PEACE_REFUND = -0.5 				# Refund of infamy for war goals that are dropped due to a country capitulating or negotating peace without enforcing their wargoal
 	WAR_GOAL_INFAMY_REDUCTION_FOR_TARGET = -0.5 		# This much of a war goal's infamy value is removed from the target when target has it enforced on them
 
-	# Higher priority wargoals are executed first
-	WAR_GOAL_EXECUTION_PRIORITY_UNIFICATION = 200
-
-	WAR_GOAL_EXECUTION_PRIORITY_INDEPENDENCE = 100
-	WAR_GOAL_EXECUTION_PRIORITY_SECESSION = 99
-	WAR_GOAL_EXECUTION_PRIORITY_LEAVE_POWER_BLOC = 98
-	
-	WAR_GOAL_EXECUTION_PRIORITY_LIBERATE_COUNTRY = 90
-	
-	WAR_GOAL_EXECUTION_PRIORITY_ANNEX_COUNTRY = 80
-	
-	WAR_GOAL_EXECUTION_PRIORITY_RETURN_STATE = 70
-	WAR_GOAL_EXECUTION_PRIORITY_CONQUER_STATE = 69
-	
-	WAR_GOAL_EXECUTION_PRIORITY_CONTAIN_THREAT = 60
-	WAR_GOAL_EXECUTION_PRIORITY_TRANSFER_SUBJECT = 59
-	WAR_GOAL_EXECUTION_PRIORITY_LIBERATE_SUBJECT = 58
-	
-	WAR_GOAL_EXECUTION_PRIORITY_REVOKE_ALL_CLAIMS = 50
-	WAR_GOAL_EXECUTION_PRIORITY_REVOKE_CLAIM = 49
-	
-	WAR_GOAL_EXECUTION_PRIORITY_INCREASE_AUTONOMY = 40
-	WAR_GOAL_EXECUTION_PRIORITY_REDUCE_AUTONOMY = 39
-	
-	WAR_GOAL_EXECUTION_PRIORITY_JOIN_POWER_BLOC = 30
-	WAR_GOAL_EXECUTION_PRIORITY_UNIFICATION_LEADERSHIP = 29
-	
-	WAR_GOAL_EXECUTION_PRIORITY_REGIME_CHANGE = 20
-	WAR_GOAL_EXECUTION_PRIORITY_OPEN_MARKET = 19
-	WAR_GOAL_EXECUTION_PRIORITY_HUMILIATION = 18
-	WAR_GOAL_EXECUTION_PRIORITY_FORCE_NATIONALIZATION = 17
-	WAR_GOAL_EXECUTION_PRIORITY_FOREIGN_INVESTMENT_RIGHTS = 16
-	WAR_GOAL_EXECUTION_PRIORITY_COLONIZATION_RIGHTS = 15
-	
-	WAR_GOAL_EXECUTION_PRIORITY_MAKE_DOMINION = 14
-	WAR_GOAL_EXECUTION_PRIORITY_MAKE_TRIBUTARY = 13
-	WAR_GOAL_EXECUTION_PRIORITY_MAKE_PROTECTORATE = 12
+	WAR_OUTCOME_MIN_WARGOAL_IMPACT = 10				# Minimum impact value for a wargoal when calculating war outcomes
+	WAR_OUTCOME_VICTORY_RATIO = 2.0					# Below this ratio of enforced wargoal impact, a victory is considered to be limited. If ratio is above this but both sides still enforced wargoals, it's a victory. If one side enforced all its wargoals and the other side enforced none, it's a total victory.
+	WAR_OUTCOME_VICTORY_MIN_ENFORCEMENT_RATIO = 0.5	# A side must enforce at least this fraction of their total wargoal impact to qualify for a victory, otherwise it is a limited victory
 
 	DIPLOMATIC_PLAY_ABANDON_SUPPORT_RELATIONS_IMPACT = 50
 	DIPLOMATIC_PLAY_ESCALATION_DAILY = 1
@@ -985,7 +1146,18 @@ NDiplomacy = {
 
 	BASE_WAR_SUPPORT = 100
 	MAX_WAR_SUPPORT = 100
-	MIN_WAR_SUPPORT = -100
+	MIN_WAR_SUPPORT = 0
+	WAR_SUPPORT_DRIFT_TARGET = 50							# War support drifts toward this value each beat; drift strength scales with distance from it (strongest at 0 and 100)
+	WAR_SUPPORT_INITIAL_FACTOR_MULT = 10					# The one week of entry-factor pressure is multiplied by this into the initial war support's one-off offset from the base value
+	WAR_SUPPORT_INITIAL_FLOOR = 50							# A war starts at 100 plus the country's entry disposition, clamped no lower than this
+	WAR_SUPPORT_INITIAL_FLOOR_NEGOTIATOR = 75				# Higher initial floor for the side's peace negotiator
+	WAR_SUPPORT_CONFIDENT_THRESHOLD = 75					# At or above this war support a country is winning and will not consider peace on war-support grounds
+	WAR_SUPPORT_RADICALIZATION_THRESHOLD = 25				# At or below this war support (the red band) the low-war-support penalties begin (combat malus + radicalization); severity grows non-linearly toward war support 0
+	WAR_SUPPORT_RADICALIZATION_CURVE_LINEARITY = 0.58		# Shape of the low-war-support severity curve for radicalization: 1 = linear from the threshold, 0 = quadratic (back-loaded toward war support 0); 0.58 gives ~0.3 severity at war support 15
+	WAR_SUPPORT_MILITARY_MALUS_CURVE_LINEARITY = 0.58		# Shape of the low-war-support severity curve for the combat malus (same meaning as WAR_SUPPORT_RADICALIZATION_CURVE_LINEARITY)
+	WAR_SUPPORT_LIBERTY_DESIRE_CURVE_LINEARITY = 0.58		# Shape of the low-war-support severity curve for a subject's Liberty Desire, applied in liberty_desire_weekly_change (same meaning as WAR_SUPPORT_RADICALIZATION_CURVE_LINEARITY)
+	WAR_SUPPORT_LIBERTY_DESIRE_WEEKLY_MAX = 1				# Weekly Liberty Desire a subject fighting alongside its overlord gains at war support 0, scaled down by the curve above towards the threshold
+	WAR_SUPPORT_FROM_LIBERATION = 50						# Instant war support a subject gets when it is liberated or wins its independence in a war, so it does not immediately capitulate on its own
 
 	# Definitions for all the diplomatic catalysts that are called from code instead of script
 	# If these are changed, they also need to be changed in the database and vice versa
@@ -1005,6 +1177,7 @@ NDiplomacy = {
 	DIPLOMATIC_CATALYST_TYPE_AUTONOMY_DECREASED = "catalyst_autonomy_level_decreased"
 	DIPLOMATIC_CATALYST_TYPE_GAINED_INDEPENDENCE = "catalyst_gained_independence"
 	DIPLOMATIC_CATALYST_TYPE_BECAME_SUBJECT = "catalyst_became_subject"
+	DIPLOMATIC_CATALYST_TYPE_BECAME_OVERLORD = "catalyst_became_overlord"
 	DIPLOMATIC_CATALYST_TYPE_DIPLOMATIC_INCIDENT = "catalyst_diplomatic_incident"
 	DIPLOMATIC_CATALYST_TYPE_PACT_FORMED = "catalyst_pact_formed"
 	DIPLOMATIC_CATALYST_TYPE_PACT_BROKEN = "catalyst_pact_broken"
@@ -1035,6 +1208,12 @@ NDiplomacy = {
 	DIPLOMATIC_CATALYST_TYPE_OVERTAKEN_IN_PRESTIGE_RANK = "catalyst_overtaken_in_prestige_rank"
 	DIPLOMATIC_CATALYST_TYPE_REVOLUTION_SUCCESSFUL = "catalyst_revolution_successful"
 	DIPLOMATIC_CATALYST_TYPE_BECAME_RECOGNIZED = "catalyst_became_recognized"
+	DIPLOMATIC_CATALYST_TYPE_STRAIT_TOLL_HIGH = "catalyst_strait_toll_high"
+	DIPLOMATIC_CATALYST_TYPE_STRAIT_TOLL_REDUCED = "catalyst_strait_toll_reduced"
+	DIPLOMATIC_CATALYST_TYPE_STRAIT_NO_MILITARY = "catalyst_strait_no_military"
+	DIPLOMATIC_CATALYST_TYPE_STRAIT_CLOSED = "catalyst_strait_closed"
+	DIPLOMATIC_CATALYST_TYPE_STRAIT_OPENED = "catalyst_strait_opened"
+	DIPLOMATIC_CATALYST_TYPE_STRAIT_PARTIALLY_OPENED = "catalyst_strait_partially_opened"
 
 	# If country's prestige/rank score position isn't at least this, don't apply any 'overtaken in rank' catalysts to it
 	DIPLOMATIC_CATALYST_MIN_SCORE_POSITION_FOR_OVERTAKE = 10
@@ -1058,28 +1237,51 @@ NDiplomacy = {
 	PRESTIGE_FROM_COUNTRY_GDP_DIVISOR = 1000000
 	PRESTIGE_FROM_COUNTRY_GDP = 3 # Per PRESTIGE_FROM_COUNTRY_GDP_DIVISOR GDP
 	PRESTIGE_FROM_SUBJECT_GDP = 1.5 # Per PRESTIGE_FROM_COUNTRY_GDP_DIVISOR GDP in subjects
-	PRESTIGE_FROM_ARMY_POWER_PROJECTION = 0.03 # Per point of power projection from army combat power
-	PRESTIGE_FROM_NAVY_POWER_PROJECTION = 0.10 # Per point of power projection from navy combat power
-	PRESTIGE_FROM_SUBJECT_ARMY_POWER_PROJECTION = 0.0005 # Per point of power projection from army combat power in subjects
-	PRESTIGE_FROM_SUBJECT_NAVY_POWER_PROJECTION = 0.01 # Per point of power projection from navy combat power in subjects
+	PRESTIGE_FROM_NAVY_POWER_PROJECTION_HIT_POINTS_REFERENCE = 1150 # Each ship's power projection is multiplied by its max hit points divided by this, so larger hulls give more prestige
 
 	PRESTIGE_FROM_PRESTIGE_GOODS_PRODUCTION = 3 # Multiplier on usual prestige from goods leaderboards
 
 	PRESTIGE_MIN_NUM_COUNTRIES = 100 # If there's less countries using prestige than this in the game, we add some filler countries to adjust average prestige levels
 	FILLER_COUNTRY_PRESTIGE = 15
 
-	DAYS_TO_LOSE_POWER_RANK = 365
+	DAYS_TO_LOSE_POWER_RANK = 180
 	POWER_RANK_LOSS_THRESHOLD = 0.9
 
 	ARMY_POWER_PROJECTION_MODIFIER_MAX_SCALING = 1000 # Above this amount of army power projection, the country_army_power_projection static modifier provides no further benefit
-	NAVY_POWER_PROJECTION_MODIFIER_MAX_SCALING = 1000 # Above this amount of army power projection, the country_navy_power_projection static modifier provides no further benefit
+	NAVY_POWER_PROJECTION_MODIFIER_MAX_SCALING = 1100 # Above this amount of navy power projection, the country_navy_power_projection static modifier provides no further benefit
 
 	DEFAULT_STATES_REQUIRED_TO_RELEASE_COUNTRY = 0 # Applied if nothing is specified in country_creation
 	DEFAULT_STATES_REQUIRED_TO_FORM_COUNTRY = 0.75 # Applied if nothing is specified in country_formation
 	RELEASE_COUNTRY_AS_SUBJECT_RELATIONS_BOOST = 30
 	RELEASE_COUNTRY_AS_INDEPENDENT_RELATIONS_BOOST = 50
 
-	INTEREST_NUM_DAYS_CHANGE = 30
+	INTEREST_MAX_INVOLVEMENT = 10000				# Max involvement score for the interest tiers
+	INTEREST_GROWTH_RATIO = 0.02					# Each week, an interest's current involvement value grows by this proportion of the difference between its current involvement and target involvement
+	INTEREST_MIN_GROWTH = 10						# Each week, an interest's current involvement value grows by at least this much
+	INTEREST_DECAY_SPEED = 20						# Each week, an interest's current involvement value decays by this amount
+	INTEREST_CAPITAL_TARGET_INVOLVEMENT = 2500		# Target involvement score for having your capital in a strategic region
+	INTEREST_CAPITAL_NEIGHBOR_TARGET_INVOLVEMENT = 1500	# Target involvement score for having your capital in a neighboring strategic region
+	INTEREST_STATE_OR_CLAIM_TARGET_INVOLVEMENT = 7500		# Target involvement score for state or claim locality
+	INTEREST_STATE_OR_CLAIM_MIN_TARGET_INVOLVEMENT = 1500	# Minimum target involvement guaranteed when having any ownership or claims in a region
+	INTEREST_CLAIM_LOCALITY_WEIGHT = 0.20			# Each claim contributes this much locality weight (equivalent to owning this fraction of the whole state region)
+	INTEREST_GDP_TARGET_INVOLVEMENT = 2500			# Target involvement score multiplier for GDP share in a region
+	INTEREST_ARMY_TARGET_INVOLVEMENT = 0.33			# How much of army offense and defense is converted into target involvement for a present country
+	INTEREST_NAVY_TARGET_INVOLVEMENT = 1			# How much of navy power projection is converted into target involvement for a present country
+	INTEREST_MIN_INVOLVEMENT_RATIO = 0.1			# Minimum ratio of the article and pacts max involvement per article type or diplomatic pact
+	REGION_LOCALITY_SHARE_THRESHOLD = 0.25     		# If you have at least this share of a region's locality, you get the local interest in the region
+	REGION_LOCALITY_COUNTRY_INCORPORATED_SHARE_THRESHOLD = 0.25 # If at least this share of your total incorporated states are in a region, you get the local interest in the region
+	INTEREST_TIER_MIN_RELEVANT_RANK = 2				# Min rank of an interest tier to be considered relevant
+	INTEREST_TIER_MIN_VIOLATE_SOVEREIGNTY_RANK = 2	# Min interest tier rank for a country to be an "interested party" for Violate Sovereignty (receive event to join defender). Use 2 for engaged or 3 for influential;
+	INTEREST_ARMY_INVOLVEMENT_CAP = 5000			# Max involvement from army strength
+	INTEREST_NAVY_INVOLVEMENT_CAP = 2500			# Max involvement from navy strength
+	INTEREST_TREATY_PACT_INVOLVEMENT_CAP = 5000		# Max involvement from treaties and pacts
+	INTEREST_POWER_BLOC_MEMBER_TARGET_INVOLVEMENT = 2500	# Involvement generated by each non-subject power bloc member for the leader
+	INTEREST_TIER_REDUCTION_GRACE_PERIOD_DAYS = 30		# When a country increases its interest tier, this many days must pass before the tier can be reduced
+
+	STRAIT_MIN_INTEREST_TIER_FOR_CATALYST = 1		# Minimum interest tier required for a country to get a catalyst from strait closing to military access
+
+	REGION_LOCALITY_STATES_WEIGHT = 1				# Weight of the proportion of states you own in a region when calculating region locality
+	REGION_LOCALITY_POPULATION_WEIGHT = 1.25			# Weight of the proportion of population you own in a region when calculating region locality
 
 	RELATION_PENALTY_OVERLORD_KICK_BACKER_SUBJECT = -30		# When an overlord joins a diplomatic play they will force any subjects of theirs to become neutral if they are supporting the other side, this is a penalty to relations between the subject and overlord when that happens
 
@@ -1088,9 +1290,9 @@ NDiplomacy = {
 	ECONOMIC_DEPENDENCE_GDP_RATIO_BY_OTHER_FACTOR = 5				# Ex. if you own 15% of the other country's GDP, that works out to +0.75
 	ECONOMIC_DEPENDENCE_GDP_RATIO_BY_OTHER_MIN = 0
 	ECONOMIC_DEPENDENCE_GDP_RATIO_BY_OTHER_MAX = 5
-	ECONOMIC_DEPENDENCE_OTHER_GDP_RATIO_OWNED_FACTOR = 1
-	ECONOMIC_DEPENDENCE_OTHER_GDP_RATIO_OWNED_MIN = 0
-	ECONOMIC_DEPENDENCE_OTHER_GDP_RATIO_OWNED_MAX = 1
+	ECONOMIC_DEPENDENCE_OTHER_GDP_RATIO_OWNED_FACTOR = 20 			#More embarrassing if your subjects own your stuff than the other way round
+	ECONOMIC_DEPENDENCE_OTHER_GDP_RATIO_OWNED_MIN = -5 #This value is negative
+	ECONOMIC_DEPENDENCE_OTHER_GDP_RATIO_OWNED_MAX = 0
 	ECONOMIC_DEPENDENCE_GDP_PERCENTAGE_FACTOR = 1
 	ECONOMIC_DEPENDENCE_GDP_PERCENTAGE_MIN = 0
 	ECONOMIC_DEPENDENCE_GDP_PERCENTAGE_MAX = 1
@@ -1130,19 +1332,71 @@ NDiplomacy = {
 	BINDING_PERIOD_THRESHOLD_TO_EFFECTUATE_TREATY_OBLIGATIONS_DAYS = 30 	# When binding period is this many days or less, obligations are effectuated
 
 	TREATY_ARTICLE_MONEY_TRANSFER_ARTICLE_TYPE = "money_transfer"
+	TREATY_ARTICLE_SHIP_TRANSFER_ARTICLE_TYPE = "ship_transfer"
 	TREATY_ARTICLE_TREATY_PORT_ARTICLE_TYPE = "treaty_port"
 	TREATY_ARTICLE_INVESTMENT_RIGHTS_ARTICLE_TYPE = "foreign_investment_rights"
 	TREATY_ARTICLE_LAW_COMMITMENT_ARTICLE_TYPE = "law_commitment"
+	TREATY_ARTICLE_STRAIT_ACCESS_ARTICLE_TYPE = "strait_access"
+	TREATY_ARTICLE_TOLL_EXEMPTION_ARTICLE_TYPE = "toll_exemption"
+	TREATY_ARTICLE_NO_TOLLS_ARTICLE_TYPE = "no_tolls"
+	TREATY_ARTICLE_NO_STRAIT_CLOSURE_ARTICLE_TYPE = "no_strait_closure"
 	DEFAULT_WAR_REPARATIONS_MONEY_TRANSFER = 0.1
 	TREATY_PROPOSAL_COOLDOWN_DAYS = 7 			# The number of days before you can send another treaty proposal after having one rejected
 	TREATY_DEFAULT_BINDING_DURATION_YEARS = 5
+	TREATY_THREATEN_HOSTILITIES_DURATION_DAYS = 365
+	THREATEN_NAVAL_HOSTILITIES_COOLDOWN_DAYS = 1825					# 5 years before you can threaten naval hostilities against the same country again
+	NAVAL_HOSTILITIES_POINTS_MAX = 100								# Maximum damage points that can be inflicted in a single instance of naval hostilities
+	NAVAL_VULNERABILITY_MAX = 1.0									# Maximum naval vulnerability score. This is used to determine how afraid a country should be of naval hostilities.
+	NAVAL_VULNERABILITY_TRADE_MULTIPLIER = 0.75						# Vulnerability from trade: this value * (trade base cost / GDP) = vulnerability points
+	NAVAL_VULNERABILITY_COASTAL_GDP_MULTIPLIER = 0.5				# Vulnerability from coastal GDP: this value * (coastal GDP / GDP) = vulnerability points
+	NAVAL_VULNERABILITY_PRESTIGE_MULTIPLIER = 1.0					# Vulnerability from naval prestige: this value * (navy prestige / total prestige) = vulnerability points
+	NAVAL_HOSTILITIES_POINTS_SHIPS_SUNK_AT_FULL_FLEET = 500			# Damage points awarded when 100% of a country's fleet construction cost is sunk
+	NAVAL_HOSTILITIES_POINTS_BLOCKADE_GDP_WEEKLY = 20				# Damage points per week when 100% of a country's GDP is blockaded
+	NAVAL_HOSTILITIES_POINTS_PIRACY_GDP_WEEKLY = 20					# Damage points per week when 100% of a country's GDP in goods is seized via piracy
+	NAVAL_HOSTILITIES_POINTS_BOMBARDMENT_DEVASTATION = 20			# Damage points per unit of devastation added, scaled by state GDP / victim GDP
+	NAVAL_HOSTILITIES_POINTS_BOMBARDMENT_BUILDING_DESTROYED = 10	# Fixed damage points per building level destroyed by bombardment
+	PAST_TEMPORARY_HOSTILITIES_KEEP_YEARS = 20						# Number of years to keep temporary hostilities data after expiry
+	PIRACY_DAMAGE_TRACKING_WEEKS = 26								# Number of weeks of piracy damage history to keep for averaging
+	LIBERTY_DESIRE_FROM_OVERLORD_DIPLOMATIC_PLAY = 25				# Liberty Desire a direct subject gains when its overlord starts a diplomatic play against it
+	LIBERTY_DESIRE_FROM_OVERLORD_WAR_GOAL_MAX = 25					# Most Liberty Desire a direct subject can gain from one war goal its overlord enforces against it
+	STRAIT_MILITARY_LOSS_MAX_SHARE = 0.5							# Share of the sea reachable from its world market hub that a country must lose to a strait closure to count as fully cut off
+	STRAIT_MILITARY_SEVERANCE_TOTAL_SHARE = 0.25					# Share of its port GDP that a country must have cut off from its world market hub by a strait closure to count as fully cut off. A split coastline divides the navy, so this counts for far more than the ports' share of the economy
+	STRAIT_MILITARY_DETOUR_NO_LOSS_RATIO = 1.5					# A port or fleet region a closure leaves reachable only by a route this many times longer, or less, counts as not cut off at all
+	STRAIT_MILITARY_DETOUR_FULL_LOSS_RATIO = 3					# A port or fleet region a closure leaves reachable only by a route this many times longer, or more, counts as fully cut off. In between it counts in proportion
+	STRAIT_TRADE_DEPENDENCE_TOTAL_GDP_SHARE = 0.25					# Trade volume crossing one strait, as a share of yearly GDP, that counts as depending on it completely. Even a country sending all its trade through a single strait only has a trade volume worth a fraction of its GDP, so this is what that fraction is measured against
+	STRAIT_GRIEVANCE_MIN_DEPENDENCE = 5							# Dependence on a strait (0-100) below which its settings neither damage relations nor matter to strait treaties
+	STRAIT_GRIEVANCE_DAILY_PROGRESS_BASE = -1.6					# Daily relations progress with a strait controller for any country above the dependence cutoff, scaled by the setting multipliers below
+	STRAIT_GRIEVANCE_DAILY_PROGRESS_PER_DEPENDENCE = -4			# Additional daily relations progress at complete dependence on the strait, scaled by the setting multipliers below
+	STRAIT_GRIEVANCE_LOW_TOLLS_MULT = 0.5							# Multiplier on the strait grievance for Low tolls
+	STRAIT_GRIEVANCE_MEDIUM_TOLLS_MULT = 0.65						# Multiplier on the strait grievance for Medium tolls
+	STRAIT_GRIEVANCE_HIGH_TOLLS_MULT = 0.8							# Multiplier on the strait grievance for High tolls
+	STRAIT_GRIEVANCE_NO_MILITARY_MULT = 0.65						# Multiplier on the strait grievance for blocked military passage
+	STRAIT_GRIEVANCE_CLOSED_MULT = 1								# Multiplier on the strait grievance for a closed strait
+	STRAIT_GRIEVANCE_LOW_TOLLS_MIN_RELATIONS = 20					# Relations a strait grievance for Low tolls cannot push below
+	STRAIT_GRIEVANCE_MEDIUM_TOLLS_MIN_RELATIONS = 0					# Relations a strait grievance for Medium tolls cannot push below
+	STRAIT_GRIEVANCE_HIGH_TOLLS_MIN_RELATIONS = -20					# Relations a strait grievance for High tolls cannot push below
+	STRAIT_GRIEVANCE_NO_MILITARY_MIN_RELATIONS = 0				# Relations a strait grievance for blocked military passage cannot push below
+	STRAIT_GRIEVANCE_CLOSED_MIN_RELATIONS = -50						# Relations a strait grievance for a closed strait cannot push below
+	PIRACY_GRIEVANCE_TOTAL_GDP_SHARE = 0.005					# Goods seized by a pirate, as a share of the victim's yearly GDP, that count as the most severe piracy
+	PIRACY_GRIEVANCE_MIN_SEVERITY = 5					# Piracy severity (0-100) below which it does not damage relations
+	PIRACY_GRIEVANCE_DAILY_PROGRESS_BASE = -1					# Daily relations progress with a pirate for any victim above the severity cutoff
+	PIRACY_GRIEVANCE_DAILY_PROGRESS_PER_SEVERITY = -4					# Additional daily relations progress with a pirate at the most severe piracy
+	PIRACY_GRIEVANCE_SEVERE_GDP_SHARE = 0.005					# Goods seized by a pirate, as a share of the victim's yearly GDP, from which piracy can push relations down to PIRACY_GRIEVANCE_SEVERE_MIN_RELATIONS
+	PIRACY_GRIEVANCE_MODERATE_GDP_SHARE = 0.001					# Goods seized by a pirate, as a share of the victim's yearly GDP, from which piracy can push relations down to PIRACY_GRIEVANCE_MODERATE_MIN_RELATIONS
+	PIRACY_GRIEVANCE_SEVERE_MIN_RELATIONS = -50					# Relations severe piracy cannot push below
+	PIRACY_GRIEVANCE_MODERATE_MIN_RELATIONS = -20					# Relations moderate piracy cannot push below
+	PIRACY_GRIEVANCE_MIN_RELATIONS = 0					# Relations any other piracy cannot push below
+	VIOLATE_SOVEREIGNTY_IMPORTANT_THEATER_UNIT_SHARE = 0.05	# A war participant's land theater counts as important for Violate Sovereignty when it holds at least this share of the mobilizing and mobilized units of everyone in the war
+	DISBAND_ARMY_PRESTIGE_PENALTY_MULT = 1				# Disbanding a battalion costs this many times the prestige it was giving
+	DISBAND_NAVY_PRESTIGE_PENALTY_MULT = 2					# Disbanding a non-obsolete ship costs this many times the prestige it gives with a full crew
+	DISBAND_PRESTIGE_PENALTY_YEARS = 10						# The prestige penalty from disbanding decays linearly to zero over this many years
+	WAR_GOAL_REGIME_CHANGE_START_RELATIONS = 50
 }
 
 NPowerBlocs = {
 	MAX_PRINCIPLES = 4					# Max number of principles that a Power Bloc can have
 	INITIAL_PRINCIPLE_LEVELS = 1		# Max total levels of principles that a Power Bloc can have during formation
 	FORMATION_COOLDOWN_MONTHS = 24		# Cooldown in months between the attempts to form Power Blocs
-	JOIN_COOLDOWN_MONTHS = 6			# If a Country leaves a Power Bloc they cannot re-join before X months
 	LEAVE_COOLDOWN_MONTHS = 6			# If a Country joins a Power Bloc they cannot leave within X months
 	MIN_MEMBERS = 2 					# This is the minimum number of members that the bloc needs to have to be considered active. Members include the leader.
 	LEVERAGE_LOBBY_CLOUT_FACTOR = 500 	# Leverage gain is increased or decreased by the Lobby's total Clout * this factor
@@ -1161,9 +1415,6 @@ NPowerBlocs = {
 	MAX_LEVERAGE = 1000					# How much "raw" Leverage can be split between parties (the country itself + each Power Bloc)
 	LEVERAGE_WEEKLY_DRIFT_FACTOR = 0.02	# The delta between current Leverage and Target Leverage will be multiplied by this to determine the weekly Leverage drift
 	LEVERAGE_WEEKLY_DRIFT_MIN = 1		# At minimum, Leverage will drift by +/- this value each week, up/down to the target
-	LEVERAGE_INIT_STARTING_POWER_BLOC_UNCLAIMED_LEVERAGE_FACTOR = 0.5	# During initialization, a Power Bloc claims this fraction of a member's unclaimed leverage resulting from Leverage Resistance and 'lost leverage' in other Power Blocs' multipliers below
-	LEVERAGE_INIT_OTHER_BLOC_MEMBER_FACTOR = 0.3	# During initialization, multiply calculated target leverage by this if country is member of another bloc
-	LEVERAGE_INIT_NO_BLOC_FACTOR = 0.5				# During initialization, multiply calculated target leverage by this if country is not a member of any power bloc
 	COUNTRY_POPULATION_LEVERAGE_RESISTANCE_MODIFIER_DIVISOR = 1000000 		# Population divided by this is multiplied by country_leverage_resistance_per_population to give a certain amount of leverage per million people
 	COUNTRY_POPULATION_LEVERAGE_RESISTANCE_MODIFIER_MAX_MULTIPLIER = 100	# Max multiplier given by population. With the value above at 1 000 000, this means the cap for leverage resistance is at 100 000 000.
 }
@@ -1175,6 +1426,9 @@ NPops = {
 
 	DEFAULT_POP_TYPE = "laborers"				# Used by: create_pop effects; migration; injured military leaving their outposts; slaves default employment role; etc.
 	SLAVE_POP_TYPE = "slaves"					# This is the type of pop that debtors will become
+	ACADEMICS_POP_TYPE = "academics"			# Academic pops
+	OFFICERS_POP_TYPE = "officers"					# This is the type of pop that is considered military officers
+	SERVICEMEN_POP_TYPE = "soldiers"					# This is the type of pop that is considered military servicemen
 
 	POP_SIZE_PACKAGE = 10000					# "Normal" pop size used as a divisor on population when determining e.g. Needs to buy, wages to pay, etc
 
@@ -1187,10 +1441,10 @@ NPops = {
 	LOYALTIES_GAIN_GRACE_PERIOD_SHORT = "1972.1.1"		# Until this date, only a scaling part of the Radicals and Loyalists gained from SOL changes will be applied if the Short game rule is applied
 	LOYALTIES_GAIN_GRACE_PERIOD_LONG = "1975.1.1"		# Until this date, only a scaling part of the Radicals and Loyalists gained from SOL changes will be applied if the Long game rule is applied
 	LOYALTIES_GAIN_GRACE_PERIOD_EXTRA_LONG = "1980.1.1"	# Until this date, only a scaling part of the Radicals and Loyalists gained from SOL changes will be applied if the Extra Long game rule is applied
-	RADICALS_MAX_FROM_LOW_SOL = 0.15				# If pop is already this % radical, don't add more radicals from low SOL (Scales by delta between SoL and expected min SoL)
-	RADICALS_MAX_FROM_DISCRIMINATION = 0.5		# If pop is already this % radical, don't add more radicals from discrimination (Scales by literacy)
-	RADICALS_MONTHLY_FROM_LOW_SOL = 0.002		# Scales by delta between SoL and expected min SoL
-	RADICALS_MONTHLY_FROM_DISCRIMINATION = 0.005 # Scales by literacy
+	RADICALS_MAX_FROM_LOW_SOL = 0.075					# If pop is already this % radical, don't add more radicals from low SOL (Scales by delta between SoL and expected min SoL, so the whole pop is reached at a delta of 13.3)
+	RADICALS_MONTHLY_FROM_LOW_SOL = 0.003				# Scales by delta between SoL and expected min SoL
+	RADICALS_MONTHLY_FROM_LOW_WAR_SUPPORT = 0.02		# Fraction of the pop radicalized per month at full low-war-support severity (severity is 0 above the threshold, 1 at war support 0); each pop gets this on its monthly update
+	RADICALS_MAX_FROM_LOW_WAR_SUPPORT = 0.25			# If the pop is already this fraction radical, stop adding radicals from low war support (scaled by severity)
 
 	# Radicals Monthly indicates what fraction of the pop turns radical every month while starving
 	# Radicals max indicates at what max fraction of radicals we stop adding new ones due to starvation
@@ -1203,10 +1457,14 @@ NPops = {
 	RADICALS_MAX_FROM_STARVATION_SEVERE = 0.75 # Food Security = 0
 
 	ALLOW_ASSIMILATION_IN_HOMELANDS = no		# Can pops assimilate when living in their homelands?
-	ALLOW_ASSIMILATION_ACROSS_HERITAGES = yes 	# Can pops assimilate into pops of a different heritage?
+	ALLOW_ASSIMILATION_REQUIRE_HERITAGE_GROUP = no		# If yes, pops can only assimilate into cultures whose heritage trait is in the same heritage group as theirs (slaves always follow this rule)
+	ALLOW_ASSIMILATION_REQUIRE_HERITAGE_TRAIT = no		# If yes, pops can only assimilate into cultures with the same heritage trait as theirs (stricter than the heritage group rule)
+	# If both are no, pops can assimilate into the most accepted culture regardless of heritage. If both are yes, the heritage trait rule applies
+	# These rules only filter the cultures tied for the highest acceptance in the state; if none of them qualifies, the pop does not assimilate
 
 	ASSIMILATION_RATE = 0.002					# Percentage of pops who will Assimilate into a different Culture each month, if eligible
 	MIN_ASSIMILATION = 1						# If there is any assmiliation at least this many people will assimilate
+	ASSIMILATION_IN_HOMELAND_MULT = 0.75		# Assimilation rate is multiplied by this in homelands
 
 	CONVERSION_RATE = 0.002						# Percentage of pops who will Convert into a different Religion each month, if eligible
 	CONVERSION_UNINCORPORATED_MULT = 0.1 		# CONVERSION_RATE is multiplied by this in unincorporated states
@@ -1226,7 +1484,7 @@ NPops = {
 	MAX_DEMAND_ADJUSTMENT_BASE_AMOUNT = 0.01	# Controls how much a pop can change demand of a substituable goods in a single update (base)
 	MAX_DEMAND_ADJUSTMENT_SCALED_AMOUNT = 0.09	# Controls how much a pop can change demand of a substituable goods in a single update (scaled)
 	MAX_DEMAND_ADJUSTMENT_SCALE = 1.0			# At this delta between target and current demand, apply max demand adjustment scale
-	
+
 	PRESTIGE_GOOD_SOL_BONUS_SCALING = 0.4 		# Added multiplier to SoL, scales with % of pop buy package that is prestige goods
 	PRESTIGE_GOOD_SOL_MAX_BONUS = 0.2 			# Added multiplier to SoL from prestige goods cannot be higher than this
 
@@ -1241,15 +1499,17 @@ NPops = {
 	WORKING_ADULT_RATIO_SKEW_MAXIMUM = 2.0		# When the ratio of working adults to dependents is skewed, it tends to correct itself, this value clamps the maximum effect of this
 	DEPENDENT_CONSUMPTION_RATIO = 0.5			# Dependents consume this multiple of Needs compared to Working Adults
 
-	LITERACY_DIEOFF_BIAS = 0.7					# Percentage of literate pops who die of old age compared to the current literacy rate, the higher this value the faster the population becomes illiterate when literacy suffers
+	LITERACY_DIEOFF_BIAS = 1.0					# Percentage of literate pops who die of old age compared to the current literacy rate, the higher this value the faster the population becomes illiterate when literacy suffers
 
-	SOL_CHANGE_POP_IMPACT_FACTOR = 0.05			# How large part of a pop become more loyalist or radical as a result of a change in standard of living
+	DEFAULT_SOL_CHANGE_IMPACT_FACTOR = 0.03		# How large part of a pop become more loyalist or radical as a result of a change in standard of living, can be overriden on specific pop types
+	SOL_CHANGE_IMPACT_FACTOR_REDUCTION_START = 15	# Above amount of SoL, we start scaling down loyalists/radicals from SoL changes
+	SOL_CHANGE_IMPACT_FACTOR_REDUCTION_END = 30 	# At this amount of SoL, we apply maximum scaling down of loyalists/radicals from SoL changes
+	SOL_CHANGE_IMPACT_FACTOR_REDUCTION_SCALE = 9 	# Loyalists/radicals from SoL changes is divided by ( 1 + this ) at maximum scaling
 
 	SOL_STARVING_THRESHOLD = 5
 	SOL_STRUGGLING_THRESHOLD = 10
 
 	LOW_POP_THRESHOLD = 5000					# If a state has less than this amount of pops per arable land, apply the low pop modifier
-	HIGH_POP_THRESHOLD = 100000					# If a state has more than this amount of pops per arable land, apply the high pop modifier
 
 ##### MIGRATION #####
 
@@ -1268,16 +1528,52 @@ NPops = {
 	# Acceptance #
 	MIN_ACCEPTANCE_VALUE = 0													# It is both the minimum acceptance value a pop can have as well as the explicit threshold scripted for the first acceptance status [any signed 32 bit value]
 	MAX_ACCEPTANCE_VALUE = 100													# It is both the maximum acceptance value a pop can have as well as the (implied) upper bound of the last acceptance status [> MIN_ACCEPTANCE_VALUE]
-	ACCEPTANCE_FROM_HOMELAND_COMMUNITY = 10										# The amount of acceptance a pop gets from living in their homeland, applied statically on their Cultural Community
+	ACCEPTANCE_FROM_HOMELAND_COMMUNITY = 0										# The amount of acceptance a pop gets from living in their homeland, applied statically on their Cultural Community
+	ACCEPTANCE_FROM_NOT_HOMELAND_COMMUNITY = 0									# The amount of acceptance a pop gets from not living in their homeland, applied statically on their Cultural Community
 	MIN_REQUIRED_ACCEPTANCE_FOR_MIGRATION = 30		 							# If a pop would have less than this much acceptance in a target state, they won't mass migrate there
 	EXPECTED_ACCEPTANCE_INCREASE_TO_MIGRATE = 10                                # A pop will look to increase their acceptance by this much when mass migrating, but might accept less if mass migration attraction difference is high enough
 	MAX_ACCEPTANCE_RATIO_MULT_MIGRATION = 5										# A difference in acceptance between source and target in mass migrations will result in at most this much increased migration
+
+	BUCKET_MIGRATION_EXPIRATION_YEARS = 5									    # How long a migration bucket will be kept before it is removed
+	BUCKET_MIGRATION_THRESHOLD = 1000											# How many pops need to be in a bucket before it is executes migration
+	BUCKET_MIGRATION_MIN_LEFTOVER_THRESHOLD = 1000								# Minimum number of pops that can stay without being moved over to another state when a bucket migration is executed
+	MIGRATION_PULL_CULTURE_VACANCIES_MODIFIER = 0.25							# Modifies migration pull for pop if there is vacancies available for the pop culture
+	MIGRATION_PULL_CULTURE_NO_VACANCIES_MODIFIER = -0.5							# Modifies migration pull for pop if there is no vacancies available for the pop culture
 
 	# Cultural Communities #
 	CULTURAL_COMMUNITY_LINGER_TIME_WEEKS = 3									# When the last pop of a given culture leaves a state, the corresponding cultural community will be removed after this long
 	CULTURAL_COMMUNITY_MAX_PER_MONTH_CHANCE = 0.04
 	CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_ON_SPAWN = -0.3							# The percentage of the maximum cultural acceptance that should be added as a delta to the cultural community when it first appears
 	CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_DECAY_PER_MONTH = 0.25					# The amount of acceptance delta that will decay each month
+
+	# Cultural Fervor #
+	CULTURAL_FERVOR_MAX = 100													# The maximum value of cultural fervor
+	CULTURAL_FERVOR_MIN = 0														# The minimum value of cultural fervor
+	CULTURAL_FERVOR_DRIFT = 0.01												# Factor to control the monthly drift from current to target Fervor
+	CULTURAL_FERVOR_DRIFT_MIN = 0.05											# The minimum amount fervor will move towards its target (unless it would overshoot)
+
+	CULTURAL_FERVOR_LITERACY_IMPACT = 35										# The impact of pops literacy on the cultural fervor
+    CULTURAL_FERVOR_WAR_IMPACT = 20												# The impact of a war on the cultural fervor, unused
+    CULTURAL_FERVOR_CASUALTIES_IMPACT_MAX = 30									# The maximum impact of casualties from war and attrition on the cultural fervor
+	CULTURAL_FERVOR_CASUALTIES_RATIO_MAX = 0.1									# The ratio of dead to living that gives the maximum casualty impact on the cultural fervor
+    CULTURAL_FERVOR_ACADEMICS_IMPACT = 0.002									# The impact of pops education access on the cultural fervor per person
+	CULTURAL_FERVOR_ACADEMICS_IMPACT_CAP = 25											# Cap for the academics impact
+	CULTURAL_FERVOR_ACCEPTANCE_IMPACT = -0.05									# The impact of a pops acceptance on the cultural fervor
+
+	CULTURAL_FERVOR_NATIONALISM_IMPACT= 5										# The impact of nationalism on the cultural fervor, if all pops of a culture lives under nationalsim, then the cultural fervor will increase by this amount, else a fraction of it
+	CULTURAL_FERVOR_PAN_NATIONALISM_IMPACT = 5									# The impact of pan-nationalism on the cultural fervor, if all pops of a culture lives under pannationalsim, then the cultural fervor will increase by this amount, else a fraction of it
+
+
+	CULTURAL_FERVOR_OTHER_CULTURES_RELEASED_IMPACT = 10						# The impact on non-primary cultures in country where a culture gets released
+
+	CULTURAL_FERVOR_NATIONAL_AWAKENING_THRESHOLD = 25							# The fervor threshold over which it is possible for a culture to have a national awakening
+	CULTURAL_NATIONAL_AWAKENING_CHANCE_INCREASE_PER_FERVOR = 0.01				# The increase in chance per point of fervor of a national awakening happening once fervor is above the awakening threshold
+	CULTURAL_FERVOR_NATIONAL_AWAKENING_IMPACT = 20								# The impact on fervor from having a national awakening
+	CULTURAL_FERVOR_NATIONAL_AWAKENING_DEFAULT_LENGTH_MONTHS = 120				# The default length of a national awakening in months
+
+	CULTURAL_FERVOR_ASSIMILATIOM_EFFECT = 0.01									# The effect cultural fervor has on assimilation, it makes it this much harder to assimilate with higher fervor
+	CULTURAL_FERVOR_WAR_SUPPORT_EFFECT = 0.005									# The effect cultural fervor has on war support
+	CULTURAL_FERVOR_CONQUEST_RADICILIZATION_IMPACT = -0.005						# This modifies the radicialization of pops in a state when it is conquered by a country with a primary culture the same as the pops
 
 	# Slavery #
 	MIGRATION_MIN_POP_AMOUNT = 1												# No less than this amount of a pop can migrate each week (if any migration at all should happen)
@@ -1287,17 +1583,16 @@ NPops = {
 	MIGRATION_PULL_LOW_THRESHOLD = 0.75											# State must have a migration pull of less or equal than market average * this to get full amount of emigration
 
 	# Treaty Ports #
-	TREATY_PORT_INITIAL_MIGRATION = 10000										# This is the amount of people of the taker country's first primary culture to migrate to a treaty port upon establishment
+	TREATY_PORT_INITIAL_MIGRATION = 1000										# This is the amount of people of the taker country's first primary culture to migrate to a treaty port upon establishment
 
 ## Migration Attraction ##
 	MIGRATION_PULL_EMPTY_STATE = 100											# If a state has no pops at all, give it a huge migration pull
 	MIGRATION_PULL_FROM_LIVING_STANDARD = 2										# Migration pull from each point of average living standard in target state
-	MIGRATION_PULL_FROM_AVAILABLE_EMPLOYMENT = 1.5								# Migration pull is increased by for each 10k available non subsistence jobs
+	MIGRATION_PULL_FROM_AVAILABLE_EMPLOYMENT = 30								# Migration pull is increased by the % of available non subsistence jobs compared to employed non subsistence pops, multiplied by this
 	MIGRATION_PULL_FROM_AVAILABLE_EMPLOYMENT_MAX = 30							# Migration pull from available non subsistence jobs cannot exceed this
-	MIGRATION_PULL_FROM_AVAILABLE_ARABLE_LAND_MAX_EMPLOYMENT_MULTIPLIER = 0.75	# Count available arable land as though the subsistence farm has only this fraction of its max employment, so that massive states in China with mostly full subsistence farms don't get a huge migration boost
-	MIGRATION_PULL_FROM_AVAILABLE_ARABLE_LAND_EMPLOYMENT = 0.5					# Migration pull is increased by for each 10k available subsistence jobs
-	MIGRATION_PULL_FROM_AVAILABLE_ARABLE_LAND_EMPLOYMENT_MAX = 30				# Migration pull from available subsistence jobs cannot exceed this
-	MIGRATION_PULL_REDUCTION_FROM_UNEMPLOYMENT = 1								# Migration pull is reduced by this for each 10k unemployed pops
+	MIGRATION_PULL_FROM_AVAILABLE_SUBSISTENCE_EMPLOYMENT = 2					# Migration pull is increased by the % of available subsistence jobs compared to employed non subsistence pops, multiplied by this
+	MIGRATION_PULL_FROM_AVAILABLE_SUBSISTENCE_EMPLOYMENT_MAX = 10				# Migration pull from available subsistence jobs cannot exceed this
+	MIGRATION_PULL_REDUCTION_FROM_UNEMPLOYMENT = 50								# Migration pull is reduced by the % of unemployed pops compared to employed pops, multiplied by this
 	MIGRATION_PULL_REDUCTION_FROM_UNEMPLOYMENT_MAX = 50							# Migration pull reduction from unemployment cannot exceed this
 
 ## Market Migrations ##
@@ -1316,7 +1611,7 @@ NPops = {
 	MASS_MIGRATION_ORIGIN_MIN_TURMOIL = 0.15									# Must have at least this much turmoil in cultural homelands to create a migration target
 	MASS_MIGRATION_ORIGIN_MIN_EMIGRANTS = 100000								# A country must have at least this many possible migrants to trigger a mass migration
 	MASS_MIGRATION_TARGET_MAX_TURMOIL = 0.30									# Must have this or less turmoil among the culture for a country to be picked as a mass migration target
-	MASS_MIGRATION_TARGET_MIN_ARABLE_LAND = 20									# A state must have at least this much arable land to be a mass migration target
+	MASS_MIGRATION_TARGET_MIN_ARABLE_LAND = 10									# A state must have at least this much arable land to be a mass migration target
 	MASS_MIGRATION_STATE_MIN_MARKET_ACCESS = 0.7								# A state must have at least this much market access to their market to be a mass migration target or origin state
 	MASS_MIGRATION_SPAWN_CHANCE = 2 											# Per week for each potential mass migration, scales with turmoil (1 = 1%)
 	MASS_MIGRATION_SPAWN_CHANCE_STRUGGLING_FACTOR = 0.2 						# Chance increases by this for each point of SoL below 10 for a culture in a country
@@ -1349,7 +1644,7 @@ NPops = {
 	MAX_COLONIAL_GROWTH = 0.02							# Colonies can grow by this much at most per day
 	COLONY_SPEED_PROVINCE_SIZE_STANDARD = 50			# Sets a baseline for how large (in provinces) a colonizable state region is
 	COLONY_SPEED_PER_PROVINCE_DIFF_FROM_STANDARD = 0.02	# For every province the state region has above or below COLONY_SPEED_PROVINCE_SIZE_STANDARD, increase or decrease colonization speed by this rate (as a percentage)
-	COLONY_SPEED_POPULATION_INCREMENT = 200000			# Determines the number of people across both colonizing and colonized states that should start slowing down the rate of colonization; set to 0 to disable
+	COLONY_SPEED_POPULATION_INCREMENT = 100000			# Determines the number of people across both colonizing and colonized states that should start slowing down the rate of colonization; set to 0 to disable
 	COLONY_SPEED_MALUS_PER_POPULATION_INCREMENT = 0.25	# Starting at COLONY_SPEED_THRESHOLD_FROM_POPULATION inhabitants, increase the number of days to complete by this amount proportional to population in the colony + state of province being colonized above 200K (e.g. at COLONY_SPEED_THRESHOLD_FROM_POPULATION = 200K, this set to 0.5, and at 300K total inhabitants, multiply growth by 1/1.25 = 0.8; at 600K inhabitants, multiply by 0.25)
 
 	INDIVIDUALS_PER_POP_INFRASTRUCTURE = 200000			# Multiply state_infrastructure_from_population_add by this to determine infra from population
@@ -1357,7 +1652,7 @@ NPops = {
 	QUALIFICATIONS_UPDATE_FACTOR = 0.0003				# Calculated potential values are multiplied by this value and the workforce size of the pop before being added to the existing potentials
 	QUALIFICATIONS_NUM_MONTHS_AT_START = 60				# How many months of qualifications should be seeded to pops at start of game?
 
-	INDIVIDUALS_TAXED_PER_TAX_CAPACITY = 50000			# How many pops can be taxed efficiently for each tax capacity
+	INDIVIDUALS_TAXED_PER_TAX_CAPACITY = 35000			# How many pops can be taxed efficiently for each tax capacity
 
 	EXPECTED_SOL_FROM_LITERACY_SUBSISTENCE_MULT = 0.25	# Expected SoL from literacy is multiplied by this for Pops working in subsistence buildings
 
@@ -1370,7 +1665,7 @@ NPops = {
 	JOB_SATISFACTION_FROM_CAN_AFFORD_EXPENSES = 1000			# Job satisfaction gained from being able to afford your bug package (and taxes)
 	JOB_SATISFACTION_FROM_CANNOT_AFFORD_EXPENSES = -100			# Job satisfaction gained from not being able to afford your bug package (and taxes)
 	JOB_SATISFACTION_PER_PERCENT_HIGHER_SOL_QUALIFICATION = -1 	# Job satisfaction gained per percent of workforce qualified for a job with a higher base standard of living. Note that qualifications are assumed to overlap and the largest qualification is used in this calculation
-	JOB_SATISFACTION_FROM_EMPLOYMENT = 100						# Job satisfaction gained from having a job
+	JOB_SATISFACTION_FROM_JOB_ATTRACTIVENESS = 100				# Job satisfaction when employed, multiplied by job attractiveness
 	JOB_SATISFACTION_DIVIDENDS_MAX_MULT = 5						# Max multiplier from the ratio between pop dividends and wages
 	JOB_SATISFACTION_DIVIDENDS_BASE = 50						# Base value to be multiplied by the ratio between dividends and wages
 	JOB_SATISFACTION_LOSSES_MIN_MULT = -5						# Min multiplier from the ratio between pop losses and wages (or if you will, max magnitude)
@@ -1413,20 +1708,37 @@ NPops = {
 	WORKFORCE_RATIO_MAX_UNEMPLOYMENT_FACTOR_MAX_CONSOLIDATION = 1
 	POP_MERGE_START_POPS = 50000
 	POP_MERGE_MAX_TARGET_POPS = 100000
+	POP_DEAD_OBJ_UNDESTROYED_DAYS = 5	# number of days dead pops persist before destruction; pops are not referenced by notifications or proposals so this can be much lower than DEAD_OBJ_UNDESTROYED_DAYS
+
+	### Micro-pop dissolution
+	# Pops smaller than POP_DISSOLVE_MAX_TOTAL_SIZE (workforce + dependents) are dissolved into the Dependents of pops with the same culture and religion in the same state,
+	# preserving the state's exact demographic composition. Only runs when a pop of the same culture and religion with at least POP_DISSOLVE_MIN_HOST_WORKFORCE workforce
+	# and at least POP_DISSOLVE_MAX_TOTAL_SIZE total size exists in the state, so the last pop of a culture is never dissolved. Set to 0 to disable.
+	POP_DISSOLVE_MAX_TOTAL_SIZE = 100
+	POP_DISSOLVE_MIN_HOST_WORKFORCE = 10
+
+	### Pop Weights for Dependents Distribution
+	# Format: { lower strata, middle strata, upper strata }
+	# These impact the weight assigned to potential target pops for receiving dependents as a result of battlefield injuries
+	# For example, we want injuried and widowed soldier pop individuals to be mostly merged to lower strata pops
+	DEFAULT_DEPENDENTS_DISTRIBUTION_WEIGHTS = { 1.0 0.5 0.1 } # For when merging small pops
+	LOWER_STRATA_CASUALTY_DEPENDENTS_DISTRIBUTION_WEIGHTS = { 1.0 0.1 0.0 } # For when soldiers are wounded
+	MIDDLE_STRATA_CASUALTY_DEPENDENTS_DISTRIBUTION_WEIGHTS = { 0.25 1.0 0.1 } # For when officers are wounded
+	UPPER_STRATA_CASUALTY_DEPENDENTS_DISTRIBUTION_WEIGHTS = { 1.0 0.5 0.1 } # Not used, for modding, enjoy
 }
 
 ### Pop Growth Constants
 ## Base Values per month
-@min_birthrate = 0.00055			# Minimum base birthrate per month (at POP_GROWTH_STABLE_SOL)
+@min_birthrate = 0.00060			# Minimum base birthrate per month (at POP_GROWTH_STABLE_SOL)
 @max_birthrate = 0.00450			# Maximum base birthrate per month (at SOL = 0)
 @min_mortality = 0.00045			# Minimum base mortality per month (at POP_GROWTH_STABLE_SOL)
-@max_mortality = 0.00600			# Maximum base mortality per month (at SOL = 0)
+@max_mortality = 0.00550			# Maximum base mortality per month (at SOL = 0)
 
 ## SoL Thresholds
 @pop_growth_equilibrium_sol = 5		# Equilibrium is pops stop starving and where growth first becomes positive
 @pop_growth_transition_sol = 10     # Transition determines how long birthrate "lags" behind mortality before starting to drop. Setting to same as equilibrium leads to no "lag" (only matters for birthrate)
-@pop_growth_max_sol = 20			# Growth Max is where net growth generally is at it's highest (only matters for mortality)
-@pop_growth_stable_sol = 30			# Stable is where birthrate and mortality stop changing and hit their minimum values
+@pop_growth_max_sol = 15			# Growth Max is where net growth generally is at it's highest (only matters for mortality)
+@pop_growth_stable_sol = 25 		# Stable is where birthrate and mortality stop changing and hit their minimum values
 
 ## Others
 @transition_birthrate_mult = 1 		# If you want the birthrate "lag" to go to a higher or lower value than max_birthrate. (you can also just change it directly below)
@@ -1517,10 +1829,15 @@ NEvents = {
 NTechnology = {
 	TECH_SPREAD_RANDOM_RANGE = 0.5 # How much can distribution of tech spread vary each week
 	TECH_AHEAD_OF_TIME_PENALTY_FACTOR = 0.25	# For every tech in a previous era not already researched in this category, take this multiple of the cost as an additional penalty (multiplied by number of eras between the techs)
+
+	NATIONALISM_TECHNOLOGY_TYPE = "nationalism" 				# Technology type for nationalism techs
+	PAN_NATIONALISM_TECHNOLOGY_TYPE = "pan-nationalism" 		# Technology type for pan-nationalism techs
 }
 
 NCharacters = {
 	NUM_RANDOM_NAME_TRIES_FOR_UNIQUENESS = 3	# When generating random names for characters, try this many times to find a unique name within the country [>=1]
+	SET_RULER_NUM_OPTIONS = 3 					# The number of potential rulers to generate for a country at game start
+	SET_RULER_POOL_SIZE = 7 					# The max number of potential rulers to generate for a country at game start
 	RULER_MIN_AGE_FOR_HEIR = 20 				# Before this age, don't randomly generate heirs for rulers
 	RULER_AGE_FOR_HEIR_CHANCE_BOOST = 30 		# A year after this age start boosting chance of heir generation
 	RULER_HEIR_GENERATION_CHANCE = 0.001 		# Per day
@@ -1529,27 +1846,74 @@ NCharacters = {
 	AGE_GENERATION_DICE_ROLL_MAGNITUDE = 6
 	AGE_GENERATION_NUM_DICE_ROLLS = 5
 	RECRUIT_COMMANDER_NUM_OPTIONS = 3
-	RECRUIT_COMMANDER_POOL_SIZE = 5
+	RECRUIT_COMMANDER_POOL_SIZE = 3
 	RECRUIT_COMMANDER_VALUE_MARGINAL = -50
 	RECRUIT_COMMANDER_VALUE_HISTORICAL = 50     # Prioritize showing historical commanders
+	HISTORICAL_USAGE_CHANCE_MULT = 2            # Multiplier applied to CCharacterTemplate chances when the template is flagged historical
 	RECRUIT_COMMANDER_VALUE_AGE_MULT = 0.5
 	RECRUIT_COMMANDER_VALUE_SAME_IGS = -40
 	RECRUIT_COMMANDER_REMOVE_AGE = 55			# removed from the recruit pool when they reach 55 years
 	COMMANDER_START_RANK = 1
 	HIGHEST_PROMOTION_RANK = 5
 	RULER_COMMANDER_START_RANK = 6
+
+	MIN_POPULARITY = -100
+	MAX_POPULARITY = 100
 	POPULARITY_HATED_THRESHOLD = -50
 	POPULARITY_DISLIKED_THRESHOLD = -25
 	POPULARITY_LIKED_THRESHOLD = 25
 	POPULARITY_LOVED_THRESHOLD = 50
 	POPULARITY_AUTHORITY_FACTOR = 1			# Popularity of ruler is multiplied by this when turned into Authority
 
+	ROLE_IG_LEADER = "character_role_ig_leader" 	# Role that is assigned to IG leader characters
+
+	DEFAULT_CHARACTER_ROLE = "character_role_politician" 	# If set, characters that are generated without a role will get this role by default. Leave empty to have no default role.
+	DEFAULT_TITLE_PREPOSITION = "PREP_IN"			# If no title preposition is defined, this one is used
+
+
+	CHARACTER_HOME_STATE_HOMELAND_MIN_WEIGHT = 1000	# A homeland state is always counted as having at least this amount of people of the culture when picking home states for characters
+	CHARACTER_HOME_STATE_TRY_EXCLUDE_STATE_WEIGHT = 0.001 	# States that we actively try to exclude when selecting a home state (for instance due to already being represented by a magnate when we are generating a new magnate) have their chance multiplied by this value
+	CHARACTER_HOME_STATE_CAPITAL_WEIGHT = 10.0		# The capital's chance of being selected as the home state for a character is multiplied by this value
+	CHARACTER_TEMPLATE_CULTURE_ACCEPTED_THRESHOLD = 60	# Minimum culture acceptance for a culture to be considered 'accepted' when using random_accepted
+	CHARACTER_TEMPLATE_RELIGION_ACCEPTED_THRESHOLD = 15	# Minimum religion acceptance contribution for a religion to be considered 'accepted' when using random_accepted
+
+	MAX_LOYALTY = 100
+	LOYALTY_FROM_IG_APPROVAL = 5 			# Characters loyalty from IG approval scales against this
+	LOYALTY_FROM_IG_APPROVAL_MIN = -50 		# Loyalty impact from IG approval cannot be below this
+	LOYALTY_FROM_IG_APPROVAL_MAX = 50 		# Loyalty impact from IG approval cannot be above this
+	LOYALTY_FROM_IDEOLOGY_ENACTED = 25 		# Character loyalty gain/loss from enacting law scales against this
+	LOYALTY_FROM_IDEOLOGY_ENACTING = 25 	# Character loyalty gain/loss from enacted laws scales against this
+	LOYALTY_FROM_IDEOLOGY_MIN = -50 		# Loyalty impact from personal ideology cannot be below this
+	LOYALTY_FROM_IDEOLOGY_MAX = 50 			# Loyalty impact from personal ideology cannot be above this
+	LOYALTY_UNCERTAIN_THRESHOLD = 25
+	LOYALTY_NEUTRAL_THRESHOLD = 50
+	LOYALTY_RELIABLE_THRESHOLD = 75
+	LOYALTY_FAITHFUL_THRESHOLD = 100
+
+	MAX_PROMINENCE = 100
+	PROMINENCE_FROM_POPULARITY = 0.25  	# This much of popularity is converted into prominence
+	PROMINENCE_NOTEWORTHY_THRESHOLD = 10
+	PROMINENCE_SIGNIFICANT_THRESHOLD = 25
+	PROMINENCE_IMPORTANT_THRESHOLD = 50
+	PROMINENCE_EMINENT_THRESHOLD = 75
+	PROMINENCE_PREEMINENT_THRESHOLD = 100
+	PROMINENCE_IG_MIN_MULTIPLIER = 0.05	# If the multiplier from a character's prominence on prominence_ig_modifier is lower than this, set it to this
+
+	HISTORICAL_CHARACTER_IDEOLOGY_LEADER_FACTOR = 2.0 # When selecting IG leaders, multiply the weight from prominence for historical characters by this so they tend to get selected over randomly generated ones
+
+	HOLDING_TYPE_RANDOM_FACTOR = 1.0 # The higher this is, the more random holding type selection for magnates will be
+	HOLDING_REVENUE_SCALING_GDP_DIVISOR = 1250 # Country GDP is divided by this for purposes of scaling against the holding's revenue and applying the character_holding_revenue static modifier
+	HOLDING_REVENUE_SCALING_MIN = 0.2	# Holding revenue scaling is never less than this
+	HOLDING_REVENUE_SCALING_MAX = 1.0	# Holding revenue scaling is never more than this
+
 	AGITATOR_MOVEMENT_SUPPORT_LITERACY_WEIGHT = 0.75 # The fraction of the agitator's added support that is scaled by the literacy rating of the pop
 	AGITATOR_MOVEMENT_SUPPORT_IG_MEMBERSHIP_WEIGHT = 0.75 # The fraction of the agitator's added support that is scaled against fraction of members of the same IG in the pop
 	AGITATOR_MOVEMENT_SUPPORT_BASE_FACTOR = 15 # Agitators add this much attraction to their movements (scaled by literacy/ig membership, base)
 	AGITATOR_MOVEMENT_SUPPORT_POPULARITY_FACTOR = 0.15 # Agitators add this much attraction to their movements (scaled by literacy/ig membership and multiplied by popularity)
 
-	MIN_YEARS_OF_SERVICE_FOR_COMMANDER_IG_LEADER = 10 # Commanders with less years of service than this will not be considered for IG leadership
+	MIN_YEARS_OF_SERVICE_FOR_COMMANDER_IG_LEADER = 5 # Commanders with less years of service than this will not be considered for IG leadership
+
+	CHILD_TRAIT = "trait_child" # This personality trait is used for characters below the age of 16
 
 	ADULT_AGE = 16 # Characters under this age have more limited options. For example they cannot become military leaders [>= 0]
 	OLD_AGE = 60 # Characters above this age may get some specific traits and events [>= ADULT_AGE]
@@ -1612,6 +1976,17 @@ NCharacters = {
 
 	GUARANTEED_SURVIVABILITY_DAYS_MIN = 30		# A character that stops being immortal and that should have died when it happens will instead live at least this amount of days, to avoid situations like a character dieing immediately upon finishing an expedition [>= 0]
 	GUARANTEED_SURVIVABILITY_DAYS_MAX = 180		# As above, but the upper limit of the range [>= GUARANTEED_SURVIVABILITY_DAYS_MIN]
+
+	## Interactions
+	INTERACTION_INVITE_EXILE = "invite_exile"
+
+	## Career Length
+	HISTORICAL_CAREER_LENGTH_MULT = 1.5				# Historical characters have this multiplier on career length
+	MAX_REGNAL_NUMBER = 3999
+	RETIRED_COMMANDER_POLITICIAN_MIN_POPULARITY = 25
+	RETIRED_COMMANDER_POLITICIAN_POPULARITY_CHANCE_FACTOR = 1.0
+	RETIRED_COMMANDER_POLITICIAN_COOLDOWN_YEARS = 5
+	RETIRED_COMMANDER_POLITICIAN_FORCED_CHANCE_MULT = 2.0
 }
 
 NBattle = {
@@ -1624,42 +1999,142 @@ NBattle = {
 	MIN_DEPENDENTS_PER_ROLL = 25					# Minimum amount of dependents to added to a random pop
 
 	ESCAPE_PROGRESS_REQUIRED_MIN = 10.0					# How much progress is needed for a formation to escape from battle
-	ESCAPE_PROGRESS_REQUIRED_PER_MANPOWER = 0.001		# 1 battalion or flotilla increases the needed progress to escape by this
+	ESCAPE_PROGRESS_REQUIRED_PER_MANPOWER = 0.001		# 1 battalion or ship increases the needed progress to escape by this
 	ESCAPE_PROGRESS_GAIN_BASE = 1.0						# How much progress is increased per each battle round as base value
 	ESCAPE_PROGRESS_GAIN_RANDOM_FACTOR = 2.5			# The higher this is, the more random progress changer will be per round
 
 	CHANCE_OF_POPULARITY_NARROW_VICTORY = 0.5		# The chance (0-1) to be affected by popularity for a narrow victory (start with numeric advantage, end with numeric disadvantage)
 	CHANCE_OF_POPULARITY_NORMAL_VICTORY	= 0.1		# The chance (0-1) to be affected by popularity for a normal victory (any victory that's not narrow or heroic)
 	CHANCE_OF_POPULARITY_HEROIC_VICTORY	= 1.0		# The chance (0-1) to be affected by popularity for a heroic victory (start with numeric disadvantage against a more prestigious nation)
-	POPULARITY_GAIN_NARROW_VICTORY = 3				# Multiple of commander_battle_end_victory modifier the winner should get for a narrow victory if the random chance roll is true
-	POPULARITY_GAIN_NORMAL_VICTORY = 2				# Multiple of commander_battle_end_victory modifier the winner should get for a normal victory if the random chance roll is true
-	POPULARITY_GAIN_HEROIC_VICTORY = 5				# Multiple of commander_battle_end_victory modifier the winner should get for a heroic victory if the random chance roll is true
-	POPULARITY_GAIN_NARROW_LOSS	= -3				# Multiple of commander_battle_end_loss modifier the loser should get for a narrow victory for the other side if the random chance roll is true
-	POPULARITY_GAIN_NORMAL_LOSS	= -2				# Multiple of commander_battle_end_loss modifier the loser should get for a normal victory for the other side if the random chance roll is true
-	POPULARITY_GAIN_HEROIC_LOSS = -5				# Multiple of commander_battle_end_loss modifier the loser should get for a heroic victory for the other side if the random chance roll is true
-	POPULARITY_DECAY_MONTHS = 60					# The number of months battle popularity modifiers decay over
+	POPULARITY_GAIN_NARROW_VICTORY = 10				# Multiple of commander_battle_end_victory modifier the winner should get for a narrow victory if the random chance roll is true
+	POPULARITY_GAIN_NORMAL_VICTORY = 5				# Multiple of commander_battle_end_victory modifier the winner should get for a normal victory if the random chance roll is true
+	POPULARITY_GAIN_HEROIC_VICTORY = 20				# Multiple of commander_battle_end_victory modifier the winner should get for a heroic victory if the random chance roll is true
+	POPULARITY_GAIN_NARROW_LOSS	= -10				# Multiple of commander_battle_end_loss modifier the loser should get for a narrow victory for the other side if the random chance roll is true
+	POPULARITY_GAIN_NORMAL_LOSS	= -5				# Multiple of commander_battle_end_loss modifier the loser should get for a normal victory for the other side if the random chance roll is true
+	POPULARITY_GAIN_HEROIC_LOSS = -20				# Multiple of commander_battle_end_loss modifier the loser should get for a heroic victory for the other side if the random chance roll is true
+	POPULARITY_DECAY_MONTHS = 30					# The number of months battle popularity modifiers decay over
+
+	SHIP_REQUIRED_READINESS_TO_ACT = 100.0 			# How much readiness a ship needs to get up to before it can e.g. attack or withdraw
+	SHIP_DEFAULT_READINESS_GAIN = 10				# Default gain if not specified on template
+	SHIP_INITIAL_READINESS = 0.0					# What readiness a ship has at the start of combat
+
+	SHIP_ATTACK_BASE_MISS_CHANCE = 0.5				# Miss chance when target speed equals attacker accuracy * SHIP_ATTACK_ACCURACY_SPEED_RATIO
+	SHIP_ATTACK_MIN_MISS_CHANCE = 0.05				# Minimum miss chance (maximum 95% hit chance)
+	SHIP_ATTACK_MAX_MISS_CHANCE = 0.9				# Maximum miss chance (minimum 10% hit chance)
+	SHIP_ATTACK_ACCURACY_SPEED_RATIO = 5			# Each point of accuracy counters this many points of speed
+	SHIP_ATTACK_MISS_PER_SPEED = 0.03				# Miss chance change per point of (effective_speed - accuracy * ratio)
+	SHIP_ATTACK_VISIBILITY_DIVISOR = 15				# Target visibility is divided by this and subtracted from speed for hit calculation
+	UNSCREENED_DAMAGE_VULNERABILITY_DIVISOR = 100	# A target ship's vulnerability is divided by this to get the extra damage it takes when its side has no screening at all, scaled down by the screening its side does have
+	TARGETING_SCREENING_MAX_EFFECT = 0.9			# The share of attacks screening diverts away from a side's most vulnerable ships once it has enough screening to cover its full vulnerability, scaling up linearly from no screening at all
+	TARGETING_SHIP_WEIGHT_RANDOM_MIN = 0.01			# Each ship rolls a multiplier between this and the max below when it joins a battle, which scales how likely it is to be picked as a target for the rest of that battle
+	TARGETING_SHIP_WEIGHT_RANDOM_MAX = 1.0			# Set both of these to 1 to have every ship be targeted purely by its vulnerability, as before
+	SHIP_WITHDRAW_BASE_CHANCE = 0.5					# Base chance for a ship to successfully escape. The ship's speed is added to this.
+	SHIP_WITHDRAW_SPEED_FACTOR = 1.0				# Factor on speed when it's modifying withdraw chance.
+	SUPPLY_SHIP_WITHDRAW_CHANCE_MULT = 0.1			# Multiplier on supply ship withdraw success chance. Lower values make supply ships harder to escape with.
+
+	###### Withdraw Desire Calculation ######
+	## Withdraw desire = ( Damage Desire + Zero Damage Hit Ratio Desire + Overwhelming Odds Desire ) * ( 1 + Raiding Desire )
+	# given that each term is applicable
+
+	SHIP_LIGHT_DAMAGE = 0.8						# Damage thresholds on ships for different behaviors
+	SHIP_MODERATE_DAMAGE = 0.5
+	SHIP_SEVERE_DAMAGE = 0.25
+	SHIP_WITHDRAW_DESIRE_LIGHT_DAMAGE = 0.025		# Chance for the ship to attempt withdrawing from a battle based on damage taken
+	SHIP_WITHDRAW_DESIRE_MODERATE_DAMAGE = 0.10
+	SHIP_WITHDRAW_DESIRE_SEVERE_DAMAGE = 0.40
+
+	OVERWHELMING_ODDS_POWER_RATIO = 0.5 				# Power Ratio = Our Power / Enemy Power. If Power Ratio is below this threshold, the battle is considered to have overwhelming odds for the enemy and makes ships more likely to withdraw from battle
+	SHIP_WITHDRAW_DESIRE_OVERWHELMING_ODDS_BASE = 0.1 	# If our power ratio is lower than OVERWHELMING_ODDS_POWER_RATIO, we start adding this much to the ship's desire to withdraw. As the power ratio gets lower, we lerp the added withdraw desire up to SHIP_WITHDRAW_DESIRE_OVERWHELMING_ODDS_MAX
+	SHIP_WITHDRAW_DESIRE_OVERWHELMING_ODDS_MAX = 0.25	# The maximum added withdraw desire at a theoretical 0 power ratio
+	SHIP_WITHDRAW_DESIRE_OVERWHELMING_ODDS_MIN_DAYS = 5		# Facing overwhelming odds only starts making ships want to withdraw once the battle has lasted this many days
+	SHIP_WITHDRAW_DESIRE_OVERWHELMING_ODDS_MAX_DAYS = 15	# The added desire scales up from nothing at the day above to its full value once the battle has lasted this many days
+
+	PRIORITY_SHIPS_EXPOSED_FOR_RAIDING_THRESHOLD = 0.25					# For raiding fleets, if the enemy's ratio of total screening / total vulnerability is less than this, the side is considered exposed.
+	RAIDING_SHIP_WITHDRAW_DESIRE_MULT_PRIORITY_SHIPS_EXPOSED = 0.25		# For raiding fleets, if the enemy is not exposed, multiply the desire to withdraw by this
+
+	ZERO_DAMAGE_HIT_RATIO_THRESHOLD = 0.5								# For each side of the battle, if the number of hits that deal zero damage through the total number of hits ratio exceeds this threshold, we apply a bonus to the withdrawal chance
+	MIN_ATTACKS_ZERO_DAMAGE_HIT_PENALTY = 50 							# The calculated ratio is 0 as long as this many successful hits have not been made by the side (just don't set ZERO_DAMAGE_HIT_RATIO_THRESHOLD to 0 and complain when all ships withdraw from battle after the first few rounds >:|)
+	SHIP_WITHDRAW_DESIRE_HIGH_ZERO_DAMAGE_HIT_RATIO = 0.1				# If too many zero damage hits are being dealt by our side, add this much to the withdraw desire
+	#######
+
+	FLEET_UNCONNECTED_MISSION_AREA_TIMEOUT_DAYS = 30		# Number of days that a mission area is allowed to be invalid/unconnected before it gets cleaned up
+
+	FLEET_RAID_MAX_SUPPLY_LENGTH_DIVISOR = 5				# When deciding how many supply ships can be attacked at once, we cap the divisor for targeted num ships based on supply path length by this
+
+	NAVAL_BATTLE_LOG_INITIAL_SIZE_FACTOR = 8				# Initial reserved log size factor. This is multiplied by the number of ships in a battle to estimate number of entries needed. Too large a value and you allocate too much data, too little and you need to expand the array multiple times which is slow.
+	NAVAL_BATTLE_LOG_ENTRIES_PER_PAGE = 20				# Number of naval battle log entries shown per page in the battle log UI.
+	NAVAL_BATTLE_MAX_KEPT_ENDED_PER_WAR = 50					# Number of ended naval battles kept per war. When exceeded, the oldest ended battles of that war are destroyed.
+	NAVAL_BATTLE_CONDITION_DAMAGE_RANGE = 0.25 				# When a naval battle condition applies damage to a ship, the actual damage will be in a range from (1 - this) * damage to (1 + this) * damage
+	NAVAL_BATTLE_CRIT_ARMOR_REDUCTION = 0.5					# How much armor is reduced percentually on a crit. 1 = ignores armor completely, 0 = armor is factored in as usual
+
+	DEFAULT_NAVAL_BATTLE_CONDITION_TYPE = "naval_condition_calm_waters"		# If a naval battle is not able to select a valid condition due to all weights being 0 or something, it will override the selection to use this battle condition. This is a backup though and ideally all battle conditions should have a non-zero weight and there should always be at least one possible condition
+
+	HIGHLIGHTED_EVENT_INTERVAL_TURNS = 8					# Battle turns between highlighted event re-evaluations
+	HIGHLIGHTED_EVENT_LOOKBACK_COUNT = 10					# Max number of new log entries to consider per evaluation
+	HIGHLIGHTED_EVENT_WEIGHT_DAMAGE = 1.0					# Weight multiplied by total damage (hull + crew) when scoring log entries
+	HIGHLIGHTED_EVENT_WEIGHT_FLAGSHIP = 500.0				# Bonus weight added if a flagship is involved in the log entry
+	HIGHLIGHTED_EVENT_WEIGHT_SINK = 100.0					# Bonus weight added if a ship was sunk in the log entry
 }
 
 NWar = {
 	DEVASTATION_MAX = 100.0
-	DEVASTATION_INCREASE_RATE = 0.1 # Per day, scales with level of occupation
-	DEVASTATION_DECAY_RATE = -0.1 # Per day, when there are no occupations
-	DEVASTATION_FROM_BATTLES = 0.1 # For each battle
-
-	AUTO_CAPITULATE_WAR_SUPPORT = -100 # When war support is this low, the country will auto capitulate
-	DAYS_BETWEEN_WAR_EXHAUSTION = 7 # Every this many days war support will be reduced by the war exhaustion formula
-	WAR_EXHAUSTION_BASE = 0.2
-	WAR_EXHAUSTION_KIA_FACTOR = 4.0 # Scaled by casualties compared to total manpower
-	WAR_EXHAUSTION_KIA_BASE_MULTIPLIER = 0.25	# War Exhaustion from casualties is always multiplied by at least this
-	WAR_EXHAUSTION_KIA_BATTLES_LOST_MULTIPLIER = 0.75 	# At 100% of battles lost by our side, War Exhaustion from casualties is further multiplied by this
-	WAR_EXHAUSTION_TURMOIL_FACTOR = 1.5 # At 100% turmoil
-	WAR_EXHAUSTION_CONTESTED_ENEMY_WARGOALS = 1.0
-	WAR_EXHAUSTION_ANTI_WAR_LOBBY_CLOUT_FACTOR = 1.0 # At 100% lobby clout opposed to the war
-	WAR_EXHAUSTION_PRO_WAR_LOBBY_CLOUT_FACTOR = -1.0 # At 100% lobby clout supporting to the war
-	WAR_EXHAUSTION_MAX = 100 # War Exhaustion can never exceed this
+	DEVASTATION_DECAY_RATE = -0.04							# Per day, when no battle has been fought in the state for DEVASTATION_DECAY_BATTLE_GRACE_DAYS
+	DEVASTATION_DECAY_BATTLE_GRACE_DAYS = 180				# Devastation does not decay in a state for this many days after a battle there ended
+	DEVASTATION_DECAY_OCCUPIED_MULT = 0.5					# Devastation decay is multiplied by this while any part of the state is under hostile occupation
+	DEVASTATION_FROM_BATTLES = 1.0							# Base devastation added to the state of each battle with troops on both sides
+	DEVASTATION_PER_THOUSAND_CASUALTIES = 0.5				# Additional devastation per thousand casualties (dead and wounded, both sides) of the battle
+	DEVASTATION_MAX_PER_BATTLE = 15.0						# Cap on devastation from a single battle, before unit devastation modifiers
+	DEVASTATION_POPULATION_REFERENCE = 1000000				# Battle devastation is multiplied by sqrt( this / state population ), so smaller states are devastated more; states above this get no bonus
+	DEVASTATION_POPULATION_MIN = 50000						# State population is treated as at least this much for the battle devastation multiplier
+	OCCUPATION_MARKET_ACCESS_PENALTY = 0.5					# Market access is reduced by this fraction at full hostile occupation, scaling linearly with the occupied share of the state
+	WAR_SUPPORT_CHANGE_KIA_FACTOR = -2.0						# Scaled by casualties compared to total manpower; lowers war support
+	WAR_SUPPORT_CHANGE_BATTLES_FACTOR = 1.5						# Per beat at 100% battle win rate (scales with won minus lost battle fraction; negative when losing most battles)
+	WAR_SUPPORT_BATTLES_RAMP_THRESHOLD = 10						# The battles win/loss war support effect is scaled down until this many battles with troops on both sides have been fought (e.g. at 4 of 10 fought, effect is multiplied by 0.4)
+	WAR_SUPPORT_CHANGE_TURMOIL_FACTOR = -1.0					# At or above WAR_SUPPORT_CHANGE_TURMOIL_MAX_AT turmoil; lowers war support
+	WAR_SUPPORT_CHANGE_TURMOIL_MAX_AT = 0.5						# Turmoil at or above this gives the full turmoil effect
+	WAR_SUPPORT_CHANGE_DEVASTATION_FACTOR = -2.0				# Per beat at 100% population-weighted devastation; lowers war support
+	WAR_SUPPORT_CHANGE_ANTI_WAR_LOBBY_CLOUT_FACTOR = -1.0		# At or above WAR_SUPPORT_CHANGE_LOBBY_CLOUT_MAX_AT clout opposed to the war; lowers war support
+	WAR_SUPPORT_CHANGE_PRO_WAR_LOBBY_CLOUT_FACTOR = 0.5			# At or above WAR_SUPPORT_CHANGE_LOBBY_CLOUT_MAX_AT clout supporting the war; raises war support
+	WAR_SUPPORT_CHANGE_LOBBY_CLOUT_MAX_AT = 0.25				# Lobby clout at or above this gives the full lobby effect
+	WAR_SUPPORT_CHANGE_DEFENSIVE_WAR_ANTI_WAR_LOBBY_MULT = 0.0	# Opposition to a war the country is being attacked in carries this much of its usual weight
+	WAR_SUPPORT_CHANGE_DEFENSIVE_WAR_PRO_WAR_LOBBY_MULT = 2.0	# Support for a war the country is being attacked in carries this much of its usual weight
+	WAR_SUPPORT_CHANGE_SHORT_WAR_MONTHS = 6					# A war is still new for this many months; the short-war bonus decays to nothing across them
+	WAR_SUPPORT_CHANGE_SHORT_WAR_PER_MONTH = 0.2			# Per beat, per month remaining of the short-war window; the mirror of the duration drain
+	WAR_SUPPORT_WAR_GOAL_RAMP_START_MONTHS = 6				# War goal progress counts for nothing before this many months of war
+	WAR_SUPPORT_WAR_GOAL_RAMP_END_MONTHS = 12				# War goal progress reaches full effect here, ramping up from the month above
+	WAR_SUPPORT_CHANGE_DURATION_DRAIN_GRACE_MONTHS = 12		# The war must last this many months before the duration drain starts
+	WAR_SUPPORT_CHANGE_DURATION_DRAIN_PER_MONTH = -0.05		# Per beat, per month the war has lasted beyond the grace period; a symmetric ever-growing drain that guarantees wars eventually end
+	WAR_SUPPORT_CHANGE_ENEMY_OCCUPATION_FACTOR = -5.0		# Per beat at 100% (weighted) enemy occupation; scales linearly with the occupied fraction
+	WAR_SUPPORT_CHANGE_GOLD_RESERVES_FACTOR = 0.25			# Per beat at full gold reserves; scales with the fraction of the reserve limit held
+	WAR_SUPPORT_CHANGE_TAKING_LOANS_EFFECT = -0.5			# Per beat while taking loans to fund the war at fully drawn credit; scales with the fraction of credit used
+	WAR_SUPPORT_CHANGE_SERVICING_DEBT_MULT = 0.5			# The effect above is multiplied by this while the country carries debt without taking further loans; the two never apply at once
+	WAR_SUPPORT_CHANGE_BANKRUPTCY_LOOMING_WEEKS = 20		# Insolvency this many weeks away at the current deficit is where the ramp below starts biting
+	WAR_SUPPORT_CHANGE_BANKRUPTCY_IMMINENT_EFFECT = -1.0	# Per beat while in default, and the full-strength end of the looming ramp above, which scales down to nothing at the week count above
+	WAR_SUPPORT_CHANGE_LOYAL_SUBJECT_EFFECT = 0.25			# Per beat for loyal subject in overlord's war
+	WAR_SUPPORT_CHANGE_ALOOF_SUBJECT_EFFECT = -0.1			# Per beat for aloof subject in overlord's war
+	WAR_SUPPORT_CHANGE_DEFIANT_SUBJECT_EFFECT = -0.5		# Per beat for defiant subject in overlord's war
+	WAR_SUPPORT_CHANGE_REBELLIOUS_SUBJECT_EFFECT = -1.0		# Per beat for rebellious subject in overlord's war
+	WAR_SUPPORT_CHANGE_LOYALISTS_FACTOR = 0.5				# Per beat at or above WAR_SUPPORT_CHANGE_LOYALISTS_MAX_AT loyalist population
+	WAR_SUPPORT_CHANGE_LOYALISTS_MAX_AT = 0.5				# Loyalist fraction at or above this gives the full loyalist effect
+	WAR_SUPPORT_CHANGE_STALLED_GOAL_CONVERGENCE = 2.0		# Per beat at the far end of the war support range while a stalled war goal is in play, pushing that side back towards the neutral point; scaled by the war goal time ramp
+	WAR_SUPPORT_CHANGE_RIVAL_BOOST = 0.25					# Per beat while at war against a declared rival
+	WAR_SUPPORT_CHANGE_WAR_GOAL_ADVANCING_MULT = 0.01		# Multiplier on a war goal's impact per beat while the holder is merely advancing on it; TUNING vs CalcImpact scale
+	WAR_SUPPORT_CHANGE_WAR_GOAL_OCCUPYING_MULT = 0.02		# Multiplier on a war goal's impact per beat while occupying it
+	WAR_SUPPORT_CHANGE_WAR_GOAL_ENFORCED_MULT = 0.02		# Multiplier on a war goal's impact per beat while it has been enforced and is still held
+	WAR_SUPPORT_CHANGE_WAR_GOAL_MAX = 2.0					# Most war support a side can gain per beat from its war goal progress, no matter how many goals it holds
+	WAR_SUPPORT_CHANGE_WAR_GOAL_MIN = -2.0					# Most war support a side can lose per beat to the other side's war goal progress
+	WAR_SUPPORT_CHANGE_GDP_TOLERANCE = 0.1					# GDP within this fraction either side of what it was on entering the war is ordinary market movement and has no effect; the factors below ramp up from nothing at the edge of this band
+	WAR_SUPPORT_CHANGE_GDP_DECLINE_FACTOR = -2.0			# Per beat at a total collapse of the wartime economy; scales with how far GDP has fallen below what it was when the country entered the war
+	WAR_SUPPORT_CHANGE_GDP_GROWTH_FACTOR = 0.5				# Per beat at or above WAR_SUPPORT_CHANGE_GDP_GROWTH_MAX_AT growth since entering the war; deliberately weaker than the decline factor above
+	WAR_SUPPORT_CHANGE_GDP_GROWTH_MAX_AT = 0.5				# GDP growth since entering the war at or above this gives the full wartime boom effect
+	WAR_SUPPORT_CHANGE_LOST_LAND_FACTOR = 3.0				# Per beat when land worth the country's entire pre-war economy has been taken from it by war goal enforcement; scales with how much was lost. Deliberately larger than the GDP decline factor above so that losing land rallies a country rather than breaking it
+	WAR_SUPPORT_CHANGE_LOST_LAND_UNINCORPORATED_MULT = 0.33	# Land that was not incorporated counts for this fraction of its economic worth when it is lost; incorporated land counts in full
 	OCCUPATION_STATE_BASE_WEIGHT = 1
 	OCCUPATION_STATE_POP_WEIGHT = 1
+	OCCUPATION_STATE_POP_DIVISOR = 1000						# A state's population is divided by this before the pop weight is applied, to keep it on a comparable scale to the other terms
 	OCCUPATION_STATE_INCORPORATED_WEIGHT = 10
+	OCCUPATION_STATE_GDP_WEIGHT = 1000						# Weight from a state's share of market GDP (0-1); TUNING - scale vs the population term is uncertain
+	OCCUPATION_STATE_CAPITAL_WEIGHT = 5						# Extra multiplier on the capital state's occupation weight (stacks on incorporated)
 	OCCUPATION_STATE_DEFENSIVE_BATTLE_VICTORY_SCORE = 50 # How many occupation "points" each country receives after winning a defensive battle
 	OCCUPATION_STATE_CLEAR_OCCUPATION_FRACTION = 0.5 # Fraction of occupation score dedicated to clear occupation from your own States (if any).
 
@@ -1668,7 +2143,7 @@ NWar = {
 	NAVAL_INVASION_PREPARATION_DURATION_DAYS = 14 						# How many days should pass since the first army arrived to the naval invasion front to start advancing it without the sea node being blocked by enemy fleet
 	LAND_INVASION_MAX_LAND_BATTLE_DEFEATS_AT_ZERO_OCCUPATION = 3 		# At this number of land defeats with zero occupation you fail the invasion
 	NAVAL_INVASION_MAX_LAND_BATTLE_DEFEATS_AT_ZERO_OCCUPATION = 3 		# At this number of land defeats with zero occupation you fail the naval invasion
-	NAVAL_INVASION_MIN_POWER_PROJECTION_RATIO_TO_BLOCK_LANDING = 0.25 	# How powerful a fleet must be to be considered as "blocking" a naval invading fleet
+	NAVAL_INVASION_MIN_COMBAT_POWER_RATIO_TO_BLOCK_LANDING = 0.25 	# How powerful a fleet must be to be considered as "blocking" a naval invading fleet
 
 	STATE_CONQUEST_HOMELAND_AND_CLAIM_RADICALIZATION = 0.1
 	STATE_CONQUEST_HOMELAND_AND_CLAIM_DEMILITARIZATION = 0.25
@@ -1678,44 +2153,74 @@ NWar = {
 	STATE_CONQUEST_DEFAULT_DEMILITARIZATION = 0.75
 	STATE_PEACEFUL_ANNEXATION_RADICALIZATION_FACTOR = 0.25	# If the state was annexed due to an accepted diplomatic demand by the overlord, multiply by this
 	STATE_CONQUEST_KEEP_ALL = 0.0
-
-	NUM_PROVINCES_FOR_ADVANCEMENT_SELECTION = 5		# After having computed weights for possible advancement provinces using front_battle_province_weight, filter out all but the X top weighted provinces. This is done to prevent randomly selecting an element that had a low weight.
+	STATE_PARTIAL_OCCUPATION_THRESHOLD = 0.5 # If a state is at least this % partially occupied, it's considered occupied for purposes of contesting wargoals
+	OCCUPATION_PROGRESS_DECAY = 0.7			# Monthly decay factor for occupation progress accumulators
+	OCCUPATION_PROGRESS_DECAY_ZERO_THRESHOLD = 0.1	# Occupation progress below this value is set to zero
+	FRONT_ADVANCEMENT_RATIO = 1.1 # One side on a front must have this ratio of occupation gain to the other to be considered to be advancing at all
+	FRONT_DECISIVE_ADVANCEMENT_RATIO = 1.5 # One side on a front must have this ratio of occupation gain to the other to be considered decisively advancing
+	DEFAULT_WAR_GOAL_ENFORCEMENT_FILL_PER_WEEK = 5	# The progress made towards auto-enforcing occupied war goals each week, if nothing else is specified in the war goal type
+	DEFAULT_WAR_GOAL_ENFORCEMENT_DEPLETE_PER_WEEK = 5	# The progress lost towards auto-enforcing non-occupied war goals each week, if nothing else is specified in the war goal type
+	WAR_GOAL_ENFORCEMENT_PROGRESS_MIN = 0
+	WAR_GOAL_ENFORCEMENT_PROGRESS_MAX = 100
+	WAR_STALEMATE_MONTHS = 6						# Once both war leaders have sat at minimum war support for this many months the war ends in a stalemate, enforcing the war goals their holders control. Not for revolutions, secessions and uprisings
+	WAR_SUPPORT_PRESSURE_OCCUPATION_FULL_AT = 0.1			# Enemy pressure is at full strength once this much of the country is enemy-occupied (weighted like the enemy occupation factor)
+	WAR_SUPPORT_PRESSURE_BLOCKADE_FULL_AT = 0.25			# Enemy pressure is at full strength once this share of the country's GDP sits in blockaded states
+	WAR_SUPPORT_PRESSURE_BATTLE_MONTHS = 6					# Enemy pressure is at full strength if the country fought a significant battle in this war within this many months
+	WAR_SUPPORT_CHANGE_BLOCKADE_FACTOR = -2.0				# Per beat when all of the country's GDP sits in blockaded states; scales with the blockaded share
+	WAR_SUPPORT_CHANGE_STALLED_STATE_GOAL_CONVERGENCE = 4.0	# Replaces WAR_SUPPORT_CHANGE_STALLED_GOAL_CONVERGENCE while a stalled goal against the country would take whole states from it
 }
 
 NTravelNetwork = {
-	ARMY_CONNECTION_UNDEVELOPED_COST_MULT = 2.0		# Travel cost multiplier for undeveloped land connections
-	ARMY_CONNECTION_UNDEVELOPED_HARSH_COST_MULT = 4.0		# Travel cost multiplier for undeveloped land connections in harsh environments (deserts, mountains, etc)
-	ARMY_CONNECTION_DIRT_ROAD_COST_MULT = 1.5		# Travel cost multiplier for dirt road land connections
-	ARMY_CONNECTION_HARDENED_ROAD_COST_MULT = 1.25	# Travel cost multiplier for hardened road land connections (currently unused)
-	ARMY_CONNECTION_RAILWAY_COST_MULT = 1.0			# Travel cost multiplier for railway land connections
-	ARMY_CONNECTION_CHARTED_COST_MULT = 1.0			# Travel cost multiplier for ocean/coastal water connections
-	ARMY_CONNECTION_CANAL_COST_MULT = 1.0			# Travel cost multiplier for channel water connections
-	ARMY_CONNECTION_STRAIT_CROSSING_COST_MULT = 4.0			# Travel cost multiplier for strait-crossing connection
-	ARMY_DIRECT_CONNECTION_COST_MULT = 10.0			# Travel cost multiplier for traveling in a direct line from/to a position on the map (without a travel node connection)
-	ARMY_CONNECTION_DOCKING_COST = 300				# Fixed docking/undocking cost for going from a harbor node to a port node (overrides docking connection length)
-	ARMY_CONNECTION_STRAIT_CROSSING_COST = 100		# Fixed additional cost for crossing a strait connection
+	PROVINCE_CENTER_EXPAND_RADIUS = 100				# If province center is located outside the province, find the point in this radius
 
-	FLEET_CONNECTION_UNDEVELOPED_COST_MULT = 100.0	# Travel cost multiplier for undeveloped land connections (unused by fleets)
-	FLEET_CONNECTION_UNDEVELOPED_HARSH_COST_MULT = 100.0		# Travel cost multiplier for undeveloped land connections in harsh environments (deserts, mountains, etc) (unused by fleets)
-	FLEET_CONNECTION_DIRT_ROAD_COST_MULT = 100.0	# Travel cost multiplier for dirt road land connections (unused by fleets)
-	FLEET_CONNECTION_HARDENED_ROAD_COST_MULT = 100.0	# Travel cost multiplier for hardened road land connections (currently unused) (unused by fleets)
-	FLEET_CONNECTION_RAILWAY_COST_MULT = 100.0		# Travel cost multiplier for railway land connections (unused by fleets)
-	FLEET_CONNECTION_CHARTED_COST_MULT = 1.0		# Travel cost multiplier for ocean/coastal water connections
-	FLEET_CONNECTION_CANAL_COST_MULT = 1.0			# Travel cost multiplier for channel water connections
-	FLEET_CONNECTION_STRAIT_CROSSING_COST_MULT = 100.0	# Travel cost multiplier for strait-crossing connection (unused by fleets)
-	FLEET_DIRECT_CONNECTION_COST_MULT = 4.0			# Travel cost multiplier for traveling in a direct line from/to a position on the map (without a travel node connection)
-	FLEET_CONNECTION_DOCKING_COST = 10				# Fixed docking/undocking cost for going from a harbor node to a port node (overrides docking connection length)
-	FLEET_CONNECTION_STRAIT_CROSSING_COST = 100		# Fixed additional cost for crossing a strait connection (unused by fleets)
-
-	DIRECT_CONNECTION_NODE_MAX_NODES = 10			# Only search the closest X travel nodes for direct line map travel
-	DIRECT_CONNECTION_NODE_SEARCH_DISTANCE = 1200	# Default distance allowed to pathfind in a direct line from a (start/target) map point to a travel node (if no valid are found, it is expanded)
-	DIRECT_CONNECTION_MAP_MAX_DISTANCE = 200 		# Maximum distance allowed to pathfind in a direct line between start and target map points directly
-
-	STRAIT_CROSSING_NODE_CREATION_DISTANCE = 5		# Minimum distance between travel nodes, when considering to insert a new travel node for strait-connection
+	CONNECTION_UNDEVELOPED_COST_MULT = 2.0		# Travel cost multiplier for undeveloped land connections
+	CONNECTION_UNDEVELOPED_HARSH_COST_MULT = 4.0		# Travel cost multiplier for undeveloped land connections in harsh environments (deserts, mountains, etc)
+	CONNECTION_DIRT_ROAD_COST_MULT = 1.5		# Travel cost multiplier for dirt road land connections
+	CONNECTION_HARDENED_ROAD_COST_MULT = 1.25	# Travel cost multiplier for hardened road land connections
+	CONNECTION_RAILWAY_COST_MULT = 1.0			# Travel cost multiplier for railway land connections
+	CONNECTION_CHARTED_COST_MULT = 1.0			# Travel cost multiplier for ocean/coastal water connections
+	CONNECTION_CANAL_COST_MULT = 1.0			# Travel cost multiplier for channel water connections
+	CONNECTION_NAVAL_INTERMEDIATE_COST_MULT = 1.2		# Travel cost multiplier for non-spline (intermediate) naval connections, to slightly deprioritize them when pathfinding
+	CONNECTION_STRAIT_CROSSING_COST_MULT = 4.0			# Travel cost multiplier for strait-crossing connection
+	DIRECT_CONNECTION_COST_MULT = 10.0			# Travel cost multiplier for traveling in a direct line from/to a position on the map (without a travel node connection)
+	CONNECTION_STRAIT_CROSSING_COST = 100		# Fixed additional cost for crossing a strait connection
+	SUPPLY_PATH_NAVAL_COST_MULT = 2.0			# Extra cost multiplier applied to naval connections when routing combined land+naval supply paths, so a land route is preferred whenever one exists
 
 	FORMATION_REPATH_MAX_DAYS_EXTRA = 60			# Maximum nr of days an automatic formation re-pathing may take (when travel access changes in ongoing travel)
 
 	HARSH_ENVIRONMENT_TERRAIN_LABEL = "label_travel_harsh_environment"	# Terrain label which marks nodes in them as being in harsh environment, triggering 'UNDEVELOPED_HARSH' connection type
+
+	PAVED_ROAD_TECH = "franchises"												# Technology required for paved roads
+	PAVED_ROAD_MIN_INFRASTRUCTURE = 500.0										# Minimum infrastructure for paved roads
+
+	# Supply route arrows are drawn across a corridor whose width runs 0 to 1, with 0.5 as its centre line
+	SUPPLY_ROUTE_LANE_SPACING = 0.233			# Gap between the lanes of neighbouring sides, as a share of that corridor. Lanes stay centred on 0.5, so three sides sit at 0.267, 0.5 and 0.733
+	SUPPLY_ROUTE_WEIGHT_1 = 0.28				# Width of a stretch used by a single route, as a share of the corridor
+	SUPPLY_ROUTE_WEIGHT_2 = 0.36				# Width of a stretch shared by two routes
+	SUPPLY_ROUTE_WEIGHT_3 = 0.44				# Width of a stretch shared by three routes
+	SUPPLY_ROUTE_WEIGHT_4 = 0.52				# Width of a stretch shared by four routes
+	SUPPLY_ROUTE_WEIGHT_5 = 0.60				# Width of a stretch shared by five routes or more - every larger share count draws at this width
+
+	NAVAL_NODE_HEX_SPACING = 16					# Spacing in map units of the generated naval waypoint hex grid
+	NAVAL_NODE_COLLINEAR_MAX_ANGLE = 15.0		# Max bend angle in degrees at a degree-2 waypoint for it to be collapsed as collinear (larger angles keep the node)
+
+	NAVAL_NODE_INTERMEDIATE_MIN_DISTANCE = 1.0			# Minimum distance in map units to extrude a harbor's intermediate waypoint offshore before giving up
+	NAVAL_NODE_INTERMEDIATE_MAX_DISTANCE = 8.0			# Starting distance in map units to extrude a harbor's intermediate waypoint offshore, halved until the point is over water
+
+	NAVAL_GRID_CELL_SIZE = 1						# Size in map units of each cell in the coast classification grid used to trace naval waypoint contours
+	NAVAL_GRID_MIN_LAND_DISTANCE = 1.0			# Minimum distance in map units from land for a naval waypoint contour to run offshore
+	NAVAL_GRID_MAX_LAND_DISTANCE = 16.0			# Maximum distance in map units from land for a naval waypoint contour to run offshore; the contour is traced at the midpoint of the min and max
+	NAVAL_GRID_LOD = 8							# Level of detail: one naval waypoint node is spawned every this many coast grid cells along a contour, so node spacing is this times the cell size
+	NAVAL_GRID_BRIDGE_DISTANCE = 40.0			# Max distance in map units to connect two nearby naval waypoints across open water, closing island contour loops and threading connections through tight straits
+	NAVAL_GRID_HARBOR_CONNECT_DISTANCE = 60.0	# Max distance in map units to hook a harbor onto the nearest water-reachable coast waypoint; larger than the bridge distance so a harbor tucked behind a headland can still reach the contour
+	NAVAL_GRID_HARBOR_ROUTE_DISTANCE = 240.0	# Max length in map units of the water route traced from a harbor that no coast waypoint can be reached from in a straight line, e.g. inside a narrow strait or fjord
+
+	HARBOR_PROBE_GRID_CELL_SIZE = 1.0			# Size of each grid cell in map units used for sampling harbor points
+	HARBOR_PROBE_GRID_EXPAND = 5.0				# How far beyond the province bounding box to expand the harbor sampling grid
+	HARBOR_PROBE_NUM_SAMPLES = 7				# Number of radial samples around each grid point to detect the land/water boundary
+	HARBOR_PROBE_DISTANCE = 1.5					# Distance from a grid point to each radial sample
+	HARBOR_PROBE_DISTANCE_BEHIND = 3.0			# Distance behind the water point to check for rivers (skip if land is found)
+	HARBOR_PROBE_SEARCH_ITERATIONS = 5			# Number of binary search iterations to refine the coastline position
 }
 
 NHarvestConditions = {
@@ -1723,10 +2228,50 @@ NHarvestConditions = {
 	HARVEST_CONDITION_PERIOD = 3							# At what period in months do we check each state to spawn harvest conditions. 1 = all states are checked every month, 3 = all states are checked over three months
 }
 
+NSeasons = {
+	EQUATOR_WORLD_Z = 1513					# World Z coordinate of the equator. State regions with a center point north of this are in the northern hemisphere
+	TROPIC_OF_CANCER_WORLD_Z = 2044			# World Z coordinate of the tropic of Cancer, the northern edge of the tropics
+	TROPIC_OF_CAPRICORN_WORLD_Z = 982		# World Z coordinate of the tropic of Capricorn, the southern edge of the tropics
+
+	# The winter and summer curves, as days of the year with January 1st being day 0.
+	# A curve is 0 before its start day and after its end day, 1 between its two peak days, and lerped in between.
+	# The northern hemisphere reads the winter curve and the southern hemisphere reads the summer curve.
+	# The spring and autumn curves are not defined here, they are derived from the gaps these two leave between them.
+	# Spring runs from the winter peak end to the summer peak start, peaking from the winter end to the summer start.
+	# Autumn runs from the summer peak end to the winter peak start, peaking from the summer end to the winter start.
+	# Leaving a gap between one season ending and the next one starting is what gives the shoulder seasons their peaks.
+	WINTER_START_DAY_OF_YEAR = 318			# November 15th
+	WINTER_PEAK_START_DAY_OF_YEAR = 348		# December 15th
+	WINTER_PEAK_END_DAY_OF_YEAR = 45		# February 15th
+	WINTER_END_DAY_OF_YEAR = 73				# March 15th
+
+	SUMMER_START_DAY_OF_YEAR = 134			# May 15th
+	SUMMER_PEAK_START_DAY_OF_YEAR = 165		# June 15th
+	SUMMER_PEAK_END_DAY_OF_YEAR = 226		# August 15th
+	SUMMER_END_DAY_OF_YEAR = 257			# September 15th
+
+	# A state region has moderate cold while its cold effect is at least the moderate threshold, and severe cold while it is at least the severe threshold.
+	# World market access, supply ships and fleet speed all read the cold severity from these two thresholds.
+	MODERATE_COLD_EFFECT_THRESHOLD = 0.5
+	SEVERE_COLD_EFFECT_THRESHOLD = 0.75
+
+	COLD_WORLD_MARKET_ACCESS_MODERATE_MULT = -0.15	# How much a state's world market access is reduced by while the sea region its world market hub connects to has moderate cold
+	COLD_WORLD_MARKET_ACCESS_SEVERE_MULT = -0.33	# How much a state's world market access is reduced by while the sea region its world market hub connects to has severe cold
+	COLD_SUPPLY_SHIP_COST_MODERATE_FACTOR = 0.33	# Additional supply ships (percent, 0-1) required when the supply route passes through a sea zone with moderate cold
+	COLD_SUPPLY_SHIP_COST_SEVERE_FACTOR = 0.66		# Additional supply ships (percent, 0-1) required when the supply route passes through a sea zone with severe cold
+
+	FLEET_SPEED_MODERATE_COLD_MULT = -0.5	# Fleet speed multiplier while the fleet's state region has moderate cold
+	FLEET_SPEED_SEVERE_COLD_MULT = -0.95	# Fleet speed multiplier while the fleet's state region has severe cold
+}
+
 NText = {
 	DURATION_SHOW_YEARS_THRESHOLD = 1105	# Duration will show as years if it's at least this many days
 	DURATION_SHOW_MONTHS_THRESHOLD = 100	# Duration will show as months if it's at least this many days
 	DURATION_SHOW_WEEKS_THRESHOLD = 15		# Duration will show as weeks if it's at least this many days
+
+	TEXT_MATCHING_SCORE_PREFIX_MATCH = 1.0				# When the searched text is a prefix of the target text
+	TEXT_MATCHING_SCORE_MAX_NON_PREFIX_MATCH = 0.99		# The maximum score a non-full match can get. Including a substring non-prefix match
+	TEXT_MATCHING_SCORE_MIN_MATCHING_SCORE = 0.1		# The lowest score a match can get while fulfilling the max edit distance requirement
 }
 
 NDebug = {

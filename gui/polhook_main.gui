@@ -19,7 +19,6 @@
     #widget = {
     vbox = {
        datamodel = "[AccessPlayer.AccessLastElectionParties]"
-       
        item = {
            hbox = {
                visible = "[GetPlayer.MakeScope.Var('polhook_main_reload').IsSet]"
@@ -41,10 +40,9 @@
     #     on_finish = "[GetScriptedGui('polhook_sg').Execute(GuiScope.SetRoot(GetPlayer.MakeScope.Var('bpm_reactionary_party_pointer').GetParty.MakeScope).AddScope('result', MakeScopeValue(GetPlayer.MakeScope.Var('bpm_reactionary_party_pointer').GetParty.GetCurrentVotingPowerShare)).End)]"
     #     on_finish = "[GetScriptedGui('polhook_sg').Execute(GuiScope.SetRoot(GetPlayer.MakeScope.Var('bpm_anarchist_party_pointer').GetParty.MakeScope).AddScope('result', MakeScopeValue(GetPlayer.MakeScope.Var('bpm_anarchist_party_pointer').GetParty.GetCurrentVotingPowerShare)).End)]"
     #     on_finish = "[GetScriptedGui('polhook_sg').Execute(GuiScope.SetRoot(GetPlayer.MakeScope.Var('bpm_fascist_party_pointer').GetParty.MakeScope).AddScope('result', MakeScopeValue(GetPlayer.MakeScope.Var('bpm_fascist_party_pointer').GetParty.GetCurrentVotingPowerShare)).End)]"
-    #     on_finish = "[GetScriptedGui('polhook_sg').Execute(GuiScope.SetRoot(GetPlayer.MakeScope.Var('bpm_social_democrat_party_pointer').GetParty.MakeScope).AddScope('result', MakeScopeValue(GetPlayer.MakeScope.Var('bpm_social_democrat_party_pointer').GetParty.GetCurrentVotingPowerShare)).End)]"
+    #     on_finish = "[GetScriptedGui('polhook_sg').Execute(GuiScope.SetRoot(GetPlayer.MakeScope.Var('bpm_socialist_party_pointer').GetParty.MakeScope).AddScope('result', MakeScopeValue(GetPlayer.MakeScope.Var('bpm_socialist_party_pointer').GetParty.GetCurrentVotingPowerShare)).End)]"
     #     on_finish = "[GetScriptedGui('polhook_sg').Execute(GuiScope.SetRoot(GetPlayer.MakeScope.Var('bpm_communist_party_pointer').GetParty.MakeScope).AddScope('result', MakeScopeValue(GetPlayer.MakeScope.Var('bpm_communist_party_pointer').GetParty.GetCurrentVotingPowerShare)).End)]"
 
     # }
-
     #}
 }

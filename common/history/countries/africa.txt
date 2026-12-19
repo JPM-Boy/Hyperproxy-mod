@@ -9,3 +9,4 @@ COUNTRIES = {
 	c:MOS = {start_communist = yes}
 	c:MAL = {start_communist = yes}
 	c:SAH = {start_communist = yes}
+}

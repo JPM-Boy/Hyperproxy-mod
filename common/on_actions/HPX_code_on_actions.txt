@@ -1,4 +1,39 @@
-﻿hpx_on_election_campaign_start = {
+﻿on_election_campaign_start = {
+	on_actions = {
+		hpx_on_election_campaign_start
+	}
+}
+on_election_campaign_end = {
+	on_actions = {
+		hpx_on_election_campaign_end
+    }
+}
+on_half_yearly_pulse_country = {
+    on_actions = {
+        hpx_china_tension_je
+    }
+}
+on_monthly_pulse = {
+	on_actions = {
+		hpx_space_agency_clean
+	}
+}
+on_monthly_pulse_country = {
+	on_actions = {
+		hpx_single_party_reload
+		hpx_eu_reload
+		hpx_progressive_party_spawn
+	}
+}
+on_yearly_pulse_country = {
+	on_actions = {
+		hpx_space_agency_funds
+	}
+}
+
+
+
+hpx_on_election_campaign_start = {
     effect = {
         if = {
             limit = {
@@ -257,6 +292,13 @@ hpx_space_agency_funds = {
         if = {
             limit = { NOT = {has_variable = space_agency_total_funds} }
             set_variable = { name = space_agency_total_funds value = 0 }
+        }
+        if = {
+            limit = {NOT = {has_variable = space_agency_funds}}
+            set_variable = {
+                name = space_agency_funds
+                value = 0
+            }
         }
         change_variable = {
             name = space_agency_total_funds

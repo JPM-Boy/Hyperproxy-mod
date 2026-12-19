@@ -15,6 +15,7 @@ hpx_movement_liberal = {
 		hpx_interest_group_is_activated_neoliberal = no
 		hpx_interest_group_is_activated_neocon = no
 	}
+
 	creation_weight = {
 		value = 10000
 	}
@@ -23,97 +24,84 @@ hpx_movement_liberal = {
 	}
 
 	disband_trigger = {
-		hpx_interest_group_is_activated_neoliberal = yes
-		hpx_interest_group_is_activated_neocon = yes
+        OR = {
+            hpx_interest_group_is_activated_neoliberal = yes
+            hpx_interest_group_is_activated_neocon = yes
+        }
 	}
+    on_disbanded = {
+        
+    }
 
-	character_support_trigger = {
-		trigger_if = {
-			limit = {
-				is_in_exile_pool = yes
-			}
-			OR = {
-				has_ideology = ideology:ideology_market_liberal
-				has_ideology = ideology:ideology_liberal_leader
-				has_ideology = ideology:ideology_republican_leader
-				has_ideology = ideology:ideology_radical
-				has_ideology = ideology:ideology_humanitarian
-			}
-		}
-		trigger_else = {
-			OR = {
-				has_ideology = ideology:ideology_market_liberal
-				has_ideology = ideology:ideology_liberal_leader
-				has_ideology = ideology:ideology_republican_leader
-				has_ideology = ideology:ideology_radical
-				has_ideology = ideology:ideology_humanitarian
-				interest_group ?= {
-					OR = {
-						has_ideology = ideology:ideology_liberal
-						has_ideology = ideology:ideology_liberal_modern
-					}
-				}
-			}
-		}
-	}
-	character_support_weight = {
-		value = 200
-		if = {
-			limit = {
-				OR = {
-					has_ideology = ideology:ideology_republican_leader
-					has_ideology = ideology:ideology_liberal_leader
-					has_ideology = ideology:ideology_market_liberal
-				}
-			}
-			multiply = {
-				value = 5
-			}
-		}
-		else_if = {
-			limit = {
-				has_ideology = ideology:ideology_radical
-				NOT = {
-					owner ?= {
-						any_political_movement = {
-							is_political_movement_type = movement_radical
-						}
-					}
-				}
-			}
-			multiply = {
-				value = 5
-			}
-		}
-		else_if = {
-			limit = {
-				has_ideology = ideology:ideology_humanitarian
-				NOT = {
-					interest_group = { is_interest_group_type = ig_trade_unions }
-				}
-			}
-			multiply = {
-				value = 5
-			}
-		}
-		if = { # Liberal agitators just inherently love liberalism
-			limit = {
-				interest_group ?= {
-					OR = {
-						has_ideology = ideology:ideology_liberal
-						has_ideology = ideology:ideology_liberal_modern
-					}
-				}
-			}
-			multiply = {
-				value = 2
-			}
-		}
-	}
-
-	can_pressure_interest_group = {
-		bpm_ig_is_radical_right = no
-	}
+    character_support_trigger = {
+        scope:interest_group ?= {
+            bpm_ig_is_liberal = yes
+        }
+    }
+    character_support_weight = {
+        value = 200
+        if = {
+            limit = {
+                OR = {
+                    has_ideology = ideology:ideology_republican_leader
+                    has_ideology = ideology:ideology_liberal_leader
+                    has_ideology = ideology:ideology_market_liberal
+                }
+            }
+            multiply = {
+                value = 5
+            }
+        }
+        else_if = {
+            limit = {
+                has_ideology = ideology:ideology_radical
+                NOT = {
+                    owner ?= {
+                        any_political_movement = {
+                            is_political_movement_type = movement_radical
+                        }
+                    }
+                }
+            }
+            multiply = {
+                value = 5
+            }
+        }
+        else_if = {
+            limit = {
+                has_ideology = ideology:ideology_humanitarian
+                NOT = {
+                    is_interest_group_type = ig_trade_unions
+                }
+            }
+            multiply = {
+                value = 5
+            }
+        }
+        else_if = {
+            limit = {
+                has_ideology = ideology:ideology_modernizer_leader
+            }
+            multiply = {
+                value = 2
+            }
+        }
+        if = { # Liberal agitators just inherently love liberalism
+            limit = {
+                scope:interest_group ?= {
+                    OR = {
+                        has_ideology = ideology:ideology_liberal
+                        has_ideology = ideology:ideology_universalist
+                        has_ideology = ideology:ideology_liberal_modern
+                        has_ideology = ideology:ideology_universalist_modern
+                    }
+                }
+            }
+            multiply = {
+                value = 2
+            }
+        }
+    }
 
 	pop_support_trigger = {
 		NOT = {
@@ -122,284 +110,270 @@ hpx_movement_liberal = {
 	}
 
 	pop_support_factors = {
-		movement_support_high_urbanization
-		movement_support_high_literacy
-		movement_support_capitalists
-		movement_support_aristocrats
-		movement_support_shopkeepers
-		movement_support_academics
-		movement_support_bureaucrats
-		movement_support_clerks
-		movement_support_peasants
+        movement_support_high_urbanization
+        movement_support_high_literacy
+        movement_support_capitalists
+        movement_support_aristocrats
+        movement_support_shopkeepers
+        movement_support_academics
+        movement_support_bureaucrats
+        movement_support_clerks
 	}
 
-	pop_support_weight = {
-		add = {
-			value = 4
-			desc = "POP_BASE_SUPPORT"
-		}
+    pop_support_weight = {
+        if = {
+            limit = {
+                exists = scope:political_movement
+                scope:political_movement ?= {
+                    OR = {
+                        is_being_suppressed = yes
+                        is_being_bolstered = yes
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    scope:political_movement = {
+                        is_being_suppressed = yes
+                    }
+                }
+                add = {
+                    value = suppression_base_value
+                    multiply = {
+                        value = -0.5
+                        add = owner.modifier:country_suppression_attraction_factor
+                    }
+                    desc = "concept_suppressed"
+                }
+            }
+            else = {
+                add = {
+                    value = bolstering_base_value
+                    multiply = {
+                        value = 0.5
+                        add = owner.modifier:country_bolster_attraction_factor
+                    }
+                    desc = "concept_bolstered"
+                }
+            }
+        }
 
-		add = {
-			desc = "URBAN_STATE"
-			value = 24
-			multiply = state.state_urbanization_rate
-		}
+        add = {
+            value = 3
+            desc = "POP_BASE_SUPPORT"
+        }
 
-		if = {
-			limit = {
-				strata = upper
-			}
-			if = {
-				limit = {
-					is_pop_type = capitalists
-				}
-				add = {
-					# this mfers LOVE liberalism bro
-					value = 150
-					desc = "POP_CAPITALISTS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = aristocrats
-				}
-				add = {
-					value = 6
-					desc = "POP_ARISTOCRATS"
-				}
-			}
-			else = {
-				add = {
-					value = 9
-					desc = "UPPER_NO_ICON"
-				}
-			}
-			if = {
-				limit = {
-					owner = {
-						NOT = {
-							exists = ig:ig_liberal
-						}
-					}
-				}
-				multiply = 4
-			}
-			if = {
-				limit = {
-					owner.ruler = {
-						interest_group = {
-							NOR = {
-								is_interest_group_type = ig_industrialists
-								is_interest_group_type = ig_liberal
-							}
-						}
-					}
-				}
-				multiply = 2
-			}
-		}
-		else_if = {
-			limit = {
-				strata = middle
-			}
-			if = {
-				limit = {
-					is_pop_type = shopkeepers
-				}
-				add = {
-					value = 12
-					desc = "POP_SHOPKEEPERS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = academics
-				}
-				add = {
-					value = 48
-					desc = "POP_ACADEMICS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = bureaucrats
-				}
-				add = {
-					value = 24
-					desc = "POP_BUREAUCRATS"
-				}
-			}
-			else = {
-				add = {
-					value = 9
-					desc = "MIDDLE_NO_ICON"
-				}
-			}
-			if = {
-				limit = {
-					owner = {
-						NOT = {
-							exists = ig:ig_liberal
-						}
-					}
-				}
-				multiply = 6
-			}
-			if = {
-				limit = {
-					owner.ruler = {
-						interest_group = { NOR = {
-							is_interest_group_type = ig_industrialists
-							is_interest_group_type = ig_liberal
-							is_interest_group_type = ig_classical_liberal
-						} }
-					}
-				}
-				multiply = 2
-			}
-		}
-		else_if = {
-			limit = {
-				strata = lower
-			}
-			if = {
-				limit = {
-					is_pop_type = clerks
-				}
-				add = {
-					value = 6
-					desc = "POP_CLERKS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = peasants
-				}
-				add = {
-					value = 5
-					desc = "POP_PEASANTS"
-				}
-			}
-			else = {
-				add = {
-					value = 3
-					desc = "LOWER_NO_ICON"
-				}
-			}
-		}
+        add = {
+            desc = "URBAN_STATE"
+            value = 10
+            multiply = state.state_urbanization_rate
+        }
 
-		min = 0
-		multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
-			desc = "POP_LITERACY"
-			value = literacy_rate
-			add = 3
-		}
-		min = 0
-		# Hub-movement
-		# If the country is not liberal democratic,
-		# then other liberal movements are weaker
-		# and the main liberal movement is stronger
-		# this is because liberals will only diversify
-		# their support if their basic demands are met
-		#
-		# Under an illiberal regime, liberals are
-		# primarily considered about regime change
-		# rather than national or market liberal flavors
-		if = {
-			limit = {
-				owner = {
-					bpm_country_laws_are_moderately_liberal_democratic = yes
-				}
-				multiply = 2
-			}
-		}
-		if = {
-			limit = {
-				exists = ig:ig_liberal
-				ig:ig_liberal ?= {
-					ig_clout > 0.15
-					bpm_ig_is_establishment = yes
-				}
-			}
-			multiply = {
-				value = 2
-				subtract = {
-					value = ig:ig_liberal.ig_approval
-					divide = 20
-				}
-				divide = 2
-				desc = "BPM_INSTITUTIONAL_ALTERNATIVE"
-			}
-		}
-		multiply = { value = BPM_LIBERAL_STRENGTH desc = BPM_LIBERAL_AND_CONS }
-	}
+        if = {
+            limit = {
+                strata = upper
+            }
+            if = {
+                limit = {
+                    is_pop_type = capitalists
+                }
+                add = {
+                    value = 50
+                    desc = "POP_CAPITALISTS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = aristocrats
+                }
+                if = {
+                    limit = {
+                        culture = cu:hungarian
+                        owner ?= {
+                            has_journal_entry = je_hungarian_revolution
+                        }
+                    }
+                    add = {
+                        value = 25
+                        desc = "je_hungarian_revolution"
+                    }
+                }
+                else = {
+                    add = {
+                        value = 6
+                        desc = "POP_ARISTOCRATS"
+                    }
+                }
+            }
+            else = {
+                add = {
+                    value = 9
+                    desc = "UPPER_NO_ICON"
+                }
+            }
+        }
+        else_if = {
+            limit = {
+                strata = middle
+            }
+            if = {
+                limit = {
+                    is_pop_type = shopkeepers
+                }
+                add = {
+                    value = 20
+                    desc = "POP_SHOPKEEPERS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = academics
+                }
+                add = {
+                    value = 35
+                    desc = "POP_ACADEMICS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = bureaucrats
+                }
+                add = {
+                    value = 15
+                    desc = "POP_BUREAUCRATS"
+                }
+            }
+            else = {
+                add = {
+                    value = 13
+                    desc = "MIDDLE_NO_ICON"
+                }
+            }
+        }
+        else_if = {
+            limit = {
+                strata = lower
+            }
+            if = {
+                limit = {
+                    is_pop_type = clerks
+                }
+                add = {
+                    value = 9
+                    desc = "POP_CLERKS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = peasants
+                }
+                add = {
+                    value = 0
+                    desc = "POP_PEASANTS"
+                }
+            }
+            else = {
+                add = {
+                    value = 3
+                    desc = "LOWER_NO_ICON"
+                }
+            }
+        }
 
-	revolution = {
-		possible = {
-			political_movement_support >= 0.15
-			owner = {NOT = {has_law = law_type:law_council_republic}}
-		}
+        multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
+            desc = "POP_LITERACY"
+            value = literacy_rate
+            add = 0.10
+        }
+    }
 
-		weight = {
-			value = 100
-		}
+    revolution = {
+        possible = {
+            political_movement_support >= 0.05
+        }
 
-		state_weight = {
-			value = state_urbanization_rate
-		}
-	}
+        weight = {
+            value = 100
+        }
 
-	secession = {
-		possible = {
-			always = no
-		}
+        state_weight = {
+            value = state_urbanization_rate
+            #add = scope:clout
+            add = { value = this.turmoil divide = 2 }
+            subtract = this.loyalists
+        }
+    }
 
-		weight = {
-			value = 1000
-		}
+    secession = {
+        possible = {
+            political_movement_support >= 0.05
+            scope:clout <= 0
+        }
 
-		state_weight = {
-			value = state_urbanization_rate
-		}
-	}
+        weight = {
+            value = 1000
+        }
 
-	additional_radicalism_factors = {
-		owner = {
-			if = {
-				limit = { has_institution = institution_schools }
+        state_weight = {
+            value = state_urbanization_rate
+            add = { value = this.turmoil divide = 2 }
+            subtract = this.loyalists
+        }
+    }
 
-				add = {
-					value = 3
-					subtract = "institution_investment_level(institution_schools)"
-					multiply = 0.05
-					desc = "INSTITUTION_FUNDING_LEVEL_schools"
-				}
-			}
-			else = {
-				add = {
-					value = 0.1
-					desc = "NO_INSTITUTION_schools"
-				}
-			}
-			if = {
-				limit = {
-					bpm_country_is_pre_modern_absolutist = yes
-				}
-				add = {
-					value = 0.1
-					desc = "IS_PRE_MODERN_ABSOLUTIST"
-				}
-			}
-		}
-	}
-}
+    additional_radicalism_factors = {
+        add = movement_radicalism_lack_of_suffrage
+        add = movement_radicalism_schools_funding
+        if = {
+            limit = {
+                owner ?= { has_journal_entry = je_devorismo }
+            }
+            add = {
+                value = 0.2
+                desc = "je_devorismo"
+            }
+        }
+
+        if = {
+            limit = {
+                owner ?= {
+                    country_has_voting_franchise = yes
+                    electoral_confidence < 0.9
+                }
+            }
+            add = {
+                value = 1
+                subtract = owner.electoral_confidence
+                divide = 5
+                multiply = {
+                    value = 1
+                    add = owner.modifier:country_electoral_confidence_impact_mult
+                }
+                desc = "low_electoral_confidence"
+            }
+        }
+
+        if = {
+            limit = {
+                neighboring_country_has_insurrectionary_movement_trigger = { TYPE = movement_liberal }
+            }
+            add = {
+                desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+                value = 0.15
+            }
+        }
+        add = movement_radicalism_suppressed_after_civil_war
+    }
+} #fixed
 hpx_movement_communist = {
 	category = movement_category_ideological
 
-	ideology = ideology_gov_reformist_socialist
+    active_law_radicalism_multiplier = 0.75
+
+    ideology = ideology_gov_reformist_socialist
 	character_ideologies = {
-		ideology_social_democrat
-		ideology_humanitarian
+        ideology_communist_leader
+        ideology_vanguardist
 	}
 
 	creation_trigger = {
@@ -412,38 +386,30 @@ hpx_movement_communist = {
 		add_movement_enthusiasm_modifier = yes
 	}
 
+    disband_trigger = {
+        always = no
+    }
+
 	on_disbanded = {}
 
-	can_pressure_interest_group = {
-		bpm_ig_is_left_wing = yes
-	}
+    character_support_trigger = {
+        scope:interest_group ?= { bpm_ig_is_revolutionary_socialist = yes }
+    }
 
-	character_support_trigger = {
-		OR = {
-			has_ideology = ideology:ideology_social_democrat
-			AND = {
-				OR = {
-					interest_group = { is_interest_group_type = ig_trade_unions }
-					interest_group = { is_interest_group_type = ig_reformist_communist }
-				}
-				has_ideology = ideology:ideology_humanitarian
-			}
-		}
-	}
-	character_support_weight = {
-		value = 200
-		if = {
-			limit = {
-				OR = {
-					has_ideology = ideology:ideology_social_democrat
-					has_ideology = ideology:ideology_humanitarian
-				}
-			}
-			multiply = {
-				value = 5
-			}
-		}
-	}
+    character_support_weight = {
+        value = 200
+        if = {
+            limit = {
+                OR = {
+                    has_ideology = ideology:ideology_communist_leader
+                    has_ideology = ideology:ideology_vanguardist
+                }
+            }
+            multiply = {
+                value = 5
+            }
+        }
+    }
 
 	pop_support_trigger = {
 		NOR = {
@@ -464,276 +430,380 @@ hpx_movement_communist = {
 		movement_support_soldiers_conscripts
 	}
 
-	pop_support_weight = {
-		add = {
-			desc = "URBAN_STATE"
-			value = 10
-			multiply = state.state_urbanization_rate
-		}
+    pop_support_weight = {
+        if = {
+            limit = {
+                exists = scope:political_movement
+                scope:political_movement ?= {
+                    OR = {
+                        is_being_suppressed = yes
+                        is_being_bolstered = yes
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    scope:political_movement = {
+                        is_being_suppressed = yes
+                    }
+                }
+                add = {
+                    value = suppression_base_value
+                    multiply = {
+                        value = -0.5
+                        add = owner.modifier:country_suppression_attraction_factor
+                    }
+                    desc = "concept_suppressed"
+                }
+            }
+            else = {
+                add = {
+                    value = bolstering_base_value
+                    multiply = {
+                        value = 0.5
+                        add = owner.modifier:country_bolster_attraction_factor
+                    }
+                    desc = "concept_bolstered"
+                }
+            }
+        }
 
-		if = {
-			limit = {
-				strata = middle
-			}
-			multiply = {
-				value = 0.80
-				desc = "MIDDLE_NO_ICON"
-			}
-			if = {
-				limit = {
-					is_pop_type = academics
-				}
-				add = {
-					value = 3
-					desc = "POP_ACADEMICS"
-				}
-			}
-			if = {
-				limit = {
-					is_pop_type = shopkeepers
-				}
-				add = {
-					# they love them this reformist shi ykwim
-					value = 12
-					desc = "POP_SHOPKEEPERS"
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				strata = lower
-			}
-			if = {
-				limit = {
-					is_pop_type = laborers
-				}
-				add = {
-					value = 15
-					desc = "POP_LABORERS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = peasants
-				}
-				add = {
-					value = 10
-					desc = "POP_PEASANTS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = machinists
-				}
-				add = {
-					value = 24
-					desc = "POP_MACHINISTS"
-				}
-			}
-			else = {
-				add = {
-					value = 8
-					desc = "LOWER_NO_ICON"
-				}
-			}
+        add = {
+            desc = "URBAN_STATE"
+            value = 10
+            multiply = state.state_urbanization_rate
+        }
 
-			if = {
-				limit = {
-					AND = {
-						is_pop_type = soldiers
-						pop_employment_building = building_conscription_center
-					}
-				}
-				multiply = {
-					value = 1.7
-					desc = "CONSCRIPTS"
-				}
-			}
-		}
+        if = {
+            limit = {
+                strata = middle
+            }
+            multiply = {
+                value = 0.10
+                desc = "MIDDLE_NO_ICON"
+            }
+            if = {
+                limit = {
+                    is_pop_type = academics
+                }
+                add = {
+                    value = 3
+                    desc = "POP_ACADEMICS"
+                }
+            }
+        }
+        else_if = {
+            limit = {
+                strata = lower
+            }
+            if = {
+                limit = {
+                    is_pop_type = laborers
+                }
+                add = {
+                    value = 18
+                    desc = "POP_LABORERS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = machinists
+                }
+                add = {
+                    value = 25
+                    desc = "POP_MACHINISTS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = clerks
+                }
+                add = {
+                    value = 6
+                    desc = "POP_CLERKS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = peasants
+                }
+                add = {
+                    value = 3
+                    desc = "POP_PEASANTS"
+                }
+            }
+            else = {
+                add = {
+                    value = 6
+                    desc = "LOWER_NO_ICON"
+                }
+            }
 
-		if = {
-			limit = {
-				standard_of_living < state.average_expected_sol
-				strata = lower
-			}
-			add = { # Increases likelihood of support if impoverished
-				desc = "IS_BELOW_EXPECTED_SOL"
-				value = state.average_expected_sol
-				subtract = standard_of_living
-				max = 10
-			}
-		}
+            if = {
+                limit = {
+                    AND = {
+                        is_pop_type = soldiers
+                        pop_employment_building = building_conscription_center
+                    }
+                }
+                multiply = {
+                    value = 2
+                    desc = "CONSCRIPTS"
+                }
+            }
+        }
 
-		multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
-			desc = "POP_LITERACY"
-			value = literacy_rate
-			add = 5
-		}
+        if = {
+            limit = {
+                standard_of_living < state.average_expected_sol
+                strata = lower
+            }
+            add = { # Increases likelihood of support if impoverished
+                desc = "IS_BELOW_EXPECTED_SOL"
+                value = state.average_expected_sol
+                subtract = standard_of_living
+                max = 15
+            }
 
-		multiply = { # Multiplied by 1.5x max
-			desc = "POP_RADICALS"
-			value = pop_radical_fraction
-			divide = 2
-			add = 1
-		}
+            if = {
+                limit = {
+                    owner = {
+                        NOR = {
+                            has_law_or_variant = law_type:law_council_republic
+                            has_law_or_variant = law_type:law_universal_suffrage
+                        }
+                    }
+                }
+                multiply = 1.5
+            }
 
-		multiply = 0.5
-		if = {
-			limit = {
-				owner = {
-					has_variable = bpm_strong_labor
-				}
-			}
-			multiply = {
-				desc = "BPM_STRONG_LABOR"
-				value = 4
-			}
-		}
-		else_if = {
-			limit = {
-				owner = {
-					has_variable = bpm_average_labor
-				}
-			}
-			multiply = {
-				desc = "BPM_AVERAGE_LABOR"
-				value = 4
-			}
-		}
+            if = {
+                limit = {
+                    owner = {
+                        NOR = {
+                            has_law_or_variant = law_type:law_council_republic
+                            has_law_or_variant = law_type:law_worker_protections
+                        }
+                    }
+                }
+                multiply = 1.25
+            }
+        }
+        else_if = {
+            limit = {
+                owner = {
+                    NOT = {
+                        has_law_or_variant = law_type:law_council_republic
+                    }
+                }
+                standard_of_living > state.average_expected_sol
+                strata = lower
+            }
+            add = { # Decreases likelihood of support if well-off
+                desc = "IS_ABOVE_EXPECTED_SOL"
+                value = state.average_expected_sol
+                subtract = standard_of_living
+            }
+        }
 
-		if = {
-			limit = {
-				exists = ig:ig_reformist_communist
-				ig:ig_reformist_communist ?= {
-					ig_clout > 0.15
-					bpm_ig_is_establishment = yes
-				}
-			}
-			multiply = {
-				value = 2
-				subtract = {
-					value = ig:ig_reformist_communist.ig_approval
-					divide = 20
-				}
-				divide = 2
-				desc = "BPM_INSTITUTIONAL_ALTERNATIVE"
-			}
-		}
-		multiply = BPM_SOCIALIST_STRENGTH
-	}
+        multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
+            desc = "POP_LITERACY"
+            value = literacy_rate
+            add = 0.10
+        }
 
-	revolution = {
-		possible = {
-			political_movement_support >= 0.15
-		}
+        multiply = { # Multiplied by 2x max
+            desc = "POP_RADICALS"
+            value = pop_radical_fraction
+            add = 1
+        }
 
-		weight = {
-			value = 100
-		}
+        if = {
+            limit = {
+                NOT = {
+                    owner = {
+                        has_law = law_type:law_council_republic
+                    }
+                }
+            }
+            multiply = { # Multiplied by 2x max
+                desc = "POP_LOYALISTS"
+                value = 1
+                subtract = pop_loyalist_fraction
+            }
+        }
 
-		state_weight = {
-			value = state_urbanization_rate
+        if = {
+            limit = {
+                owner = {
+                    at_war_with_council_republic = yes
+                }
+            }
+            multiply = {
+                desc = "AT_WAR_WITH_COUNCIL_REPUBLIC"
+                value = 0.75
+            }
+        }
 
-			if = {
-				limit = { is_capital = yes }
-				if = {
-					limit = { owner ?= { has_law = law_type:law_council_republic } }
-					multiply = 10.0
-				}
-				else = {
-					multiply = 0.1
-				}
-			}
-		}
-	}
+        if = {
+            limit = {
+                owner = {
+                    has_council_republic_law = yes
+                }
+                OR = {
+                    is_pop_type = laborers
+                    is_pop_type = machinists
+                }
+            }
+            multiply = {
+                desc = "COUNCIL_REPUBLIC_LAW"
+                value = 1.5
+            }
+        }
 
-	secession = {
-		possible = {
-			always = no
-		}
+        if = {
+            limit = {
+                owner = {
+                    has_law_or_variant = law_type:law_communal_administration
+                }
+                OR = {
+                    is_pop_type = clerks
+                    is_pop_type = bureaucrats
+                }
+            }
+            multiply = {
+                desc = "COMMUNAL_ADMINISTRATION_LAW"
+                value = 1.5
+            }
+        }
 
-		weight = {
-			value = 0
-		}
+        if = {
+            limit = {
+                owner = {
+                    has_law_or_variant = law_type:law_revolutionary_guard
+                }
+                OR = {
+                    is_pop_type = soldiers
+                    is_pop_type = officers
+                }
+            }
+            multiply = {
+                desc = "REVOLUTIONARY_GUARD_LAW"
+                value = 1.5
+            }
+        }
+    }
 
-		state_weight = {
-			value = state_urbanization_rate
+    revolution = {
+        possible = {
+            political_movement_support >= 0.05
+        }
 
-			if = {
-				limit = { is_capital = yes }
-				if = {
-					limit = { owner ?= { has_law = law_type:law_council_republic } }
-					multiply = 10.0
-				}
-				else = {
-					multiply = 0.1
-				}
-			}
-		}
-	}
+        weight = {
+            value = 100
+        }
+    }
 
-	additional_radicalism_factors = {
-		owner = {
-			if = {
-				limit = { has_institution = institution_social_security }
+    secession = {
+        possible = {
+            political_movement_support >= 0.05
+            scope:clout <= 0
+        }
 
-				add = {
-					value = 3
-					subtract = "institution_investment_level(institution_social_security)"
-					multiply = 0.05
-					desc = "INSTITUTION_FUNDING_LEVEL_social_security"
-				}
-			}
-			else = {
-				add = {
-					value = 0.1
-					desc = "NO_INSTITUTION_social_security"
-				}
-			}
+        weight = {
+            value = 1000
+        }
+    }
 
-			if = {
-				limit = { has_institution = institution_workplace_safety }
+    additional_radicalism_factors = {
+        add = movement_radicalism_lack_of_suffrage
+        owner = {
+            if = {
+                limit = { has_institution = institution_workplace_safety }
 
-				add = {
-					value = 3
-					subtract = "institution_investment_level(institution_workplace_safety)"
-					multiply = 0.05
-					desc = "INSTITUTION_FUNDING_LEVEL_workplace_safety"
-				}
-			}
-			else = {
-				add = {
-					value = 0.1
-					desc = "NO_INSTITUTION_workplace_safety"
-				}
-			}
+                add = {
+                    value = 3
+                    subtract = "institution_investment_level(institution_workplace_safety)"
+                    multiply = 0.05
+                    desc = "INSTITUTION_FUNDING_LEVEL_workplace_safety"
+                }
+            }
+            else_if = {
+                limit = {
+                    ig:ig_trade_unions ?= {
+                        law_enactment_stance = {
+                            law = law_type:law_worker_protections
+                            value > neutral
+                        }
+                    }
+                }
+                add = {
+                    value = 0.1
+                    desc = "NO_INSTITUTION_workplace_safety"
+                }
+            }
 
-			add = {
-				desc = "IS_BELOW_15_SOL"
-				value = 15
-				subtract = average_sol
-				multiply = 0.03
-				min = 0
-			}
+            if = {
+                limit = {
+                    has_law_or_variant = law_type:law_factory_councils
+                }
 
-			if = {
-				limit = { has_technology_researched = political_agitation }
-				add = {
-					desc = "HAS_POLITICAL_AGITATION"
-					value = 0.15
-				}
-			}
+                if = {
+                    limit = {
+                        country_is_abolishing_factory_councils = yes
+                    }
 
-			if = {
-				limit = { has_technology_researched = socialism }
-				add = {
-					desc = "HAS_SOCIALISM"
-					value = 0.15
-				}
-			}
-		}
-	}
-}
+                    add = {
+                        value = 0.25
+                        desc = "FACTORY_COUNCILS_BEING_ABOLISHED"
+                    }
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                neighboring_country_has_insurrectionary_movement_trigger = { TYPE = movement_communist }
+            }
+            add = {
+                desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+                value = 0.15
+            }
+        }
+
+        if = { # Support translates 1:1 to Activism
+            limit = {
+                owner = {
+                    NAND = {
+                        has_law = law_type:law_council_republic
+                        has_law = law_type:law_factory_councils
+                    }
+                    any_political_movement = {
+                        is_political_movement_type = movement_communist
+                    }
+                }
+            }
+            add = {
+                desc = "COMMUNIST_MOVEMENT_REVOLUTIONARISM"
+                value = this.political_movement_support
+                max = 0.5
+            }
+        }
+        add = movement_radicalism_suppressed_after_civil_war
+
+        if = {
+            limit = {
+                owner ?= {
+                    at_war_with_revolutionary_council_republic = yes
+                }
+            }
+            add = {
+                desc = "AT_WAR_WITH_REVOLUTIONARY_COUNCIL_REPUBLIC"
+                value = 0.25
+            }
+        }
+    }
+} #fixed
 hpx_movement_counterculture = {
 	category = movement_category_ideological
 
@@ -747,7 +817,8 @@ hpx_movement_counterculture = {
 
 	creation_trigger = {
 		NOT = { is_country_type = decentralized }
-	}
+        hpx_interest_group_is_activated_new_leftism = no
+    }
 	creation_weight = {
 		value = 500
 	}
@@ -755,22 +826,19 @@ hpx_movement_counterculture = {
 		add_movement_enthusiasm_modifier = yes
 	}
 
-	on_disbanded = {}
-
-	can_pressure_interest_group = {
-		OR = {
-			bpm_ig_is_liberal = yes
-			hpx_ig_is_left_wing_in_liberal_country = yes
-		}
-	}
+    disband_trigger = {
+        hpx_interest_group_is_activated_new_leftism = yes
+    }
+    on_disbanded = {
+        
+    }
 
 	character_support_trigger = {
-		OR = {
-			has_ideology = ideology:ideology_anarchist
-			has_ideology = ideology:ideology_radical
-			has_ideology = ideology:ideology_pacifist
-		}
-	}
+        scope:interest_group ?= {
+            bpm_ig_is_left_wing = yes
+        }
+
+    }
 	character_support_weight = {
 		value = 200
 		if = {
@@ -923,7 +991,7 @@ hpx_movement_counterculture = {
 
 	revolution = {
 		possible = {
-			political_movement_support >= 0.15
+			political_movement_support >= 0.3
 		}
 
 		weight = {
@@ -1022,10 +1090,665 @@ hpx_movement_counterculture = {
 		}
 	}
 }
+hpx_movement_environmental = {
+    category = movement_category_ideological
+
+    ideology = ideology_gov_liberal_republican
+    character_ideologies = {
+        ideology_anarchist
+        ideology_radical
+        ideology_liberal_leader
+        ideology_pacifist
+    }
+
+    creation_trigger = {
+        NOT = { is_country_type = decentralized }
+        has_technology_researched = modern_ecology
+        hpx_interest_group_is_activated_industrialists = yes
+    }
+    creation_weight = {
+        value = 500
+    }
+    on_created = {
+        add_movement_enthusiasm_modifier = yes
+    }
+    
+    disband_trigger = {
+        always = no
+    }
+
+    on_disbanded = {}
+
+    character_support_trigger = {
+        scope:interest_group ?= {
+            OR = {
+                bpm_ig_is_left_wing = yes
+                bpm_ig_is_institutional = yes
+            }
+        }
+    }
+    character_support_weight = {
+        value = 200
+        if = {
+            limit = {
+                OR = {
+                    has_ideology = ideology:ideology_anarchist
+                    has_ideology = ideology:ideology_radical
+                    has_ideology = ideology:ideology_pacifist				}
+            }
+            multiply = {
+                value = 5
+            }
+        }
+    }
+
+    pop_support_trigger = {
+        NOR = {
+            is_pop_type = capitalists
+            is_pop_type = aristocrats
+            is_pop_type = slaves
+        }
+    }
+
+    pop_support_factors = {
+        movement_support_high_urbanization
+        movement_support_high_literacy
+        movement_support_below_expected_sol
+        movement_support_radicalization
+        movement_support_academics
+        movement_support_laborers
+        movement_support_machinists
+        movement_support_soldiers_conscripts
+    }
+
+    pop_support_weight = {
+        add = {
+            desc = "URBAN_STATE"
+            value = 10
+            multiply = state.state_urbanization_rate
+        }
+
+        if = {
+            limit = {
+                strata = middle
+            }
+            multiply = {
+                value = 1.3
+                desc = "MIDDLE_NO_ICON"
+            }
+            if = {
+                limit = {
+                    is_pop_type = academics
+                }
+                add = {
+                    value = 30
+                    desc = "POP_ACADEMICS"
+                }
+            }
+            if = {
+                limit = {
+                    is_pop_type = shopkeepers
+                }
+                add = {
+                    # they love them this reformist shi ykwim
+                    value = 10
+                    desc = "POP_SHOPKEEPERS"
+                }
+            }
+        }
+        else_if = {
+            limit = {
+                strata = lower
+            }
+            if = {
+                limit = {
+                    is_pop_type = laborers
+                }
+                add = {
+                    value = 25
+                    desc = "POP_LABORERS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = peasants
+                }
+                add = {
+                    value = 20
+                    desc = "POP_PEASANTS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = machinists
+                }
+                add = {
+                    value = 5
+                    desc = "POP_MACHINISTS"
+                }
+            }
+            else = {
+                add = {
+                    value = 8.5
+                    desc = "LOWER_NO_ICON"
+                }
+            }
+
+            if = {
+                limit = {
+                    AND = {
+                        is_pop_type = soldiers
+                        pop_employment_building = building_conscription_center
+                    }
+                }
+                multiply = {
+                    value = 0.9
+                    desc = "CONSCRIPTS"
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                standard_of_living < state.average_expected_sol
+                strata = lower
+            }
+            add = { # Increases likelihood of support if impoverished
+                desc = "IS_BELOW_EXPECTED_SOL"
+                value = state.average_expected_sol
+                subtract = standard_of_living
+                max = 10
+            }
+        }
+
+        multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
+            desc = "POP_LITERACY"
+            value = literacy_rate
+            add = 5
+        }
+
+        multiply = { # Multiplied by 1.5x max
+            desc = "POP_RADICALS"
+            value = pop_radical_fraction
+            divide = 2
+            add = 1
+        }
+
+        multiply = 0.85
+    }
+
+    revolution = {
+        possible = {
+            always = no
+        }
+
+        weight = {
+            value = 100
+        }
+
+        state_weight = {
+            value = state_urbanization_rate
+        }
+    }
+
+    secession = {
+        possible = {
+            always = no
+        }
+
+        weight = {
+            value = 0
+        }
+
+        state_weight = {
+            value = state_urbanization_rate
+
+            if = {
+                limit = { is_capital = yes }
+                if = {
+                    limit = { owner ?= { has_law = law_type:law_council_republic } }
+                    multiply = 10.0
+                }
+                else = {
+                    multiply = 0.1
+                }
+            }
+        }
+    }
+
+    additional_radicalism_factors = {
+        owner = {
+            if = {
+                limit = { has_institution = institution_social_security }
+
+                add = {
+                    value = 3
+                    subtract = "institution_investment_level(institution_social_security)"
+                    multiply = 0.05
+                    desc = "INSTITUTION_FUNDING_LEVEL_social_security"
+                }
+            }
+            else = {
+                add = {
+                    value = 0.1
+                    desc = "NO_INSTITUTION_social_security"
+                }
+            }
+
+            if = {
+                limit = { has_institution = institution_workplace_safety }
+
+                add = {
+                    value = 3
+                    subtract = "institution_investment_level(institution_workplace_safety)"
+                    multiply = 0.05
+                    desc = "INSTITUTION_FUNDING_LEVEL_workplace_safety"
+                }
+            }
+            else = {
+                add = {
+                    value = 0.1
+                    desc = "NO_INSTITUTION_workplace_safety"
+                }
+            }
+
+            add = {
+                desc = "IS_BELOW_15_SOL"
+                value = 15
+                subtract = average_sol
+                multiply = 0.03
+                min = 0
+            }
+
+            if = {
+                limit = { has_technology_researched = political_agitation }
+                add = {
+                    desc = "HAS_POLITICAL_AGITATION"
+                    value = 0.15
+                }
+            }
+
+            if = {
+                limit = { has_technology_researched = socialism }
+                add = {
+                    desc = "HAS_SOCIALISM"
+                    value = 0.15
+                }
+            }
+        }
+    }
+}
+hpx_movement_neoliberal = {
+    category = movement_category_ideological
+
+    ideology = ideology_eco_market_liberal_mov
+    character_ideologies = {
+        ideology_market_liberal
+        ideology_liberal_leader
+        ideology_republican_leader
+        ideology_radical
+        ideology_humanitarian
+    }
+
+    creation_trigger = {
+        NOT = { is_country_type = decentralized }
+        has_technology_researched = modern_business_structure
+        hpx_interest_group_is_activated_liberal = yes
+    }
+    creation_weight = {
+        value = 10000
+    }
+    on_created = {
+        add_movement_enthusiasm_modifier = yes
+    }
+    disband_trigger = {
+        always = no
+    }
+    on_disbanded = {
+        
+    }
+
+    character_support_trigger = {
+        scope:interest_group ?= {
+            bpm_ig_is_market_liberal = yes
+        }
+    }
+    character_support_weight = {
+        value = 200
+        if = {
+            limit = {
+                OR = {
+                    has_ideology = ideology:ideology_republican_leader
+                    has_ideology = ideology:ideology_liberal_leader
+                    has_ideology = ideology:ideology_market_liberal
+                }
+            }
+            multiply = {
+                value = 5
+            }
+        }
+        else_if = {
+            limit = {
+                has_ideology = ideology:ideology_radical
+                NOT = {
+                    owner ?= {
+                        any_political_movement = {
+                            is_political_movement_type = movement_radical
+                        }
+                    }
+                }
+            }
+            multiply = {
+                value = 5
+            }
+        }
+        else_if = {
+            limit = {
+                has_ideology = ideology:ideology_humanitarian
+                NOT = {
+                    scope:interest_group = { is_interest_group_type = ig_trade_unions }
+                }
+            }
+            multiply = {
+                value = 5
+            }
+        }
+        if = { # Liberal agitators just inherently love liberalism
+            limit = {
+                scope:interest_group ?= {
+                    OR = {
+                        has_ideology = ideology:ideology_liberal
+                        has_ideology = ideology:ideology_liberal_modern
+                    }
+                }
+            }
+            multiply = {
+                value = 2
+            }
+        }
+    }
+
+    pop_support_trigger = {
+        NOT = {
+            is_pop_type = slaves
+        }
+    }
+
+    pop_support_factors = {
+        movement_support_high_urbanization
+        movement_support_high_literacy
+        movement_support_capitalists
+        movement_support_aristocrats
+        movement_support_shopkeepers
+        movement_support_academics
+        movement_support_bureaucrats
+        movement_support_clerks
+        movement_support_peasants
+    }
+
+    pop_support_weight = {
+        add = {
+            value = 4
+            desc = "POP_BASE_SUPPORT"
+        }
+
+        add = {
+            desc = "URBAN_STATE"
+            value = 24
+            multiply = state.state_urbanization_rate
+        }
+
+        if = {
+            limit = {
+                strata = upper
+            }
+            if = {
+                limit = {
+                    is_pop_type = capitalists
+                }
+                add = {
+                    # this mfers LOVE liberalism bro
+                    value = 150
+                    desc = "POP_CAPITALISTS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = aristocrats
+                }
+                add = {
+                    value = 6
+                    desc = "POP_ARISTOCRATS"
+                }
+            }
+            else = {
+                add = {
+                    value = 9
+                    desc = "UPPER_NO_ICON"
+                }
+            }
+            if = {
+                limit = {
+                    owner = {
+                        NOT = {
+                            exists = ig:ig_liberal
+                        }
+                    }
+                }
+                multiply = 4
+            }
+            if = {
+                limit = {
+                    owner.ruler = {
+                        interest_group = {
+                            NOR = {
+                                is_interest_group_type = ig_industrialists
+                                is_interest_group_type = ig_liberal
+                            }
+                        }
+                    }
+                }
+                multiply = 2
+            }
+        }
+        else_if = {
+            limit = {
+                strata = middle
+            }
+            if = {
+                limit = {
+                    is_pop_type = shopkeepers
+                }
+                add = {
+                    value = 12
+                    desc = "POP_SHOPKEEPERS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = academics
+                }
+                add = {
+                    value = 48
+                    desc = "POP_ACADEMICS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = bureaucrats
+                }
+                add = {
+                    value = 24
+                    desc = "POP_BUREAUCRATS"
+                }
+            }
+            else = {
+                add = {
+                    value = 9
+                    desc = "MIDDLE_NO_ICON"
+                }
+            }
+            if = {
+                limit = {
+                    owner = {
+                        NOT = {
+                            exists = ig:ig_liberal
+                        }
+                    }
+                }
+                multiply = 6
+            }
+            if = {
+                limit = {
+                    owner.ruler = {
+                        interest_group = { NOR = {
+                            is_interest_group_type = ig_industrialists
+                            is_interest_group_type = ig_liberal
+                            is_interest_group_type = ig_classical_liberal
+                        } }
+                    }
+                }
+                multiply = 2
+            }
+        }
+        else_if = {
+            limit = {
+                strata = lower
+            }
+            if = {
+                limit = {
+                    is_pop_type = clerks
+                }
+                add = {
+                    value = 6
+                    desc = "POP_CLERKS"
+                }
+            }
+            else_if = {
+                limit = {
+                    is_pop_type = peasants
+                }
+                add = {
+                    value = 5
+                    desc = "POP_PEASANTS"
+                }
+            }
+            else = {
+                add = {
+                    value = 3
+                    desc = "LOWER_NO_ICON"
+                }
+            }
+        }
+
+        min = 0
+        multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
+            desc = "POP_LITERACY"
+            value = literacy_rate
+            add = 3
+        }
+        min = 0
+        # Hub-movement
+        # If the country is not liberal democratic,
+        # then other liberal movements are weaker
+        # and the main liberal movement is stronger
+        # this is because liberals will only diversify
+        # their support if their basic demands are met
+        #
+        # Under an illiberal regime, liberals are
+        # primarily considered about regime change
+        # rather than national or market liberal flavors
+        if = {
+            limit = {
+                owner = {
+                    bpm_country_laws_are_moderately_liberal_democratic = yes
+                }
+            }
+            multiply = 2
+        }
+        if = {
+            limit = {
+                exists = ig:ig_liberal
+                ig:ig_liberal ?= {
+                    ig_clout > 0.15
+                    bpm_ig_is_establishment = yes
+                }
+            }
+            multiply = {
+                value = 2
+                subtract = {
+                    value = ig:ig_liberal.ig_approval
+                    divide = 20
+                }
+                divide = 2
+                desc = "BPM_INSTITUTIONAL_ALTERNATIVE"
+            }
+        }
+        multiply = { value = BPM_LIBERAL_STRENGTH desc = BPM_LIBERAL_AND_CONS }
+    }
+
+    revolution = {
+        possible = {
+            always = no
+        }
+
+        weight = {
+            value = 100
+        }
+
+        state_weight = {
+            value = state_urbanization_rate
+        }
+    }
+
+    secession = {
+        possible = {
+            always = no
+        }
+
+        weight = {
+            value = 1000
+        }
+
+        state_weight = {
+            value = state_urbanization_rate
+        }
+    }
+
+    additional_radicalism_factors = {
+        owner = {
+            if = {
+                limit = { has_institution = institution_schools }
+
+                add = {
+                    value = 3
+                    subtract = "institution_investment_level(institution_schools)"
+                    multiply = 0.05
+                    desc = "INSTITUTION_FUNDING_LEVEL_schools"
+                }
+            }
+            else = {
+                add = {
+                    value = 0.1
+                    desc = "NO_INSTITUTION_schools"
+                }
+            }
+            if = {
+                limit = {
+                    bpm_country_is_pre_modern_absolutist = yes
+                }
+                add = {
+                    value = 0.1
+                    desc = "IS_PRE_MODERN_ABSOLUTIST"
+                }
+            }
+        }
+    }
+}
 hpx_movement_military_modernizer = {
 	category = movement_category_ideological
 
-	ideology = ideology_eco_modernizer_mov
+	ideology = ideology_mil_patriotic
 	character_ideologies = {
 		ideology_reformer
 		ideology_cameralist
@@ -1034,7 +1757,8 @@ hpx_movement_military_modernizer = {
 	}
 
 	creation_trigger = {
-		hpx_interest_group_is_activated_security = no
+        NOT = { is_country_type = decentralized }
+        hpx_interest_group_is_activated_security = no
 	}
 	creation_weight = {
 		value = 500
@@ -1047,43 +1771,16 @@ hpx_movement_military_modernizer = {
 		hpx_interest_group_is_activated_security = yes
 	}
 
-	can_pressure_interest_group = {
-		bpm_ig_is_institutional = yes
-	}
+    on_disbanded = {
+        
+    }
 
-	character_support_trigger = {
-		trigger_if = {
-			limit = {
-				is_in_exile_pool = yes
-			}
-			OR = {
-				has_ideology = ideology:ideology_reformer
-				has_ideology = ideology:ideology_protectionist
-				has_ideology = ideology:ideology_positivist
-				has_ideology = ideology:ideology_abolitionist
-				has_ideology = ideology:ideology_market_liberal
-				has_ideology = ideology:ideology_sovereignist
-			}
-		}
-		trigger_else = {
-			OR = {
-				has_ideology = ideology:ideology_reformer
-				has_ideology = ideology:ideology_protectionist
-				has_ideology = ideology:ideology_positivist
-				has_ideology = ideology:ideology_abolitionist
-				has_ideology = ideology:ideology_market_liberal
-				has_ideology = ideology:ideology_sovereignist
-				interest_group ?= {
-					OR = {
-						has_ideology = ideology:ideology_modernizer
-						has_ideology = ideology:ideology_liberal
-						has_ideology = ideology:ideology_liberal_modern
-						has_ideology = ideology:ideology_plutocratic
-					}
-				}
-			}
-		}
-	}
+    character_support_trigger = {
+        scope:interest_group ?= {
+            bpm_ig_is_institutional = yes
+        }
+    }
+
 	character_support_weight = {
 		value = 200
 		if = {
@@ -1112,7 +1809,7 @@ hpx_movement_military_modernizer = {
 		}
 		if = {
 			limit = {
-				interest_group ?= {
+				scope:interest_group ?= {
 					OR = {
 						has_ideology = ideology:ideology_modernizer
 						has_ideology = ideology:ideology_liberal
@@ -1296,6 +1993,68 @@ hpx_movement_military_modernizer = {
 			value = 1000
 		}
 	}
+
+    additional_radicalism_factors = {
+        owner = {
+            if = {
+                limit = { has_institution = institution_social_security }
+
+                add = {
+                    value = 3
+                    subtract = "institution_investment_level(institution_social_security)"
+                    multiply = 0.05
+                    desc = "INSTITUTION_FUNDING_LEVEL_social_security"
+                }
+            }
+            else = {
+                add = {
+                    value = 0.1
+                    desc = "NO_INSTITUTION_social_security"
+                }
+            }
+
+            if = {
+                limit = { has_institution = institution_workplace_safety }
+
+                add = {
+                    value = 3
+                    subtract = "institution_investment_level(institution_workplace_safety)"
+                    multiply = 0.05
+                    desc = "INSTITUTION_FUNDING_LEVEL_workplace_safety"
+                }
+            }
+            else = {
+                add = {
+                    value = 0.1
+                    desc = "NO_INSTITUTION_workplace_safety"
+                }
+            }
+
+            add = {
+                desc = "IS_BELOW_15_SOL"
+                value = 15
+                subtract = average_sol
+                multiply = 0.03
+                min = 0
+            }
+
+            if = {
+                limit = { has_technology_researched = political_agitation }
+                add = {
+                    desc = "HAS_POLITICAL_AGITATION"
+                    value = 0.15
+                }
+            }
+
+            if = {
+                limit = { has_technology_researched = socialism }
+                add = {
+                    desc = "HAS_SOCIALISM"
+                    value = 0.15
+                }
+            }
+        }
+    }
 }
 hpx_movement_capital_modernizer = {
 	category = movement_category_ideological
@@ -1309,8 +2068,8 @@ hpx_movement_capital_modernizer = {
 	}
 
 	creation_trigger = {
-		hpx_interest_group_is_activated_trade_unions = no
-		hpx_interest_group_is_activated_industrialists = no
+      NOT = { is_country_type = decentralized }
+      hpx_interest_group_is_activated_trade_unions = no
 	}
 	creation_weight = {
 		value = 500
@@ -1320,47 +2079,21 @@ hpx_movement_capital_modernizer = {
 	}
 
 	disband_trigger = {
-		hpx_interest_group_is_activated_trade_unions = yes
-		hpx_interest_group_is_activated_industrialists = yes
+        OR = {
+            hpx_interest_group_is_activated_trade_unions = yes
+            hpx_interest_group_is_activated_industrialists = yes
+        }
 	}
+    on_disbanded = {
+        
+    }
 
-	can_pressure_interest_group = {
-		bpm_ig_is_institutional = yes
-	}
+    character_support_trigger = {
+        scope:interest_group ?= {
+            bpm_ig_is_institutional = yes
+        }
+    }
 
-	character_support_trigger = {
-		trigger_if = {
-			limit = {
-				is_in_exile_pool = yes
-			}
-			OR = {
-				has_ideology = ideology:ideology_reformer
-				has_ideology = ideology:ideology_protectionist
-				has_ideology = ideology:ideology_positivist
-				has_ideology = ideology:ideology_abolitionist
-				has_ideology = ideology:ideology_market_liberal
-				has_ideology = ideology:ideology_sovereignist
-			}
-		}
-		trigger_else = {
-			OR = {
-				has_ideology = ideology:ideology_reformer
-				has_ideology = ideology:ideology_protectionist
-				has_ideology = ideology:ideology_positivist
-				has_ideology = ideology:ideology_abolitionist
-				has_ideology = ideology:ideology_market_liberal
-				has_ideology = ideology:ideology_sovereignist
-				interest_group ?= {
-					OR = {
-						has_ideology = ideology:ideology_modernizer
-						has_ideology = ideology:ideology_liberal
-						has_ideology = ideology:ideology_liberal_modern
-						has_ideology = ideology:ideology_plutocratic
-					}
-				}
-			}
-		}
-	}
 	character_support_weight = {
 		value = 200
 		if = {
@@ -1389,7 +2122,7 @@ hpx_movement_capital_modernizer = {
 		}
 		if = {
 			limit = {
-				interest_group ?= {
+				scope:interest_group ?= {
 					OR = {
 						has_ideology = ideology:ideology_modernizer
 						has_ideology = ideology:ideology_liberal
@@ -1572,684 +2305,66 @@ hpx_movement_capital_modernizer = {
 			value = 1000
 		}
 	}
-}
-hpx_movement_environmental = {
-	category = movement_category_ideological
 
-	ideology = ideology_gov_liberal_republican
-	character_ideologies = {
-		ideology_anarchist
-		ideology_radical
-		ideology_liberal_leader
-		ideology_pacifist
-	}
+    additional_radicalism_factors = {
+        owner = {
+            if = {
+                limit = { has_institution = institution_social_security }
 
-	creation_trigger = {
-		NOT = { is_country_type = decentralized }
-		has_technology_researched = modern_ecology
-		hpx_interest_group_is_activated_trade_unions = yes
-		hpx_interest_group_is_activated_industrialists = yes
-	}
-	creation_weight = {
-		value = 500
-	}
-	on_created = {
-		add_movement_enthusiasm_modifier = yes
-	}
+                add = {
+                    value = 3
+                    subtract = "institution_investment_level(institution_social_security)"
+                    multiply = 0.05
+                    desc = "INSTITUTION_FUNDING_LEVEL_social_security"
+                }
+            }
+            else = {
+                add = {
+                    value = 0.1
+                    desc = "NO_INSTITUTION_social_security"
+                }
+            }
 
-	on_disbanded = {}
+            if = {
+                limit = { has_institution = institution_workplace_safety }
 
-	can_pressure_interest_group = {
-		OR = {
-			bpm_ig_is_left_wing = yes
-			bpm_ig_is_institutional = yes
-		}
-	}
+                add = {
+                    value = 3
+                    subtract = "institution_investment_level(institution_workplace_safety)"
+                    multiply = 0.05
+                    desc = "INSTITUTION_FUNDING_LEVEL_workplace_safety"
+                }
+            }
+            else = {
+                add = {
+                    value = 0.1
+                    desc = "NO_INSTITUTION_workplace_safety"
+                }
+            }
 
-	character_support_trigger = {
-		OR = {
-			has_ideology = ideology:ideology_anarchist
-			has_ideology = ideology:ideology_radical
-			has_ideology = ideology:ideology_pacifist
-		}
-	}
-	character_support_weight = {
-		value = 200
-		if = {
-			limit = {
-				OR = {
-					has_ideology = ideology:ideology_anarchist
-					has_ideology = ideology:ideology_radical
-					has_ideology = ideology:ideology_pacifist				}
-			}
-			multiply = {
-				value = 5
-			}
-		}
-	}
+            add = {
+                desc = "IS_BELOW_15_SOL"
+                value = 15
+                subtract = average_sol
+                multiply = 0.03
+                min = 0
+            }
 
-	pop_support_trigger = {
-		NOR = {
-			is_pop_type = capitalists
-			is_pop_type = aristocrats
-			is_pop_type = slaves
-		}
-	}
+            if = {
+                limit = { has_technology_researched = political_agitation }
+                add = {
+                    desc = "HAS_POLITICAL_AGITATION"
+                    value = 0.15
+                }
+            }
 
-	pop_support_factors = {
-		movement_support_high_urbanization
-		movement_support_high_literacy
-		movement_support_below_expected_sol
-		movement_support_radicalization
-		movement_support_academics
-		movement_support_laborers
-		movement_support_machinists
-		movement_support_soldiers_conscripts
-	}
-
-	pop_support_weight = {
-		add = {
-			desc = "URBAN_STATE"
-			value = 10
-			multiply = state.state_urbanization_rate
-		}
-
-		if = {
-			limit = {
-				strata = middle
-			}
-			multiply = {
-				value = 1.3
-				desc = "MIDDLE_NO_ICON"
-			}
-			if = {
-				limit = {
-					is_pop_type = academics
-				}
-				add = {
-					value = 30
-					desc = "POP_ACADEMICS"
-				}
-			}
-			if = {
-				limit = {
-					is_pop_type = shopkeepers
-				}
-				add = {
-					# they love them this reformist shi ykwim
-					value = 10
-					desc = "POP_SHOPKEEPERS"
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				strata = lower
-			}
-			if = {
-				limit = {
-					is_pop_type = laborers
-				}
-				add = {
-					value = 25
-					desc = "POP_LABORERS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = peasants
-				}
-				add = {
-					value = 20
-					desc = "POP_PEASANTS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = machinists
-				}
-				add = {
-					value = 5
-					desc = "POP_MACHINISTS"
-				}
-			}
-			else = {
-				add = {
-					value = 8.5
-					desc = "LOWER_NO_ICON"
-				}
-			}
-
-			if = {
-				limit = {
-					AND = {
-						is_pop_type = soldiers
-						pop_employment_building = building_conscription_center
-					}
-				}
-				multiply = {
-					value = 0.9
-					desc = "CONSCRIPTS"
-				}
-			}
-		}
-
-		if = {
-			limit = {
-				standard_of_living < state.average_expected_sol
-				strata = lower
-			}
-			add = { # Increases likelihood of support if impoverished
-				desc = "IS_BELOW_EXPECTED_SOL"
-				value = state.average_expected_sol
-				subtract = standard_of_living
-				max = 10
-			}
-		}
-
-		multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
-			desc = "POP_LITERACY"
-			value = literacy_rate
-			add = 5
-		}
-
-		multiply = { # Multiplied by 1.5x max
-			desc = "POP_RADICALS"
-			value = pop_radical_fraction
-			divide = 2
-			add = 1
-		}
-
-		multiply = 0.85
-	}
-
-	revolution = {
-		possible = {
-			always = no
-		}
-
-		weight = {
-			value = 100
-		}
-
-		state_weight = {
-			value = state_urbanization_rate
-		}
-	}
-
-	secession = {
-		possible = {
-			always = no
-		}
-
-		weight = {
-			value = 0
-		}
-
-		state_weight = {
-			value = state_urbanization_rate
-
-			if = {
-				limit = { is_capital = yes }
-				if = {
-					limit = { owner ?= { has_law = law_type:law_council_republic } }
-					multiply = 10.0
-				}
-				else = {
-					multiply = 0.1
-				}
-			}
-		}
-	}
-
-	additional_radicalism_factors = {
-		owner = {
-			if = {
-				limit = { has_institution = institution_social_security }
-
-				add = {
-					value = 3
-					subtract = "institution_investment_level(institution_social_security)"
-					multiply = 0.05
-					desc = "INSTITUTION_FUNDING_LEVEL_social_security"
-				}
-			}
-			else = {
-				add = {
-					value = 0.1
-					desc = "NO_INSTITUTION_social_security"
-				}
-			}
-
-			if = {
-				limit = { has_institution = institution_workplace_safety }
-
-				add = {
-					value = 3
-					subtract = "institution_investment_level(institution_workplace_safety)"
-					multiply = 0.05
-					desc = "INSTITUTION_FUNDING_LEVEL_workplace_safety"
-				}
-			}
-			else = {
-				add = {
-					value = 0.1
-					desc = "NO_INSTITUTION_workplace_safety"
-				}
-			}
-
-			add = {
-				desc = "IS_BELOW_15_SOL"
-				value = 15
-				subtract = average_sol
-				multiply = 0.03
-				min = 0
-			}
-
-			if = {
-				limit = { has_technology_researched = political_agitation }
-				add = {
-					desc = "HAS_POLITICAL_AGITATION"
-					value = 0.15
-				}
-			}
-
-			if = {
-				limit = { has_technology_researched = socialism }
-				add = {
-					desc = "HAS_SOCIALISM"
-					value = 0.15
-				}
-			}
-		}
-	}
-}
-hpx_movement_neoliberal = {
-	category = movement_category_ideological
-
-	ideology = ideology_eco_liberal
-	character_ideologies = {
-		ideology_market_liberal
-		ideology_liberal_leader
-		ideology_republican_leader
-		ideology_radical
-		ideology_humanitarian
-	}
-
-	creation_trigger = {
-		NOT = { is_country_type = decentralized }
-		has_technology_researched = modern_business_structure
-		hpx_interest_group_is_activated_liberal = yes
-	}
-	creation_weight = {
-		value = 10000
-	}
-	on_created = {
-		add_movement_enthusiasm_modifier = yes
-	}
-
-	character_support_trigger = {
-		trigger_if = {
-			limit = {
-				is_in_exile_pool = yes
-			}
-			OR = {
-				has_ideology = ideology:ideology_market_liberal
-				has_ideology = ideology:ideology_liberal_leader
-				has_ideology = ideology:ideology_republican_leader
-				has_ideology = ideology:ideology_radical
-				has_ideology = ideology:ideology_humanitarian
-			}
-		}
-		trigger_else = {
-			OR = {
-				has_ideology = ideology:ideology_market_liberal
-				has_ideology = ideology:ideology_liberal_leader
-				has_ideology = ideology:ideology_republican_leader
-				has_ideology = ideology:ideology_radical
-				has_ideology = ideology:ideology_humanitarian
-				interest_group ?= {
-					OR = {
-						has_ideology = ideology:ideology_liberal
-						has_ideology = ideology:ideology_liberal_modern
-					}
-				}
-			}
-		}
-	}
-	character_support_weight = {
-		value = 200
-		if = {
-			limit = {
-				OR = {
-					has_ideology = ideology:ideology_republican_leader
-					has_ideology = ideology:ideology_liberal_leader
-					has_ideology = ideology:ideology_market_liberal
-				}
-			}
-			multiply = {
-				value = 5
-			}
-		}
-		else_if = {
-			limit = {
-				has_ideology = ideology:ideology_radical
-				NOT = {
-					owner ?= {
-						any_political_movement = {
-							is_political_movement_type = movement_radical
-						}
-					}
-				}
-			}
-			multiply = {
-				value = 5
-			}
-		}
-		else_if = {
-			limit = {
-				has_ideology = ideology:ideology_humanitarian
-				NOT = {
-					interest_group = { is_interest_group_type = ig_trade_unions }
-				}
-			}
-			multiply = {
-				value = 5
-			}
-		}
-		if = { # Liberal agitators just inherently love liberalism
-			limit = {
-				interest_group ?= {
-					OR = {
-						has_ideology = ideology:ideology_liberal
-						has_ideology = ideology:ideology_liberal_modern
-					}
-				}
-			}
-			multiply = {
-				value = 2
-			}
-		}
-	}
-
-	can_pressure_interest_group = {
-		bpm_ig_is_proletarian = no
-	}
-
-	pop_support_trigger = {
-		NOT = {
-			is_pop_type = slaves
-		}
-	}
-
-	pop_support_factors = {
-		movement_support_high_urbanization
-		movement_support_high_literacy
-		movement_support_capitalists
-		movement_support_aristocrats
-		movement_support_shopkeepers
-		movement_support_academics
-		movement_support_bureaucrats
-		movement_support_clerks
-		movement_support_peasants
-	}
-
-	pop_support_weight = {
-		add = {
-			value = 4
-			desc = "POP_BASE_SUPPORT"
-		}
-
-		add = {
-			desc = "URBAN_STATE"
-			value = 24
-			multiply = state.state_urbanization_rate
-		}
-
-		if = {
-			limit = {
-				strata = upper
-			}
-			if = {
-				limit = {
-					is_pop_type = capitalists
-				}
-				add = {
-					# this mfers LOVE liberalism bro
-					value = 150
-					desc = "POP_CAPITALISTS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = aristocrats
-				}
-				add = {
-					value = 6
-					desc = "POP_ARISTOCRATS"
-				}
-			}
-			else = {
-				add = {
-					value = 9
-					desc = "UPPER_NO_ICON"
-				}
-			}
-			if = {
-				limit = {
-					owner = {
-						NOT = {
-							exists = ig:ig_liberal
-						}
-					}
-				}
-				multiply = 4
-			}
-			if = {
-				limit = {
-					owner.ruler = {
-						interest_group = {
-							NOR = {
-								is_interest_group_type = ig_industrialists
-								is_interest_group_type = ig_liberal
-							}
-						}
-					}
-				}
-				multiply = 2
-			}
-		}
-		else_if = {
-			limit = {
-				strata = middle
-			}
-			if = {
-				limit = {
-					is_pop_type = shopkeepers
-				}
-				add = {
-					value = 12
-					desc = "POP_SHOPKEEPERS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = academics
-				}
-				add = {
-					value = 48
-					desc = "POP_ACADEMICS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = bureaucrats
-				}
-				add = {
-					value = 24
-					desc = "POP_BUREAUCRATS"
-				}
-			}
-			else = {
-				add = {
-					value = 9
-					desc = "MIDDLE_NO_ICON"
-				}
-			}
-			if = {
-				limit = {
-					owner = {
-						NOT = {
-							exists = ig:ig_liberal
-						}
-					}
-				}
-				multiply = 6
-			}
-			if = {
-				limit = {
-					owner.ruler = {
-						interest_group = { NOR = {
-							is_interest_group_type = ig_industrialists
-							is_interest_group_type = ig_liberal
-							is_interest_group_type = ig_classical_liberal
-						} }
-					}
-				}
-				multiply = 2
-			}
-		}
-		else_if = {
-			limit = {
-				strata = lower
-			}
-			if = {
-				limit = {
-					is_pop_type = clerks
-				}
-				add = {
-					value = 6
-					desc = "POP_CLERKS"
-				}
-			}
-			else_if = {
-				limit = {
-					is_pop_type = peasants
-				}
-				add = {
-					value = 5
-					desc = "POP_PEASANTS"
-				}
-			}
-			else = {
-				add = {
-					value = 3
-					desc = "LOWER_NO_ICON"
-				}
-			}
-		}
-
-		min = 0
-		multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
-			desc = "POP_LITERACY"
-			value = literacy_rate
-			add = 3
-		}
-		min = 0
-		# Hub-movement
-		# If the country is not liberal democratic,
-		# then other liberal movements are weaker
-		# and the main liberal movement is stronger
-		# this is because liberals will only diversify
-		# their support if their basic demands are met
-		#
-		# Under an illiberal regime, liberals are
-		# primarily considered about regime change
-		# rather than national or market liberal flavors
-		if = {
-			limit = {
-				owner = {
-					bpm_country_laws_are_moderately_liberal_democratic = yes
-				}
-				multiply = 2
-			}
-		}
-		if = {
-			limit = {
-				exists = ig:ig_liberal
-				ig:ig_liberal ?= {
-					ig_clout > 0.15
-					bpm_ig_is_establishment = yes
-				}
-			}
-			multiply = {
-				value = 2
-				subtract = {
-					value = ig:ig_liberal.ig_approval
-					divide = 20
-				}
-				divide = 2
-				desc = "BPM_INSTITUTIONAL_ALTERNATIVE"
-			}
-		}
-		multiply = { value = BPM_LIBERAL_STRENGTH desc = BPM_LIBERAL_AND_CONS }
-	}
-
-	revolution = {
-		possible = {
-			always = no
-		}
-
-		weight = {
-			value = 100
-		}
-
-		state_weight = {
-			value = state_urbanization_rate
-		}
-	}
-
-	secession = {
-		possible = {
-			always = no
-		}
-
-		weight = {
-			value = 1000
-		}
-
-		state_weight = {
-			value = state_urbanization_rate
-		}
-	}
-
-	additional_radicalism_factors = {
-		owner = {
-			if = {
-				limit = { has_institution = institution_schools }
-
-				add = {
-					value = 3
-					subtract = "institution_investment_level(institution_schools)"
-					multiply = 0.05
-					desc = "INSTITUTION_FUNDING_LEVEL_schools"
-				}
-			}
-			else = {
-				add = {
-					value = 0.1
-					desc = "NO_INSTITUTION_schools"
-				}
-			}
-			if = {
-				limit = {
-					bpm_country_is_pre_modern_absolutist = yes
-				}
-				add = {
-					value = 0.1
-					desc = "IS_PRE_MODERN_ABSOLUTIST"
-				}
-			}
-		}
-	}
+            if = {
+                limit = { has_technology_researched = socialism }
+                add = {
+                    desc = "HAS_SOCIALISM"
+                    value = 0.15
+                }
+            }
+        }
+    }
 }

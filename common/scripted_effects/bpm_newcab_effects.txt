@@ -1,4 +1,4 @@
-bpm_update_internal_skill_pool = {
+﻿bpm_update_internal_skill_pool = {
     # Internal skill pool
     # Based on the laws and institutions & rigidity of the country
     # As well as the clout of the interest group
@@ -228,9 +228,6 @@ bpm_generate_cabinet_character = {
     else = {
         create_character = {
             interest_group = scope:bpm_selected_ig
-            on_created = {
-                place_character_in_void = 10000
-            }
             trait_generation = { }
             save_scope_as = bpm_selected_character
         }
@@ -319,10 +316,19 @@ bpm_reset_hog = {
 }
 
 bpm_reload_government_mandate = {
-    change_variable = {
-        name = bpm_reform_counter
-        add = 1
+    if = {
+        limit = {
+            has_variable = bpm_reform_counter
+        }
+        change_variable = {
+            name = bpm_reform_counter
+            add = 1
+        }
     }
+    else = {
+        set_variable = { name = bpm_reform_counter value = 1 }
+    }
+
     # if = {
     #     limit = {
     #         var:bpm_reform_counter > 2
@@ -357,6 +363,13 @@ bpm_reload_government_mandate = {
             bpm_reset_mandate_used_counter = yes
         }
     }
+    save_scope_as = mandate_country
+    random_interest_group = {
+        limit = {
+            is_same_interest_group_type = scope:mandate_country.ruler.interest_group
+        }
+        save_scope_as = ruler_ig_in_country #in case of foreign ruler
+    }
     set_variable = {
         name = bpm_tempgovmandis
         value = bpm_government_total_mandate_value
@@ -383,16 +396,16 @@ bpm_reload_government_mandate = {
         }
         every_interest_group = {
             if = {
-                limit = { this = owner.ruler.interest_group }
+                limit = { this = scope:ruler_ig_in_country }
                 bpm_distribute_mandate = { VALUE = 10 }
             }
             else_if = {
                 limit = {
                     has_party = yes
-                    owner.ruler.interest_group.has_party = yes
+                    bpm_check_has_party = { IG = scope:ruler_ig_in_country }
                     #exists = party
-                    #exists = owner.ruler.interest_group.party
-                    this.party = owner.ruler.interest_group.party
+                    #exists = scope:ruler_ig_in_country.party
+                    this.party = scope:ruler_ig_in_country.party
                 }
                 bpm_distribute_mandate = { VALUE = 5 }
             }
@@ -402,7 +415,7 @@ bpm_reload_government_mandate = {
         limit = {
             has_law = law_type:law_appointed_by_hos
         }
-        ruler.interest_group = {
+        scope:ruler_ig_in_country = {
             bpm_distribute_mandate = { VALUE = 5 }
         }
     }
@@ -410,7 +423,7 @@ bpm_reload_government_mandate = {
         limit = {
             has_law = law_type:law_appointed_on_advice
         }
-        ruler.interest_group = {
+        scope:ruler_ig_in_country = {
             bpm_distribute_mandate = { VALUE = 5 }
         }
         if = {
@@ -428,7 +441,7 @@ bpm_reload_government_mandate = {
         # limit = {
         #     is_in_government = yes
         # }
-        min = 0
+        position = 0
         order_by = bpm_mandate_deserved
         bpm_distribute_mandate = { VALUE = bpm_mandate_deserved }
     }
@@ -494,6 +507,7 @@ bpm_reset_unsustainable_positions_subp = {
         }
         if = {
             limit = {
+                exists = var:bpm_minister_of_$INST$.interest_group
                 var:bpm_minister_of_$INST$.interest_group = { var:bpm_ig_mandate_used > var:bpm_ig_mandate }
                 NOT = { var:bpm_minister_of_$INST$ = { has_variable = bpm_untouchable_char } }
             }
@@ -576,6 +590,7 @@ bpm_reset_ig_mandate_used_counter_subp = {
     if = {
         limit = {
             owner = { has_variable = bpm_minister_of_$INST$ }
+            exists = owner.var:bpm_minister_of_$INST$.interest_group
             owner.var:bpm_minister_of_$INST$.interest_group = THIS
         }
         change_variable = {
@@ -595,6 +610,7 @@ bpm_reset_ig_mandate_used_counter_pm = {
                     has_variable = bpm_mandate_usage_pos
                 }
             }
+            exists = owner.var:bpm_headofgov.interest_group
             owner.var:bpm_headofgov.interest_group = THIS
         }
         change_variable = {
@@ -608,6 +624,7 @@ bpm_reset_mandate_used_counter_subp = {
     if = {
         limit = {
             has_variable = bpm_minister_of_$INST$
+            exists = var:bpm_minister_of_$INST$
         }
         change_variable = {
             name = bpm_government_mandate_used
@@ -671,14 +688,6 @@ bpm_update_mandate_used = {
 ## --
 
 bpm_set_cabinet_minister = {
-    if = {
-        limit = {
-            NOT = {
-                this = interest_group.leader
-            }
-        }
-        place_character_in_void = 10000
-    }
     save_scope_as = bpm_selected_character
     set_variable = {
         name = bpm_cabinet_minister
@@ -696,4 +705,53 @@ bpm_set_cabinet_minister = {
         }
     }
 
+}
+
+bpm_character_remove_from_ministry = {
+    save_scope_as = char_in_question
+    if = {
+        limit = {has_role = bpm_character_role_minister}
+        remove_character_role = bpm_character_role_minister
+    }
+    set_variable = {
+		name = minister_recently_fired
+		months = 6
+	}
+	owner = {
+		if = {
+			limit = {
+				var:bpm_mineco ?= scope:char_in_question
+			}
+			remove_variable = bpm_mineco
+			bpm_auto_cabinet_appoint_subp = { m = mineco }
+		}
+		if = {
+            limit = {
+                var:bpm_minint ?= scope:char_in_question
+            }
+            remove_variable = bpm_minint
+            bpm_auto_cabinet_appoint_subp = { m = minint }
+        }
+        if = {
+            limit = {
+                var:bpm_minsoc ?= scope:char_in_question
+            }
+            remove_variable = bpm_minsoc
+            bpm_auto_cabinet_appoint_subp = { m = minsoc }
+        }
+        if = {
+            limit = {
+                var:bpm_minmor ?= scope:char_in_question
+            }
+            remove_variable = bpm_minmor
+            bpm_auto_cabinet_appoint_subp = { m = minmor }
+        }
+        if = {
+            limit = {
+                var:bpm_minfor ?= scope:char_in_question
+            }
+            remove_variable = bpm_minfor
+            bpm_auto_cabinet_appoint_subp = { m = minfor }
+        }
+	}
 }

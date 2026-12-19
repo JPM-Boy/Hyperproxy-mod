@@ -35,17 +35,14 @@ republican_party = {
 		owner = {
 			country_has_voting_franchise = yes
 		}
-		OR = {
-			NOT = { 
-			bpm_ig_is_radical_left = yes
-			}
-			Leader = {
-				NOT = {
-					bpm_leader_is_socialist = yes
-				}
-			}
-		}
-		
+        NOT = {
+            bpm_ig_is_actually_desiring_socialism = yes
+        }
+        Leader = {
+            NOT = {
+                bpm_leader_is_socialist = yes
+            }
+        }
 	}
 	join_weight = {
 		value = {
@@ -414,7 +411,7 @@ republican_party = {
 		}
 		if = {
 			limit = {
-				is_interest_group_type = ig_neolib
+				is_interest_group_type = ig_neoliberal
 				owner = {
 					any_interest_group = {
 						OR = {

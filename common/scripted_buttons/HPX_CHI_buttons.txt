@@ -89,7 +89,7 @@ liberal_purge = {
 		hidden_effect = {
 			random_scope_character = {
 				limit = {
-					is_ruler = no
+					is_ruler_of_own_country = no
 					OR = {
 						has_ideology = ideology:ideology_maoism_liberal
 						has_ideology = ideology:ideology_democratic_marxism
@@ -137,7 +137,7 @@ liberalize_party = {
 		set_variable = liberal_party
 		if = { ## Ye Jianying ##
 			limit = {
-				ruler = {
+				var:chairman = {
 					OR = {
 						has_template = lin_biao
 						has_template = deng_liqun
@@ -152,7 +152,7 @@ liberalize_party = {
 		}
 		if = { ## Chen Yun ##
 			limit = {
-				ruler = {
+				var:chairman = {
 					OR = {
 						has_template = xu_xiangqian
 						has_template = peng_zhen
@@ -166,7 +166,7 @@ liberalize_party = {
 		}
 		if = { ## Hu Yaobang ##
 			limit = {
-				ruler = {
+				var:chairman = {
 					has_template = hua_guofeng
 				}
 			}
@@ -176,7 +176,7 @@ liberalize_party = {
 		}
 		if = { ## Zhao Ziyang ##
 			limit = {
-				ruler = {
+				var:chairman = {
 					OR = {
 						has_template = zhou_enlai
 						has_template = bo_yibo
@@ -188,7 +188,7 @@ liberalize_party = {
 			}
 		}
 		if = {
-			limit = { ruler = {has_template = deng_xiaoping} }
+			limit = { var:chairman = {has_template = deng_xiaoping} }
 			random_list = {
 				50 = {
 					create_character = {
@@ -205,7 +205,7 @@ liberalize_party = {
 		hidden_effect = {
 			every_scope_character = {
 				limit = {
-					is_ruler = no
+					is_ruler_of_own_country = no
 					has_ideology = ideology:ideology_maoism_liberal
 				}
 				random = {
@@ -215,7 +215,7 @@ liberalize_party = {
 			}
 			every_scope_character = {
 				limit = {
-					is_ruler = no
+					is_ruler_of_own_country = no
 					OR = {
 						has_ideology = ideology:ideology_ultramaoism
 						has_ideology = ideology:ideology_maoism
@@ -229,7 +229,7 @@ liberalize_party = {
 			}
 			every_scope_character = {
 				limit = {
-					is_ruler = no
+					is_ruler_of_own_country = no
 					has_ideology = ideology:ideology_maoism_reformism
 				}
 				set_ideology = ideology:ideology_maoism_liberal
@@ -240,5 +240,4 @@ liberalize_party = {
 			}
 		}
 	}
-
 }

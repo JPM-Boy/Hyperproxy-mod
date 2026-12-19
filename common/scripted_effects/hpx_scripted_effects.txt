@@ -5,20 +5,14 @@
 		on_created = {bpm_setup_country = yes}
 		state = s:STATE_ILE_DE_FRANCE.region_state:GBR
 	}
-
-	sr:region_occitania = {
-		every_scope_state = {
-			limit = {owner = c:GBR}
-			set_state_owner = c:FRA
-		}
-	}
-
-	sr:region_france = {
-		every_scope_state = {
-			limit = {owner = c:GBR}
-			set_state_owner = c:FRA
-		}
-	}
+    every_scope_state = {
+        limit = {
+            owner = c:GBR
+            is_in_geographic_region = geographic_region_france
+        }
+        set_state_owner = c:FRA
+    }
+    c:FRA = {start_presidential = yes}
 }
 
 hpx_free_britain = {
@@ -33,21 +27,20 @@ hpx_free_britain = {
 		on_created = {bpm_setup_country = yes}
 		state = s:STATE_HOME_COUNTIES.region_state:FRA
 	}
-
-	sr:region_england = {
-		every_scope_state = {
-			limit = {owner = c:FRA}
-			set_state_owner = c:GBR
-		}
-	}
-
-	sr:region_north_sea_coast = {
-		every_scope_state = {
-			limit = {owner = c:FRA}
-			set_state_owner = c:GBR
-		}
-	}
-	c:GBR = {
+    c:FRA = {
+        every_scope_state = {
+            limit = {
+                owner = c:FRA
+                OR = {
+                    is_in_geographic_region = geographic_region_north_sea_coast_old
+                    is_in_geographic_region = geographic_region_england_old
+                }
+            }
+            set_state_owner = c:GBR
+        }
+    }
+    c:GBR = {start_monarchy = yes}
+    c:GBR = {
 		remove_primary_culture = cu:french
 	}
 	c:FRA = {
@@ -59,7 +52,7 @@ anglo_french_effects = {
 	if = {
 		limit = {
 			AND = {
-				var:anglo_progress >= 175
+				var:hpx_anglo_progress >= 175
 				NOT = {has_law = law_type:law_monarchy}
 			}
 		}
@@ -67,7 +60,7 @@ anglo_french_effects = {
 	} else_if = {
 		limit = {
 			AND = {
-				var:anglo_progress >= 150
+				var:hpx_anglo_progress >= 150
 				NOT = {capital = s:STATE_HOME_COUNTIES.region_state:GBR }
 			}
 		}
@@ -75,7 +68,7 @@ anglo_french_effects = {
 	} else_if = {
 		limit = {
 			AND = {
-				var:french_progress >= 175
+				var:hpx_french_progress >= 175
 				NOT = {has_law = law_type:law_parliamentary_republic}
 			}
 		}
@@ -83,7 +76,7 @@ anglo_french_effects = {
 	} else_if = {
 		limit = {
 			AND = {
-				var:french_progress >= 150
+				var:hpx_french_progress >= 150
 				NOT = {capital = s:STATE_ILE_DE_FRANCE.region_state:GBR }
 			}
 		}
@@ -153,881 +146,1142 @@ setup_space_race_lists = {
 }
 
 dissolve_soviet = {
-	if = {
 	activate_law = law_type:law_presidential_republic
 
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:CRI}
-					exists = s:STATE_CRIMEA.region_state:RUS
-				}
-			}
-		tag = CRI
- 		origin = c:RUS
- 		on_created = { bpm_setup_country = yes }
-		state = s:STATE_CRIMEA.region_state:RUS
+    if = {
+        limit = {
+            NOT = {
+                exists = c:CRI
+            }
+        }
+        create_country = {
+            tag = CRI
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = s:STATE_CRIMEA.region_state:RUS
+        }
+        c:CRI ?= { start_presidential = yes }
+    } #Crimea
 
+    if = {
+        limit = {
+            NOT = {
+                exists = c:PRU
+            }
+        }
+        create_country = {
+            tag = PRU
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = s:STATE_EAST_PRUSSIA.region_state:RUS
+        }
+        c:PRU ?= { start_presidential = yes }
+
+    } #Prussia
+
+    if = {
+        limit = {
+            NOT = {
+                exists = c:LIT
+            }
+            any_scope_state = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:lithuanian
+                }
+            }
+        }
+        random_scope_state = {
+            limit = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:lithuanian
+                }
+            }
+            save_scope_as = lithuania_scope
+        }
+        create_country = {
+            tag = LIT
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = scope:lithuania_scope
+        }
+        c:LIT ?= {
+            c:LIT ?= { start_presidential = yes }
+            save_temporary_scope_as = lithuania_scope
+            ROOT = {
+                every_scope_state = {
+                    limit = {
+                        state_region = {
+                            is_homeland = cu:lithuanian
+                        }
+                    }
+                    set_state_owner = scope:lithuania_scope
+                }
+            }
+        }
+
+    } #Lithuania
+
+    if = {
+        limit = {
+            NOT = {
+                exists = c:LAT
+            }
+            any_scope_state = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:latvian
+                }
+            }
+        }
+        random_scope_state = {
+            limit = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:latvian
+                }
+            }
+            save_scope_as = latvia_scope
+        }
+        create_country = {
+            tag = LAT
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = scope:latvia_scope
+        }
+        c:LAT ?= {
+            c:LAT ?= { start_presidential = yes }
+            save_temporary_scope_as = latvia_scope
+            ROOT = {
+                every_scope_state = {
+                    limit = {
+                        state_region = {
+                            is_homeland = cu:latvian
+                        }
+                    }
+                    set_state_owner = scope:latvia_scope
+                }
+            }
+        }
+
+    } #Latvia
+
+    if = {
+        limit = {
+            NOT = {
+                exists = c:EST
+            }
+            any_scope_state = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:estonian
+                }
+            }
+        }
+        random_scope_state = {
+            limit = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:estonian
+                }
+            }
+            save_scope_as = estonia_scope
+        }
+        create_country = {
+            tag = EST
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = scope:estonia_scope
+        }
+        c:EST ?= {
+            c:EST ?= { start_presidential = yes }
+            save_temporary_scope_as = estonia_scope
+            ROOT = {
+                every_scope_state = {
+                    limit = {
+                        state_region = {
+                            is_homeland = cu:estonian
+                        }
+                    }
+                    set_state_owner = scope:estonia_scope
+                }
+            }
+        }
+
+    } #Estonia
+
+    if = {
+        limit = {
+            NOT = {
+                exists = c:BYE
+            }
+            any_scope_state = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:byelorussian
+                }
+            }
+        }
+        random_scope_state = {
+            limit = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:byelorussian
+                }
+            }
+            save_scope_as = belarus_scope
+        }
+        create_country = {
+            tag = BYE
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = scope:belarus_scope
+        }
+        c:BYE ?= {
+            c:BYE ?= { start_presidential = yes }
+            save_temporary_scope_as = belarus_scope
+            ROOT = {
+                every_scope_state = {
+                    limit = {
+                        state_region = {
+                            is_homeland = cu:byelorussian
+                        }
+                    }
+                    set_state_owner = scope:belarus_scope
+                }
+            }
+        }
+
+    } #Belarus
+
+    if = {
+        limit = {
+            NOT = {
+                exists = c:MOL
+            }
+            any_scope_state = {
+                region = sr:region_balkans
+                state_region = {
+                    is_homeland = cu:romanian
+                }
+            }
+        }
+        random_scope_state = {
+            limit = {
+                region = sr:region_balkans
+                state_region = {
+                    is_homeland = cu:romanian
+                }
+            }
+            save_scope_as = moldovan_scope
+        }
+        create_country = {
+            tag = MOL
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = scope:moldovan_scope
+        }
+        c:MOL ?= {
+            c:MOL ?= { start_presidential = yes }
+            save_temporary_scope_as = moldovan_scope
+            ROOT = {
+                every_scope_state = {
+                    limit = {
+                        state_region = {
+                            is_homeland = cu:romanian
+                        }
+                    }
+                    set_state_owner = scope:moldovan_scope
+                }
+            }
+        }
+
+    } #Moldova
+
+    if = {
+        limit = {
+            NOT = {
+                exists = c:UKR
+            }
+            any_scope_state = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:ukrainian
+                }
+            }
+        }
+        random_scope_state = {
+            limit = {
+                region = sr:region_eastern_europe
+                state_region = {
+                    is_homeland = cu:ukrainian
+                }
+            }
+            save_scope_as = ukrainian_scope
+        }
+        create_country = {
+            tag = UKR
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = scope:ukrainian_scope
+        }
+        c:UKR ?= {
+            c:UKR ?= { start_presidential = yes }
+            save_temporary_scope_as = ukrainian_scope
+            ROOT = {
+                every_scope_state = {
+                    limit = {
+                        state_region = {
+                            region = sr:region_eastern_europe
+                            is_homeland = cu:ukrainian
+                        }
+                    }
+                    set_state_owner = scope:ukrainian_scope
+                }
+            }
+        }
+
+    } #Ukraine
+
+    if = {
+        limit = {
+            NOT = {
+                exists = c:GEO
+            }
+        }
+        create_country = {
+            tag = GEO
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = s:STATE_GREATER_CAUCASUS.region_state:RUS
+        }
+        c:GEO ?= { start_presidential = yes }
+
+    } #Georgia
+
+    if = {
+        limit = {
+            NOT = {
+                exists = c:ARM
+            }
+        }
+        create_country = {
+            tag = ARM
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = s:STATE_ARMENIA.region_state:RUS
+        }
+        c:ARM ?= { start_presidential = yes }
+    } #Armenia
+
+    if = {
+        limit = {
+            NOT = {
+                exists = c:AZB
+            }
+            any_scope_state = {
+                region = sr:region_greater_persia
+                state_region = {
+                    is_homeland = cu:azerbaijani
+                }
+            }
+        }
+        random_scope_state = {
+            limit = {
+                region = sr:region_greater_persia
+                state_region = {
+                    is_homeland = cu:azerbaijani
+                }
+            }
+            save_scope_as = azerbaijani_scope
+        }
+        create_country = {
+            tag = AZB
+            origin = root
+            on_created = { bpm_setup_country = yes }
+            state = scope:azerbaijani_scope
+        }
+        c:AZB ?= {
+            c:AZB ?= { start_presidential = yes }
+            save_temporary_scope_as = azerbaijani_scope
+            ROOT = {
+                every_scope_state = {
+                    limit = {
+                        state_region = {
+                            is_homeland = cu:azerbaijani
+                        }
+                    }
+                    set_state_owner = scope:azerbaijani_scope
+                }
+            }
+        }
+
+    } #Azerbaijan
+
+    if = {
+        limit = {
+            NOT = {exists = c:TRC}
+        }
+        create_country = {
+            tag = TRC
+            origin = ROOT
+            state = s:STATE_KHORASAN.region_state:RUS
+            state = s:STATE_MAZANDARAN.region_state:RUS
+            state = s:STATE_TURKMENIA.region_state:RUS
+            state = s:STATE_SEMNAN.region_state:RUS
+            state = s:STATE_MERZ.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:TRC ?= { start_presidential = yes }
+
+    } #Turkmenia
+
+    if = {
+        limit = {
+            NOT = {exists = c:UZB}
+        }
+        create_country = {
+            tag = UZB
+            origin = ROOT
+            state = s:STATE_UZBEKIA.region_state:RUS
+            state = s:STATE_KHIVA.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:UZB ?= { start_presidential = yes }
+    } #Uzbekistan
+
+    if = {
+        limit = {
+            NOT = {exists = c:TJI}
+        }
+        create_country = {
+            tag = TJI
+            origin = ROOT
+            state = s:STATE_TAJIKISTAN.region_state:RUS
+            state = s:STATE_FERGANA.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:TJI ?= { start_presidential = yes }
+
+    } #Tajikistan
+
+    if = {
+        limit = {
+            NOT = {exists = c:KYR}
+        }
+        create_country = {
+            tag = KYR
+            origin = ROOT
+            state = s:STATE_KIRGHIZIA.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:KYR ?= { start_presidential = yes }
+    } #Kyrgyzstan
+
+    if = {
+        limit = {
+            NOT = {exists = c:KZH}
+        }
+        create_country = {
+            tag = KZH
+            origin = ROOT
+            state = s:STATE_URALSK.region_state:RUS
+            state = s:STATE_AKTOBE.region_state:RUS
+            state = s:STATE_AKMOLINSK.region_state:RUS
+            state = s:STATE_SYRDARYA.region_state:RUS
+            state = s:STATE_SEMIRECHE.region_state:RUS
+            state = s:STATE_JETISY.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:KZH ?= { start_presidential = yes }
+    } #Kazakhstan
+
+
+    remove_diplomatic_pact = {
+        country = c:FIN
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:UKR
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:CAU
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:BYE
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:UBD
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:MOL
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:TRC
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:KZH
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:CTA
+        type = puppet
+    }
+
+    # every_country = {
+    #     trigger_event = { id = post_soviet.1 }
+    # }
+
+    change_global_variable = {
+        name = soviet_collapse
+        add = 1
 	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:LIT}
-					exists = s:STATE_VILNIUS.region_state:RUS
-				}
-			}
-		tag = LIT
-		origin = c:RUS
- 		on_created = { bpm_setup_country = yes }
-		state = s:STATE_VILNIUS.region_state:RUS
-		state = s:STATE_KAUNAS.region_state:RUS
-
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:PRU}
-					exists = s:STATE_EAST_PRUSSIA.region_state:RUS
-				}
-			}
-		tag = PRU
-		origin = c:RUS
- 		on_created = { bpm_setup_country = yes }
-		state = s:STATE_EAST_PRUSSIA.region_state:RUS
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:LAT}
-					exists = s:STATE_RIGA.region_state:RUS
-				}
-			}
-		tag = LAT
-		origin = c:RUS
-		state = s:STATE_RIGA.region_state:RUS
-		state = s:STATE_COURLAND.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:EST}
-					exists = s:STATE_TALINN.region_state:RUS
-				}
-			}
-		tag = EST
-		origin = c:RUS
-		state = s:STATE_TALINN.region_state:RUS
-		state = s:STATE_TARTU.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:BYE}
-					exists = s:STATE_MINSK.region_state:RUS
-				}
-			}
-		tag = BYE
-		origin = c:RUS
-		state = s:STATE_MINSK.region_state:RUS
-		state = s:STATE_BREST.region_state:RUS
-		state = s:STATE_MOGILEV.region_state:RUS
-		state = s:STATE_VITEBSK.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:MOL}
-					exists = s:STATE_MOLDAVIA.region_state:RUS
-				}
-			}
-		tag = MOL
-		origin = c:RUS
-		state = s:STATE_MOLDAVIA.region_state:RUS
-		state = s:STATE_DOBRUDJA.region_state:RUS
-		state = s:STATE_BESSARABIA.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:UKR}
-					exists = s:STATE_KIEV.region_state:RUS
-				}
-			}
-		tag = UKR
-		origin = c:RUS
-		state = s:STATE_KIEV.region_state:RUS
-		state = s:STATE_VOLHYNIA.region_state:RUS
-		state = s:STATE_EAST_GALICIA.region_state:RUS
-		state = s:STATE_CHERSON.region_state:RUS
-		state = s:STATE_KHARKOV.region_state:RUS
-		state = s:STATE_CHERNIHIV.region_state:RUS
-		state = s:STATE_TAURIDA.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:GEO}
-					exists = s:STATE_GREATER_CAUCASUS.region_state:RUS
-				}
-			}
-		tag = GEO
-		origin = c:RUS
-		state = s:STATE_GREATER_CAUCASUS.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:ARM}
-					exists = s:STATE_ARMENIA.region_state:RUS
-				}
-			}
-		tag = ARM
-		origin = c:RUS
-		state = s:STATE_ARMENIA.region_state:RUS
-		on_created = { bpm_setup_country = yes }
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:AZB}
-					exists = s:STATE_AZERBAIJAN.region_state:RUS
-				}
-			}
-		tag = AZB
-		origin = c:RUS
-		state = s:STATE_AZERBAIJAN.region_state:RUS
-		state = s:STATE_ELIZAVETPOL.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:TRC}
-					exists = s:STATE_TURKMENIA.region_state:RUS
-				}
-			}
-		tag = TRC
-		origin = c:RUS
-		state = s:STATE_TURKMENIA.region_state:RUS
-		state = s:STATE_MERZ.region_state:RUS
-		state = s:STATE_KHORASAN.region_state:RUS
-		state = s:STATE_MAZANDARAN.region_state:RUS
-		state = s:STATE_SEMNAN.region_state:RUS
-		on_created = { bpm_setup_country = yes }
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:UZB}
-					exists = s:STATE_UZBEKIA.region_state:RUS
-				}
-			}
-		tag = UZB
-		origin = c:RUS
-		state = s:STATE_UZBEKIA.region_state:RUS
-		state = s:STATE_KHIVA.region_state:RUS
-		state = s:STATE_TURKMENIA.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:TJI}
-					exists = s:STATE_TAJIKISTAN.region_state:RUS
-				}
-			}
-		tag = TJI
-		origin = c:RUS
-		state = s:STATE_TAJIKISTAN.region_state:RUS
-		state = s:STATE_FERGANA.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:KYR}
-					exists = s:STATE_KIRGHIZIA.region_state:RUS
-				}
-			}
-		tag = KYR
-		origin = c:RUS
-		state = s:STATE_KIRGHIZIA.region_state:RUS
- 		on_created = { bpm_setup_country = yes }
-	}
-
-	create_country = {
-		limit = {
-				AND = {
-					NOT = {exists = c:KZH}
-					exists = s:STATE_URALSK.region_state:RUS
-				}
-			}
-		tag = KZH
-		origin = c:RUS
-		state = s:STATE_URALSK.region_state:RUS
-		state = s:STATE_AKTOBE.region_state:RUS
-		state = s:STATE_AKMOLINSK.region_state:RUS
-		state = s:STATE_SYRDARYA.region_state:RUS
-		state = s:STATE_SEMIRECHE.region_state:RUS
-		state = s:STATE_JETISY.region_state:RUS
-		on_created = { bpm_setup_country = yes }
-
-	}
-
-
-	remove_diplomatic_pact = {
-	 		country = c:FIN
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:UKR
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:CAU
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:BYE
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:UBD
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:MOL
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:TRC
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:KZH
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:CTA
-			type = puppet
-		}
-
-		every_country = {
-			trigger_event = { id = post_soviet.1 }
-		}
-
-		change_global_variable = {
-			name = soviet_collapse
-			add = 1
-		}
-	}
-}
+} #REWORKED
 
 dissolve_soviet_hard = {
-	if = {
-		activate_law = law_type:law_parliamentary_republic
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:CRI}
-					exists = s:STATE_CRIMEA.region_state:RUS
-				}
-			}
-			tag = CRI
-	 		origin = c:RUS
-	 		on_created = { bpm_setup_country = yes }
-			state = s:STATE_CRIMEA.region_state:RUS
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:CRI}
+                exists = s:STATE_CRIMEA.region_state:RUS
+            }
+        }
+        tag = CRI
+        origin = c:RUS
+        on_created = { bpm_setup_country = yes }
+        state = s:STATE_CRIMEA.region_state:RUS
+    }
+    c:CRI ?= { start_presidential = yes }
 
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:LIT}
+                exists = s:STATE_VILNIUS.region_state:RUS
+            }
+        }
+        tag = LIT
+        origin = c:RUS
+        on_created = { bpm_setup_country = yes }
+        state = s:STATE_VILNIUS.region_state:RUS
+        state = s:STATE_KAUNAS.region_state:RUS
+    }
+    c:LIT ?= { start_presidential = yes }
 
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:LIT}
-					exists = s:STATE_VILNIUS.region_state:RUS
-				}
-			}
-			tag = LIT
-			origin = c:RUS
-	 		on_created = { bpm_setup_country = yes }
-			state = s:STATE_VILNIUS.region_state:RUS
-			state = s:STATE_KAUNAS.region_state:RUS
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:PRU}
+                exists = s:STATE_EAST_PRUSSIA.region_state:RUS
+            }
+        }
+        tag = PRU
+        origin = c:RUS
+        on_created = { bpm_setup_country = yes }
+        state = s:STATE_EAST_PRUSSIA.region_state:RUS
+    }
+    c:PRU ?= { start_presidential = yes }
 
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:LAT}
+                exists = s:STATE_RIGA.region_state:RUS
+            }
+        }
+        tag = LAT
+        origin = c:RUS
+        state = s:STATE_RIGA.region_state:RUS
+        state = s:STATE_COURLAND.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:LAT ?= { start_presidential = yes }
 
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:PRU}
-					exists = s:STATE_EAST_PRUSSIA.region_state:RUS
-				}
-			}
-			tag = PRU
-			origin = c:RUS
-	 		on_created = { bpm_setup_country = yes }
-			state = s:STATE_EAST_PRUSSIA.region_state:RUS
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:EST}
+                exists = s:STATE_TALINN.region_state:RUS
+            }
+        }
+        tag = EST
+        origin = c:RUS
+        state = s:STATE_TALINN.region_state:RUS
+        state = s:STATE_TARTU.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:EST ?= { start_presidential = yes }
 
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:LAT}
-					exists = s:STATE_RIGA.region_state:RUS
-				}
-			}
-			tag = LAT
-			origin = c:RUS
-			state = s:STATE_RIGA.region_state:RUS
-			state = s:STATE_COURLAND.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:EST}
-					exists = s:STATE_TALINN.region_state:RUS
-				}
-			}
-			tag = EST
-			origin = c:RUS
-			state = s:STATE_TALINN.region_state:RUS
-			state = s:STATE_TARTU.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:BYE}
-					exists = s:STATE_MINSK.region_state:RUS
-				}
-			}
-			tag = BYE
-			origin = c:RUS
-			state = s:STATE_MINSK.region_state:RUS
-			state = s:STATE_BREST.region_state:RUS
-			state = s:STATE_MOGILEV.region_state:RUS
-			state = s:STATE_VITEBSK.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:MOL}
-					exists = s:STATE_MOLDAVIA.region_state:RUS
-				}
-			}
-			tag = MOL
-			origin = c:RUS
-			state = s:STATE_MOLDAVIA.region_state:RUS
-			state = s:STATE_DOBRUDJA.region_state:RUS
-			state = s:STATE_BESSARABIA.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:UKR}
-					exists = s:STATE_KIEV.region_state:RUS
-				}
-			}
-			tag = UKR
-			origin = c:RUS
-			state = s:STATE_KIEV.region_state:RUS
-			state = s:STATE_VOLHYNIA.region_state:RUS
-			state = s:STATE_EAST_GALICIA.region_state:RUS
-			state = s:STATE_CHERSON.region_state:RUS
-			state = s:STATE_KHARKOV.region_state:RUS
-			state = s:STATE_CHERNIHIV.region_state:RUS
-			state = s:STATE_TAURIDA.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:BYE}
+                exists = s:STATE_MINSK.region_state:RUS
+            }
+        }
+        tag = BYE
+        origin = c:RUS
+        state = s:STATE_MINSK.region_state:RUS
+        state = s:STATE_BREST.region_state:RUS
+        state = s:STATE_MOGILEV.region_state:RUS
+        state = s:STATE_VITEBSK.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:BYE ?= { start_presidential = yes }
 
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:GEO}
-					exists = s:STATE_GREATER_CAUCASUS.region_state:RUS
-				}
-			}
-			tag = GEO
-			origin = c:RUS
-			state = s:STATE_GREATER_CAUCASUS.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:MOL}
+                exists = s:STATE_MOLDAVIA.region_state:RUS
+            }
+        }
+        tag = MOL
+        origin = c:RUS
+        state = s:STATE_MOLDAVIA.region_state:RUS
+        state = s:STATE_DOBRUDJA.region_state:RUS
+        state = s:STATE_BESSARABIA.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:MOL ?= { start_presidential = yes }
 
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:ARM}
-					exists = s:STATE_ARMENIA.region_state:RUS
-				}
-			}
-			tag = ARM
-			origin = c:RUS
-			state = s:STATE_ARMENIA.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-		}
-	 		
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:AZB}
-					exists = s:STATE_AZERBAIJAN.region_state:RUS
-				}
-			}
-			tag = AZB
-			origin = c:RUS
-			state = s:STATE_AZERBAIJAN.region_state:RUS
-			state = s:STATE_ELIZAVETPOL.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:UKR}
+                exists = s:STATE_KIEV.region_state:RUS
+            }
+        }
+        tag = UKR
+        origin = c:RUS
+        state = s:STATE_KIEV.region_state:RUS
+        state = s:STATE_VOLHYNIA.region_state:RUS
+        state = s:STATE_EAST_GALICIA.region_state:RUS
+        state = s:STATE_CHERSON.region_state:RUS
+        state = s:STATE_KHARKOV.region_state:RUS
+        state = s:STATE_CHERNIHIV.region_state:RUS
+        state = s:STATE_TAURIDA.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:UKR ?= { start_presidential = yes }
 
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:TRC}
-					exists = s:STATE_TURKMENIA.region_state:RUS
-				}
-			}
-			tag = TRC
-			origin = c:RUS
-			state = s:STATE_TURKMENIA.region_state:RUS
-			state = s:STATE_MERZ.region_state:RUS
-			state = s:STATE_KHORASAN.region_state:RUS
-			state = s:STATE_MAZANDARAN.region_state:RUS
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:GEO}
+                exists = s:STATE_GREATER_CAUCASUS.region_state:RUS
+            }
+        }
+        tag = GEO
+        origin = c:RUS
+        state = s:STATE_GREATER_CAUCASUS.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:GEO ?= { start_presidential = yes }
 
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:UZB}
-					exists = s:STATE_UZBEKIA.region_state:RUS
-				}
-			}
-			tag = UZB
-			origin = c:RUS
-			state = s:STATE_UZBEKIA.region_state:RUS
-			state = s:STATE_KHIVA.region_state:RUS
-			state = s:STATE_TURKMENIA.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:TJI}
-					exists = s:STATE_TAJIKISTAN.region_state:RUS
-				}
-			}
-			tag = TJI
-			origin = c:RUS
-			state = s:STATE_TAJIKISTAN.region_state:RUS
-			state = s:STATE_FERGANA.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:KYR}
-					exists = s:STATE_KIRGHIZIA.region_state:RUS
-				}
-			}
-			tag = KYR
-			origin = c:RUS
-			state = s:STATE_KIRGHIZIA.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:KZH}
-					exists = s:STATE_URALSK.region_state:RUS
-				}
-			}
-			tag = KZH
-			origin = c:RUS
-	 		on_created = { bpm_setup_country = yes }
-			state = s:STATE_URALSK.region_state:RUS
-			state = s:STATE_AKTOBE.region_state:RUS
-			state = s:STATE_AKMOLINSK.region_state:RUS
-			state = s:STATE_SYRDARYA.region_state:RUS
-			state = s:STATE_SEMIRECHE.region_state:RUS
-			state = s:STATE_JETISY.region_state:RUS
-
-		}
-		#-------------------------------------------------
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:YAK}
-					exists = s:STATE_YAKUTSK.region_state:RUS
-				}
-			}
-			tag = YAK
-			origin = c:RUS
-	 		on_created = { bpm_setup_country = yes }
-			state = s:STATE_YAKUTSK.region_state:RUS
-			state = s:STATE_KOLYMA.region_state:RUS
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:IKK}
-					exists = s:STATE_IRKUTSK.region_state:RUS
-				}
-			}
-			tag = IKK
-			origin = c:RUS
-			state = s:STATE_IRKUTSK.region_state:RUS
-			state = s:STATE_KRASNOYARSK.region_state:RUS
-	 		on_created = { bpm_setup_country = yes }
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:FRE}
-					exists = s:STATE_CHUKOTKA.region_state:RUS
-				}
-			}
-			tag = FRE
-			origin = c:RUS
-			state = s:STATE_CHUKOTKA.region_state:RUS
-			state = s:STATE_KAMCHATKA.region_state:RUS
-			state = s:STATE_OKHOTSK.region_state:RUS
-			state = s:STATE_SAKHALIN.region_state:RUS
-			state = s:STATE_AMUR.region_state:RUS
-			state = s:STATE_OUTER_MANCHURIA.region_state:RUS
-			 		on_created = { bpm_setup_country = yes }
-
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:SIB}
-					exists = s:STATE_UPPER_YENISEYSK.region_state:RUS
-				}
-			}
-			tag = SIB
-			origin = c:RUS
-			state = s:STATE_UPPER_YENISEYSK.region_state:RUS
-			state = s:STATE_SURGUT.region_state:RUS
-			state = s:STATE_OB.region_state:RUS
-			 		on_created = { bpm_setup_country = yes }
-
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:BYT}
-					exists = s:STATE_BURYATIA.region_state:RUS
-				}
-			}
-			tag = BYT
-			origin = c:RUS
-			state = s:STATE_BURYATIA.region_state:RUS
-			state = s:STATE_TRANS_BAIKAL.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:TVA}
-					exists = s:STATE_TUVA.region_state:RUS
-				}
-			}
-			tag = TVA
-			origin = c:RUS
-			state = s:STATE_TUVA.region_state:RUS
-			state = s:STATE_ALTAI.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:TMK}
-					exists = s:STATE_TOMSK.region_state:RUS
-				}
-			}
-			tag = TMK
-			origin = c:RUS
-			state = s:STATE_TOMSK.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:OMK}
-					exists = s:STATE_TOBOLSK.region_state:RUS
-				}
-			}
-			tag = OMK
-			origin = c:RUS
-			state = s:STATE_TOBOLSK.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-		}
-
-		create_country = {
-			limit = {
-				AND = {
-					NOT = {exists = c:URL}
-					exists = s:STATE_URAL.region_state:RUS
-				}
-			}
-			tag = URL
-			origin = c:RUS
-			state = s:STATE_URAL.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-		}
-		if = {
-			limit = {
-				AND = {
-					NOT = {exists = c:IDL}
-					exists = s:STATE_UFA.region_state:RUS
-				}
-			}
-		create_country = {
-			tag = IDL
-			origin = c:RUS
-			state = s:STATE_UFA.region_state:RUS
-			state = s:STATE_CHELYABINSK.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-		}
-		}
-		if = {
-			limit = {
-				AND = {
-					NOT = {exists = c:KMI}
-					exists = s:STATE_NENETSIA.region_state:RUS
-				}
-			}
-		create_country = {
-			tag = KMI
-			origin = c:RUS
-			state = s:STATE_NENETSIA.region_state:RUS
-			state = s:STATE_GALICH.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-			}
-		}
-		if = {
-			limit = {
-				AND = {
-					NOT = {exists = c:PRM}
-					exists = s:STATE_PERM.region_state:RUS
-				}
-			}
-		create_country = {
-			tag = PRM
-			origin = c:RUS
-			state = s:STATE_PERM.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-		}
-		}
-
-		if = {
-			limit = {
-				AND = {
-					NOT = {exists = c:KRL}
-					exists = s:STATE_KOLA.region_state:RUS
-				}
-			}
-		create_country = {
-			tag = KRL
-			origin = c:RUS
-			state = s:STATE_KOLA.region_state:RUS
-			state = s:STATE_EAST_KARELIA.region_state:RUS
-			on_created = { bpm_setup_country = yes }
-		}
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:ARM}
+                exists = s:STATE_ARMENIA.region_state:RUS
+            }
+        }
+        tag = ARM
+        origin = c:RUS
+        state = s:STATE_ARMENIA.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:ARM ?= { start_presidential = yes }
 
 
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:AZB}
+                exists = s:STATE_AZERBAIJAN.region_state:RUS
+            }
+        }
+        tag = AZB
+        origin = c:RUS
+        state = s:STATE_AZERBAIJAN.region_state:RUS
+        state = s:STATE_ELIZAVETPOL.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:AZB ?= { start_presidential = yes }
 
-		if = {
-			limit = {
-				AND = {
-					NOT = {exists = c:CHC}
-					exists = s:STATE_NORTH_CAUCASUS.region_state:RUS
-				}
-			}
-			create_country = {
-				tag = CHC
-				origin = c:RUS
-				state = s:STATE_NORTH_CAUCASUS.region_state:RUS
-				state = s:STATE_STAVROPOL.region_state:RUS
-				state = s:STATE_DAGESTAN.region_state:RUS
-				on_created = { bpm_setup_country = yes }
-			}
-		}
-		if = {
-			limit = {
-				AND = {
-					NOT = {exists = c:CIR}
-					exists = s:STATE_KUBAN.region_state:RUS
-				}
-			}
-			create_country = {
-				tag = CIR
-				origin = c:RUS
-				state = s:STATE_KUBAN.region_state:RUS
-				on_created = { bpm_setup_country = yes }
-			}
-		}
-		if = {
-			limit = {
-				AND = {
-					NOT = {exists = c:MRL}
-					exists = s:STATE_VYATKA.region_state:RUS
-				}
-			}
-			create_country = {
-				tag = MRL
-				origin = c:RUS
-				state = s:STATE_VYATKA.region_state:RUS
-				on_created = { bpm_setup_country = yes }
-			}
-		}
-		if = {
-			limit = {
-				AND = {
-					NOT = {exists = c:KLM}
-					exists = s:STATE_KALMYKIA.region_state:RUS
-				}
-			}
-			create_country = {
-				tag = KLM
-				origin = c:RUS
-				state = s:STATE_KALMYKIA.region_state:RUS
-				on_created = { bpm_setup_country = yes }
-			}
-		}
-		if = {
-			limit = {
-				AND = {
-					NOT = {exists = c:AKH}
-					exists = s:STATE_ASTRAKHAN.region_state:RUS
-				}
-			}
-			create_country = {
-				tag = AKH
-				origin = c:RUS
-				state = s:STATE_ASTRAKHAN.region_state:RUS
-				on_created = { bpm_setup_country = yes }
-			}
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:TRC}
+                exists = s:STATE_TURKMENIA.region_state:RUS
+            }
+        }
+        tag = TRC
+        origin = c:RUS
+        state = s:STATE_TURKMENIA.region_state:RUS
+        state = s:STATE_MERZ.region_state:RUS
+        state = s:STATE_KHORASAN.region_state:RUS
+        state = s:STATE_MAZANDARAN.region_state:RUS
+        state = s:STATE_SEMNAN.region_state:RUS
+    }
+    c:TRC ?= { start_presidential = yes }
 
-		remove_diplomatic_pact = {
-	 		country = c:FIN
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:UKR
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:CAU
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:BYE
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:UBD
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:MOL
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:TRC
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:KZH
-			type = puppet
-		}
-		remove_diplomatic_pact = {
-	 		country = c:CTA
-			type = puppet
-		}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:UZB}
+                exists = s:STATE_UZBEKIA.region_state:RUS
+            }
+        }
+        tag = UZB
+        origin = c:RUS
+        state = s:STATE_UZBEKIA.region_state:RUS
+        state = s:STATE_KHIVA.region_state:RUS
+        state = s:STATE_TURKMENIA.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:UZB ?= { start_presidential = yes }
 
-		every_country = {
-			trigger_event = { id = post_soviet.1 }
-		}
-	}
-}
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:TJI}
+                exists = s:STATE_TAJIKISTAN.region_state:RUS
+            }
+        }
+        tag = TJI
+        origin = c:RUS
+        state = s:STATE_TAJIKISTAN.region_state:RUS
+        state = s:STATE_FERGANA.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:TJI ?= { start_presidential = yes }
+
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:KYR}
+                exists = s:STATE_KIRGHIZIA.region_state:RUS
+            }
+        }
+        tag = KYR
+        origin = c:RUS
+        state = s:STATE_KIRGHIZIA.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:KYR ?= { start_presidential = yes }
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:KZH}
+                exists = s:STATE_URALSK.region_state:RUS
+            }
+        }
+        tag = KZH
+        origin = c:RUS
+        on_created = { bpm_setup_country = yes }
+        state = s:STATE_URALSK.region_state:RUS
+        state = s:STATE_AKTOBE.region_state:RUS
+        state = s:STATE_AKMOLINSK.region_state:RUS
+        state = s:STATE_SYRDARYA.region_state:RUS
+        state = s:STATE_SEMIRECHE.region_state:RUS
+        state = s:STATE_JETISY.region_state:RUS
+    }
+    c:KZH ?= { start_presidential = yes }
+
+    #-------------------------------------------------
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:YAK}
+                exists = s:STATE_YAKUTSK.region_state:RUS
+            }
+        }
+        tag = YAK
+        origin = c:RUS
+        on_created = { bpm_setup_country = yes }
+        state = s:STATE_YAKUTSK.region_state:RUS
+        state = s:STATE_KOLYMA.region_state:RUS
+    }
+    c:YAK ?= { start_presidential = yes }
+
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:IKK}
+                exists = s:STATE_IRKUTSK.region_state:RUS
+            }
+        }
+        tag = IKK
+        origin = c:RUS
+        state = s:STATE_IRKUTSK.region_state:RUS
+        state = s:STATE_KRASNOYARSK.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:IKK ?= { start_presidential = yes }
+
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:FRE}
+                exists = s:STATE_CHUKOTKA.region_state:RUS
+            }
+        }
+        tag = FRE
+        origin = c:RUS
+        state = s:STATE_CHUKOTKA.region_state:RUS
+        state = s:STATE_KAMCHATKA.region_state:RUS
+        state = s:STATE_OKHOTSK.region_state:RUS
+        state = s:STATE_SAKHALIN.region_state:RUS
+        state = s:STATE_AMUR.region_state:RUS
+        state = s:STATE_OUTER_MANCHURIA.region_state:RUS
+                on_created = { bpm_setup_country = yes }
+
+    }
+    c:FRE ?= { start_presidential = yes }
+
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:SIB}
+                exists = s:STATE_UPPER_YENISEYSK.region_state:RUS
+            }
+        }
+        tag = SIB
+        origin = c:RUS
+        state = s:STATE_UPPER_YENISEYSK.region_state:RUS
+        state = s:STATE_SURGUT.region_state:RUS
+        state = s:STATE_OB.region_state:RUS
+                on_created = { bpm_setup_country = yes }
+
+    }
+    c:SIB ?= { start_presidential = yes }
+
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:BYT}
+                exists = s:STATE_BURYATIA.region_state:RUS
+            }
+        }
+        tag = BYT
+        origin = c:RUS
+        state = s:STATE_BURYATIA.region_state:RUS
+        state = s:STATE_TRANS_BAIKAL.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+
+    }
+    c:BYT ?= { start_presidential = yes }
+
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:TVA}
+                exists = s:STATE_TUVA.region_state:RUS
+            }
+        }
+        tag = TVA
+        origin = c:RUS
+        state = s:STATE_TUVA.region_state:RUS
+        state = s:STATE_ALTAI.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:TVA ?= { start_presidential = yes }
+
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:TMK}
+                exists = s:STATE_TOMSK.region_state:RUS
+            }
+        }
+        tag = TMK
+        origin = c:RUS
+        state = s:STATE_TOMSK.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:TMK ?= { start_presidential = yes }
+
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:OMK}
+                exists = s:STATE_TOBOLSK.region_state:RUS
+            }
+        }
+        tag = OMK
+        origin = c:RUS
+        state = s:STATE_TOBOLSK.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:OMK ?= { start_presidential = yes }
+
+
+    create_country = {
+        limit = {
+            AND = {
+                NOT = {exists = c:URL}
+                exists = s:STATE_URAL.region_state:RUS
+            }
+        }
+        tag = URL
+        origin = c:RUS
+        state = s:STATE_URAL.region_state:RUS
+        on_created = { bpm_setup_country = yes }
+    }
+    c:URL ?= { start_presidential = yes }
+
+    if = {
+        limit = {
+            AND = {
+                NOT = {exists = c:IDL}
+                exists = s:STATE_UFA.region_state:RUS
+            }
+        }
+        create_country = {
+            tag = IDL
+            origin = c:RUS
+            state = s:STATE_UFA.region_state:RUS
+            state = s:STATE_CHELYABINSK.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:IDL ?= { start_presidential = yes }
+
+    }
+    if = {
+        limit = {
+            AND = {
+                NOT = {exists = c:KMI}
+                exists = s:STATE_NENETSIA.region_state:RUS
+            }
+        }
+        create_country = {
+            tag = KMI
+            origin = c:RUS
+            state = s:STATE_NENETSIA.region_state:RUS
+            state = s:STATE_GALICH.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:KMI ?= { start_presidential = yes }
+    }
+    if = {
+        limit = {
+            AND = {
+                NOT = {exists = c:PRM}
+                exists = s:STATE_PERM.region_state:RUS
+            }
+        }
+        create_country = {
+            tag = PRM
+            origin = c:RUS
+            state = s:STATE_PERM.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:PRM ?= { start_presidential = yes }
+    }
+
+    if = {
+        limit = {
+            AND = {
+                NOT = {exists = c:KRL}
+                exists = s:STATE_KOLA.region_state:RUS
+            }
+        }
+        create_country = {
+            tag = KRL
+            origin = c:RUS
+            state = s:STATE_KOLA.region_state:RUS
+            state = s:STATE_EAST_KARELIA.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:KRL ?= { start_presidential = yes }
+    }
+
+
+
+    if = {
+        limit = {
+            AND = {
+                NOT = {exists = c:CHC}
+                exists = s:STATE_NORTH_CAUCASUS.region_state:RUS
+            }
+        }
+        create_country = {
+            tag = CHC
+            origin = c:RUS
+            state = s:STATE_NORTH_CAUCASUS.region_state:RUS
+            state = s:STATE_STAVROPOL.region_state:RUS
+            state = s:STATE_DAGESTAN.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:CHC ?= { start_presidential = yes }
+    }
+    if = {
+        limit = {
+            AND = {
+                NOT = {exists = c:CIR}
+                exists = s:STATE_KUBAN.region_state:RUS
+            }
+        }
+        create_country = {
+            tag = CIR
+            origin = c:RUS
+            state = s:STATE_KUBAN.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:CIR ?= { start_presidential = yes }
+
+    }
+    if = {
+        limit = {
+            AND = {
+                NOT = {exists = c:MRL}
+                exists = s:STATE_VYATKA.region_state:RUS
+            }
+        }
+        create_country = {
+            tag = MRL
+            origin = c:RUS
+            state = s:STATE_VYATKA.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:MRL ?= { start_presidential = yes }
+    }
+    if = {
+        limit = {
+            AND = {
+                NOT = {exists = c:KLM}
+                exists = s:STATE_KALMYKIA.region_state:RUS
+            }
+        }
+        create_country = {
+            tag = KLM
+            origin = c:RUS
+            state = s:STATE_KALMYKIA.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:KLM ?= { start_presidential = yes }
+
+    }
+    if = {
+        limit = {
+            AND = {
+                NOT = {exists = c:AKH}
+                exists = s:STATE_ASTRAKHAN.region_state:RUS
+            }
+        }
+        create_country = {
+            tag = AKH
+            origin = c:RUS
+            state = s:STATE_ASTRAKHAN.region_state:RUS
+            on_created = { bpm_setup_country = yes }
+        }
+        c:AKH ?= { start_presidential = yes }
+    }
+
+    remove_diplomatic_pact = {
+        country = c:FIN
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:UKR
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:CAU
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:BYE
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:UBD
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:MOL
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:TRC
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:KZH
+        type = puppet
+    }
+    remove_diplomatic_pact = {
+        country = c:CTA
+        type = puppet
+    }
+
+    # every_country = {
+    # 	trigger_event = { id = post_soviet.1 }
+    # }
+} #REWORKED
 
 calculate_russian_radical_progress = {
-		set_global_variable = { name = soviet_radical_var value = 0}
+		set_global_variable = { name = hpx_soviet_radical_var value = 0}
 		c:RUS = {
 			if = {
 				limit = {
 					radical_fraction = {value >= 0.3}
 				}
-				change_global_variable = { name = soviet_radical_var subtract = 3}
+				change_global_variable = { name = hpx_soviet_radical_var subtract = 3}
 			}
 			else_if = {
 				limit = {
 					radical_fraction = {value >= 0.2}
 				}
-				change_global_variable = { name = soviet_radical_var subtract = 2}
+				change_global_variable = { name = hpx_soviet_radical_var subtract = 2}
 			}
 			else_if = {
 				limit = {
 					radical_fraction = {value >= 0.1}
 				}
-				change_global_variable = { name = soviet_radical_var subtract = 1}
+				change_global_variable = { name = hpx_soviet_radical_var subtract = 1}
 			}
 			else_if = {
 				limit = {
 					radical_fraction = {value >= 0.05}
 				}
-				change_global_variable = { name = soviet_radical_var subtract = 0.5}
+				change_global_variable = { name = hpx_soviet_radical_var subtract = 0.5}
 			}
 			else_if = {
 				limit = {
 					radical_fraction = {value >= 0.025}
 				}
-				change_global_variable = { name = soviet_radical_var subtract = 0.25}
+				change_global_variable = { name = hpx_soviet_radical_var subtract = 0.25}
 			}
 			else_if = {
 				limit = {
 					radical_fraction = {value >= 0.01}
 				}
-				change_global_variable = { name = soviet_radical_var subtract = 0.1}
+				change_global_variable = { name = hpx_soviet_radical_var subtract = 0.1}
 			}
 		}
 		change_global_variable = {
-			name = soviet_unity
-			add = global_var:soviet_radical_var
+			name = hpx_soviet_unity
+			add = global_var:hpx_soviet_radical_var
 		}
-}
+} #REWORKED
 
 refresh_post_soviet_bars = {
 	je:je_hpx_out_of_power_communism ?= {
@@ -1076,7 +1330,7 @@ refresh_new_left_bars = {
 refresh_anglo_french = {
 	je:je_hpx_anglo_french_influence ?= {
 		set_bar_progress = {
-			value = owner.var:anglo_progress
+			value = owner.var:hpx_anglo_progress
 	        name = french_english_progress_bar
 	    }
 	}

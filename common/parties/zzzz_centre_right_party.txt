@@ -540,7 +540,7 @@ centre_right_party = {
 						NOT = { leader = { bpm_leader_is_progressive_liberal = yes } }
 					}
 					AND = {
-						is_interest_group_type = ig_neolib
+						is_interest_group_type = ig_neoliberal
 						leader = { bpm_leader_is_right_wing = yes }
 					}
 				}

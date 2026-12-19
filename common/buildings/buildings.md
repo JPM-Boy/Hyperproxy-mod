@@ -30,6 +30,10 @@
             # trigger definition
         }
     
+        can_have_country_monopoly = {                       # optional custom trigger (country scope) for whether building can be part of a monopoly
+            #trigger definition
+        }
+
         construction_points = int32							# number of construction points required for construction
         construction_modifier = {							# (optional) applied to the construction camp at a scale of weekly construction output / construction_points
             # modifier definition							# commonly used to add an additional cost of construction that will be consumed over the duration of construction
@@ -40,7 +44,7 @@
         min_raise_to_hire = fixed_point						# minimum required increase in salary for an employee to switch to working at this workplace, default NEconomy.MIN_RAISE_TO_HIRE
     
         naval = yes/no										# navy or army, default no, only applicable to military buildings, which is determined by building group
-        canal = canal_type_key								# reference to canal type, if set, marks the building as a canal
+        strait = strait_definition_key						# reference to strait definition, if set, marks the building as a canal
     
         # base AI value, default NAI.BUILDING_BASE_VALUE or NAI.GOVERNMENT_BUILDING_BASE_VALUE
         # scope is state the building is located in
@@ -68,9 +72,7 @@
         levels_per_mesh = int32								# how many levels is needed to add 1 extra building on the map, default 1
         residence_points_per_level							# how many total "residence points" this building adds to its hub to determine residential buildings created, default 1
         
-        override_centerpiece_mesh = yes						# should the building be replacing the centerpiece mes. Requires centerpiece_mesh_weight to decide which entity or mesh higher prio for overriding building
-        statue = yes										# special building type for power bloc statues, mutually exclusive with override_centerpiece_mesh as it will use centerpiece element from power bloc. Requires centerpiece_mesh_weight to decide which entity or mesh higher prio for overriding building
-        centerpiece_mesh_weight = 1							# priority for replacing the correspondent centerpiece mesh
+        statue = yes										# special building type for power bloc statues
         
         meshes = {											# buildings we supposed to place for dynamic terrain placement
             # list of meshes
@@ -88,6 +90,9 @@
         
         lens = infrastructure								# override for which lens the building type should appear in, otherwise specified on building group
         
+        recruits_combat_units = yes/no                      # whether the building's purpose is to recruit combat units 
+        recruits_sailors = yes/no                           # whether the building's purpose is to recruit sailors
+
         ownership_type = no_ownership/self/other			# type of the building ownership, no_ownership - can't own other buildings, dividends if any are payed to the state; self - can own only itself, pays dividends to the owning buildings; other - building can own other buildings, pays dividends only to own pops
         
         background = "gfx/interface/icons/building_icons/backgrounds/building_panel_wheat_farms_bg.dds" # Background texture for building registry items

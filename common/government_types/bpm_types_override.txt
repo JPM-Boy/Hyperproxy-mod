@@ -1,4 +1,4 @@
-﻿gov_shogunate = {
+﻿REPLACE_OR_CREATE:gov_shogunate = {
 	transfer_of_power = hereditary
 	
 	male_ruler = "RULER_TITLE_EMPEROR"
@@ -8,11 +8,14 @@
 	female_heir = "RULER_TITLE_HEIR_APPARENT"
 	
 	possible = {
+		is_domain_alliance_gov = no
 		exists = c:JAP
 		c:JAP = ROOT
 		has_law = law_type:law_monarchy
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
 		NOT = { has_variable = meiji_var }
-		#has_law = law_type:law_answers_to_legislature 
+		has_law = law_type:law_bakufu
 	}
 
 	on_government_type_change = {
@@ -23,7 +26,29 @@
 	}
 }
 
-gov_khanate = {
+REPLACE_OR_CREATE:gov_regency_shogunate = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_REGENT"
+	female_ruler = "RULER_TITLE_REGENT"
+
+	male_heir = "RULER_TITLE_SHOGUN"
+	female_heir = "RULER_TITLE_SHOGUN"
+
+	possible = {
+		always = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+
+REPLACE_OR_CREATE:gov_khanate = {
 	transfer_of_power = hereditary
 
 	male_ruler = "RULER_TITLE_KHAN"
@@ -33,7 +58,10 @@ gov_khanate = {
 	female_heir = "RULER_TITLE_PRINCESS"
 	
 	possible = {
+		is_domain_alliance_gov = no
 		has_law = law_type:law_monarchy
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
 		OR = {
 			AND = { exists = c:KHI c:KHI = ROOT }
 			AND = { exists = c:KOK c:KOK = ROOT }
@@ -55,72 +83,7 @@ gov_khanate = {
 	}
 }
 
-gov_francocracia = {
-	transfer_of_power = hereditary
-	# new_leader_on_reform_government = no
-
-	male_ruler = "RULER_TITLE_PERPETUAL_DICTATOR"
-	female_ruler = "RULER_TITLE_PERPETUAL_DICTATOR"
-
-	male_heir = "RULER_TITLE_SECRETARY"
-	female_heir = "RULER_TITLE_SECRETARY"
-	
-	possible = {
-		OR = {
-			has_law = law_type:law_presidential_republic
-			has_law = law_type:law_parliamentary_republic
-		}	
-		has_law = law_type:law_no_separate_hog
-		OR = {
-			has_law = law_type:law_autocracy
-			has_law = law_type:law_oligarchy
-			has_law = law_type:law_technocracy
-		}
-		has_law = law_type:law_isolationism
-		has_variable = francocracia_paraguay_var
-		has_dlc_feature = rp1_content
-	}
-
-	on_government_type_change = {
-		change_to_dictatorial = yes
-	}
-	on_post_government_type_change = {
-		post_change_to_dictatorial = yes
-	}
-}
-
-gov_francocracia_presidential = {
-	transfer_of_power = dictatorial
-	# new_leader_on_reform_government = no
-
-	male_ruler = "RULER_TITLE_PERPETUAL_DICTATOR"
-	female_ruler = "RULER_TITLE_PERPETUAL_DICTATOR"
-	
-	possible = {
-		OR = {
-			has_law = law_type:law_presidential_republic
-			has_law = law_type:law_parliamentary_republic
-		}	
-		has_law = law_type:law_no_separate_hog
-		OR = {
-			has_law = law_type:law_autocracy
-			has_law = law_type:law_oligarchy
-			has_law = law_type:law_technocracy
-		}
-		has_law = law_type:law_isolationism
-		has_variable = patino_paraguay_var
-		has_dlc_feature = rp1_content
-	}
-
-	on_government_type_change = {
-		change_to_dictatorial = yes
-	}
-	on_post_government_type_change = {
-		post_change_to_dictatorial = yes
-	}
-}
-
-gov_peru_bolivia_confederal_state_bolivia = {
+REPLACE_OR_CREATE:gov_peru_bolivia_confederal_state_bolivia = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = no
 
@@ -128,6 +91,9 @@ gov_peru_bolivia_confederal_state_bolivia = {
 	female_ruler = "RULER_TITLE_SUPREME_PROTECTOR"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		has_variable = pbc_member
 		NOR = {
 			has_law = law_type:law_autocracy
 			has_law = law_type:law_oligarchy
@@ -154,7 +120,7 @@ gov_peru_bolivia_confederal_state_bolivia = {
 	}
 }
 
-gov_peru_bolivia_confederal_state_bolivia_dictatorship = {
+REPLACE_OR_CREATE:gov_peru_bolivia_confederal_state_bolivia_dictatorship = {
 	transfer_of_power = dictatorial
 	# new_leader_on_reform_government = no
 
@@ -162,6 +128,9 @@ gov_peru_bolivia_confederal_state_bolivia_dictatorship = {
 	female_ruler = "RULER_TITLE_SUPREME_PROTECTOR"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		has_variable = pbc_member
 		OR = {
 			has_law = law_type:law_autocracy 
 			has_law = law_type:law_oligarchy
@@ -191,7 +160,7 @@ gov_peru_bolivia_confederal_state_bolivia_dictatorship = {
 	}
 }
 
-gov_peru_bolivia_confederal_state = {
+REPLACE_OR_CREATE:gov_peru_bolivia_confederal_state = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = no
 
@@ -199,6 +168,8 @@ gov_peru_bolivia_confederal_state = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		NOR = {
 			has_law = law_type:law_autocracy
 			has_law = law_type:law_oligarchy
@@ -206,7 +177,7 @@ gov_peru_bolivia_confederal_state = {
 			has_law = law_type:law_military_junta
 		}
 		has_journal_entry = je_peru_bolivia
-		#is_country_type = colonial
+		has_variable = pbc_member
 		NOT = { is_country_type = unrecognized }
 		is_subject = yes
 	}
@@ -216,7 +187,7 @@ gov_peru_bolivia_confederal_state = {
 	}
 }
 
-gov_peru_bolivia_confederal_state_dictatorship = {
+REPLACE_OR_CREATE:gov_peru_bolivia_confederal_state_dictatorship = {
 	transfer_of_power = dictatorial
 	# new_leader_on_reform_government = no
 
@@ -224,6 +195,8 @@ gov_peru_bolivia_confederal_state_dictatorship = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_autocracy 
 			has_law = law_type:law_oligarchy
@@ -244,7 +217,7 @@ gov_peru_bolivia_confederal_state_dictatorship = {
 	}
 }
 
-gov_peru_bolivia_confederal_autonomy = {
+REPLACE_OR_CREATE:gov_peru_bolivia_confederal_autonomy = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = no
 
@@ -252,6 +225,9 @@ gov_peru_bolivia_confederal_autonomy = {
 	female_ruler = "RULER_TITLE_SUPREME_CHIEF"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		has_variable = pbc_member
 		NOR = {
 			has_law = law_type:law_autocracy
 			has_law = law_type:law_oligarchy
@@ -273,7 +249,7 @@ gov_peru_bolivia_confederal_autonomy = {
 	}
 }
 
-gov_peru_bolivia_confederal_autonomy_dictatorship = {
+REPLACE_OR_CREATE:gov_peru_bolivia_confederal_autonomy_dictatorship = {
 	transfer_of_power = dictatorial
 	# new_leader_on_reform_government = no
 
@@ -281,6 +257,9 @@ gov_peru_bolivia_confederal_autonomy_dictatorship = {
 	female_ruler = "RULER_TITLE_SUPREME_CHIEF"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		has_variable = pbc_member
 		OR = {
 			has_law = law_type:law_autocracy 
 			has_law = law_type:law_oligarchy
@@ -305,7 +284,7 @@ gov_peru_bolivia_confederal_autonomy_dictatorship = {
 	}
 }
 
-gov_brazil_oligarchic_republic_presidential = {
+REPLACE_OR_CREATE:gov_brazil_oligarchic_republic_presidential = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = no
 
@@ -313,6 +292,8 @@ gov_brazil_oligarchic_republic_presidential = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		country_has_primary_culture = cu:brazilian
 		OR = {
 			has_law = law_type:law_presidential_republic
@@ -324,8 +305,8 @@ gov_brazil_oligarchic_republic_presidential = {
 			has_law = law_type:law_landed_voting
 		}
 		OR = {
-			has_law = law_type:law_tenant_farmers
-			has_law = law_type:law_serfdom
+			has_law_or_variant = law_type:law_tenant_farmers
+			has_law_or_variant = law_type:law_serfdom
 		}
 	}
 
@@ -334,7 +315,7 @@ gov_brazil_oligarchic_republic_presidential = {
 	}
 }
 
-gov_french_2nd_republic_presidential = {
+REPLACE_OR_CREATE:gov_french_2nd_republic_presidential = {
 	transfer_of_power = presidential_elective
 	new_leader_on_reform_government = no
 
@@ -342,6 +323,8 @@ gov_french_2nd_republic_presidential = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		NOT = { has_law = law_type:law_supreme_legislature }
 		country_has_primary_culture = cu:french
@@ -363,13 +346,15 @@ gov_french_2nd_republic_presidential = {
 	}
 }
 
-gov_french_2nd_republic_presidential_dictator = {
+REPLACE_OR_CREATE:gov_french_2nd_republic_presidential_dictator = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		NOT = { has_law = law_type:law_supreme_legislature }
 		country_has_primary_culture = cu:french
@@ -391,7 +376,7 @@ gov_french_2nd_republic_presidential_dictator = {
 	}
 }
 
-gov_french_3rd_republic_presidential = {
+REPLACE_OR_CREATE:gov_french_3rd_republic_presidential = {
 	transfer_of_power = presidential_elective
 	new_leader_on_reform_government = no
 
@@ -399,6 +384,8 @@ gov_french_3rd_republic_presidential = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		NOT = { has_law = law_type:law_supreme_legislature }
 		country_has_primary_culture = cu:french
@@ -420,13 +407,15 @@ gov_french_3rd_republic_presidential = {
 	}
 }
 
-gov_french_3rd_republic_presidential_dictator = {
+REPLACE_OR_CREATE:gov_french_3rd_republic_presidential_dictator = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		NOT = { has_law = law_type:law_supreme_legislature }
 		country_has_primary_culture = cu:french
@@ -448,7 +437,7 @@ gov_french_3rd_republic_presidential_dictator = {
 	}
 }
 
-gov_french_4th_republic_presidential = {
+REPLACE_OR_CREATE:gov_french_4th_republic_presidential = {
 	transfer_of_power = presidential_elective
 	new_leader_on_reform_government = no
 
@@ -456,6 +445,8 @@ gov_french_4th_republic_presidential = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		NOT = { has_law = law_type:law_supreme_legislature }
 		country_has_primary_culture = cu:french
@@ -477,13 +468,15 @@ gov_french_4th_republic_presidential = {
 	}
 }
 
-gov_french_4th_republic_presidential_dictator = {
+REPLACE_OR_CREATE:gov_french_4th_republic_presidential_dictator = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		NOT = { has_law = law_type:law_supreme_legislature }
 		country_has_primary_culture = cu:french
@@ -505,7 +498,7 @@ gov_french_4th_republic_presidential_dictator = {
 	}
 }
 
-gov_french_2nd_republic_parliamentary = {
+REPLACE_OR_CREATE:gov_french_2nd_republic_parliamentary = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = yes
 
@@ -513,9 +506,14 @@ gov_french_2nd_republic_parliamentary = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_parliamentary_republic
-			has_law = law_type:law_supreme_legislature
+			AND = {
+				bpm_country_is_bourgeois_republic = yes
+				has_law = law_type:law_supreme_legislature
+			}
 		}
 		country_has_primary_culture = cu:french
 		NOR = {
@@ -536,16 +534,21 @@ gov_french_2nd_republic_parliamentary = {
 	}
 }
 
-gov_french_2nd_republic_parliamentary_dictator = {
+REPLACE_OR_CREATE:gov_french_2nd_republic_parliamentary_dictator = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_parliamentary_republic
-			has_law = law_type:law_supreme_legislature
+			AND = {
+				bpm_country_is_bourgeois_republic = yes
+				has_law = law_type:law_supreme_legislature
+			}
 		}
 		country_has_primary_culture = cu:french
 		OR = {
@@ -566,7 +569,7 @@ gov_french_2nd_republic_parliamentary_dictator = {
 	}
 }
 
-gov_french_3rd_republic_parliamentary = {
+REPLACE_OR_CREATE:gov_french_3rd_republic_parliamentary = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = yes
 
@@ -574,9 +577,14 @@ gov_french_3rd_republic_parliamentary = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_parliamentary_republic
-			has_law = law_type:law_supreme_legislature
+			AND = {
+				bpm_country_is_bourgeois_republic = yes
+				has_law = law_type:law_supreme_legislature
+			}
 		}
 		country_has_primary_culture = cu:french
 		NOR = {
@@ -597,16 +605,21 @@ gov_french_3rd_republic_parliamentary = {
 	}
 }
 
-gov_french_3rd_republic_parliamentary_dictator = {
+REPLACE_OR_CREATE:gov_french_3rd_republic_parliamentary_dictator = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_parliamentary_republic
-			has_law = law_type:law_supreme_legislature
+			AND = {
+				bpm_country_is_bourgeois_republic = yes
+				has_law = law_type:law_supreme_legislature
+			}
 		}
 		country_has_primary_culture = cu:french
 		OR = {
@@ -627,7 +640,7 @@ gov_french_3rd_republic_parliamentary_dictator = {
 	}
 }
 
-gov_french_4th_republic_parliamentary = {
+REPLACE_OR_CREATE:gov_french_4th_republic_parliamentary = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = yes
 
@@ -635,9 +648,14 @@ gov_french_4th_republic_parliamentary = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_parliamentary_republic
-			has_law = law_type:law_supreme_legislature
+			AND = {
+				bpm_country_is_bourgeois_republic = yes
+				has_law = law_type:law_supreme_legislature
+			}
 		}
 		country_has_primary_culture = cu:french
 		NOR = {
@@ -658,16 +676,21 @@ gov_french_4th_republic_parliamentary = {
 	}
 }
 
-gov_french_4th_republic_parliamentary_dictator = {
+REPLACE_OR_CREATE:gov_french_4th_republic_parliamentary_dictator = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_parliamentary_republic
-			has_law = law_type:law_supreme_legislature
+			AND = {
+				bpm_country_is_bourgeois_republic = yes
+				has_law = law_type:law_supreme_legislature
+			}
 		}
 		country_has_primary_culture = cu:french
 		OR = {
@@ -688,7 +711,7 @@ gov_french_4th_republic_parliamentary_dictator = {
 	}
 }
 
-gov_circassian_federation = {
+REPLACE_OR_CREATE:gov_circassian_federation = {
 	transfer_of_power = hereditary
 	
 	male_ruler = "RULER_TITLE_THAMADE"
@@ -698,6 +721,8 @@ gov_circassian_federation = {
 	female_heir = "RULER_TITLE_HEIR_APPARENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		#is_country_type = unrecognized
 		exists = c:CIR
 		c:CIR = ROOT
@@ -709,7 +734,10 @@ gov_circassian_federation = {
 		}
 		OR = {
 			has_law = law_type:law_parliamentary_republic
-			has_law = law_type:law_supreme_legislature
+			AND = {
+				bpm_country_is_bourgeois_republic = yes
+				has_law = law_type:law_supreme_legislature
+			}
 		}
 		OR = {
 			has_law = law_type:law_autocracy
@@ -727,7 +755,7 @@ gov_circassian_federation = {
 	}
 }
 
-gov_dominion_india_presidential = {
+REPLACE_OR_CREATE:gov_dominion_india_presidential = {
 	transfer_of_power = presidential_elective
 	new_leader_on_reform_government = no
 
@@ -735,6 +763,8 @@ gov_dominion_india_presidential = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		NOT = { has_law = law_type:law_supreme_legislature }
 		NOR = {
@@ -742,7 +772,7 @@ gov_dominion_india_presidential = {
 			has_law = law_type:law_oligarchy
 			has_law = law_type:law_technocracy
 			has_law = law_type:law_military_junta
-			has_law = law_type:law_colonial_admin
+			has_law = law_type:law_colonial_administration
 		}
 		OR = {
 			AND = {
@@ -765,7 +795,7 @@ gov_dominion_india_presidential = {
 	}
 }
 
-gov_dominion_india_parliamentary = {
+REPLACE_OR_CREATE:gov_dominion_india_parliamentary = {
 	transfer_of_power = presidential_elective
 	new_leader_on_reform_government = no
 
@@ -773,16 +803,21 @@ gov_dominion_india_parliamentary = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_parliamentary_republic
-			has_law = law_type:law_supreme_legislature
+			AND = {
+				bpm_country_is_bourgeois_republic = yes
+				has_law = law_type:law_supreme_legislature
+			}
 		}
 		NOR = {
 			has_law = law_type:law_autocracy
 			has_law = law_type:law_oligarchy
 			has_law = law_type:law_technocracy
 			has_law = law_type:law_military_junta
-			has_law = law_type:law_colonial_admin
+			has_law = law_type:law_colonial_administration
 		}
 		OR = {
 			AND = {
@@ -805,7 +840,7 @@ gov_dominion_india_parliamentary = {
 	}
 }
 
-gov_colonial_administration = {
+REPLACE_OR_CREATE:gov_colonial_administration = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = no
 
@@ -813,8 +848,10 @@ gov_colonial_administration = {
 	female_ruler = "RULER_TITLE_GOVERNOR_GENERAL"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
-		NOT = { has_law = law_type:law_colonial_admin }
+		NOT = { has_law = law_type:law_colonial_administration }
 		OR = {
 			is_subject_type = subject_type_colony
 			is_subject_type = subject_type_dominion
@@ -832,9 +869,9 @@ gov_colonial_administration = {
 				is_country_type = colonial
 				top_overlord = { NOT = { is_country_type = colonial } }
 				any_primary_culture = {
-					has_discrimination_trait = european_heritage
+					has_discrimination_trait_group = heritage_group_european
 				}
-				country_is_in_europe = no
+				NOT = {is_in_geographic_region = geographic_region_europe}
 			}
 			AND = {
 				has_variable = senegal_subject_var
@@ -867,7 +904,7 @@ gov_colonial_administration = {
 	}
 }
 
-gov_crown_colony_india = {
+REPLACE_OR_CREATE:gov_crown_colony_india = {
 	transfer_of_power = dictatorial
 	new_leader_on_reform_government = no
 
@@ -875,8 +912,10 @@ gov_crown_colony_india = {
 	female_ruler = "RULER_TITLE_VICEROY"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
-		#has_law = law_type:law_colonial_admin
+		#has_law = law_type:law_colonial_administration
 		exists = c:GBR
 		is_subject_of = c:GBR
 		c:GBR = {
@@ -895,7 +934,7 @@ gov_crown_colony_india = {
 	}
 }
 
-gov_crown_colony = {
+REPLACE_OR_CREATE:gov_crown_colony = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = no
 
@@ -903,8 +942,10 @@ gov_crown_colony = {
 	female_ruler = "RULER_TITLE_GOVERNOR"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
-		NOT = { has_law = law_type:law_colonial_admin }
+		NOT = { has_law = law_type:law_colonial_administration }
 		exists = c:GBR
 		is_subject_of = c:GBR
 		c:GBR = {
@@ -914,9 +955,9 @@ gov_crown_colony = {
 		is_country_type = colonial
 		top_overlord = { NOT = { is_country_type = colonial } }
 		any_primary_culture = {
-			has_discrimination_trait = european_heritage
+			has_discrimination_trait_group = heritage_group_european
 		}
-		country_is_in_europe = no
+		NOT = {is_in_geographic_region = geographic_region_europe}
 		NOT = {
 			c:BIC ?= this
 		}
@@ -930,13 +971,15 @@ gov_crown_colony = {
 	}
 }
 
-gov_banana_republic = {
+REPLACE_OR_CREATE:gov_banana_republic = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_presidential_republic
 			has_law = law_type:law_parliamentary_republic
@@ -966,17 +1009,19 @@ gov_banana_republic = {
 	}
 }
 
-gov_bhutanese_dual_system_temporal = {
+REPLACE_OR_CREATE:gov_bhutanese_dual_system_temporal = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_DRAGON_REGENT"
 	female_ruler = "RULER_TITLE_DRAGON_REGENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		exists = c:BHU 
 		c:BHU = ROOT
 		has_law = law_type:law_presidential_republic
-		has_law = law_type:law_state_religion
+		has_law_or_variant = law_type:law_state_religion
 		OR = {
 			has_law = law_type:law_autocracy
 			has_law = law_type:law_oligarchy
@@ -993,13 +1038,15 @@ gov_bhutanese_dual_system_temporal = {
 	}
 }
 
-gov_indian_territory_life_term = {
+REPLACE_OR_CREATE:gov_indian_territory_life_term = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRINCIPAL_CHIEF"
 	female_ruler = "RULER_TITLE_PRINCIPAL_CHIEF"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		exists = c:SEQ
 		c:SEQ = ROOT
 
@@ -1023,13 +1070,15 @@ gov_indian_territory_life_term = {
 	}
 }
 
-gov_indian_territory_elected_term = {
+REPLACE_OR_CREATE:gov_indian_territory_elected_term = {
 	transfer_of_power = presidential_elective
 
 	male_ruler = "RULER_TITLE_PRINCIPAL_CHIEF"
 	female_ruler = "RULER_TITLE_PRINCIPAL_CHIEF"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		exists = c:SEQ
 		c:SEQ = ROOT
 
@@ -1053,13 +1102,15 @@ gov_indian_territory_elected_term = {
 	}
 }
 
-gov_free_city = {
+REPLACE_OR_CREATE:gov_free_city = {
 	transfer_of_power = presidential_elective
 
 	male_ruler = "RULER_TITLE_BURGOMASTER"
 	female_ruler = "RULER_TITLE_BURGOMASTER"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			AND = { exists = c:BRE c:BRE = ROOT }
 			AND = { exists = c:HAM c:HAM = ROOT }
@@ -1087,13 +1138,15 @@ gov_free_city = {
 	}
 }
 
-gov_fascist_state = {
+REPLACE_OR_CREATE:gov_fascist_state = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_presidential_republic
 			has_law = law_type:law_parliamentary_republic
@@ -1116,13 +1169,283 @@ gov_fascist_state = {
 	}
 }
 
-gov_presidential_single_party_state = {
+REPLACE_OR_CREATE:gov_volksgemeinschaft = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_FUHRER"
+	female_ruler = "RULER_TITLE_FUHRERIN"
+
+	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		bpm_country_is_bourgeois_republic = yes
+		has_law_or_variant = law_type:law_ethnostate
+		OR = {
+			AND = {
+				has_law_or_variant = law_type:law_organic_democracy
+				bpm_country_laws_are_very_undemocratic = yes
+			}
+			has_law_or_variant = law_type:law_autocracy
+			has_law_or_variant = law_type:law_oligarchy
+		}
+		OR = {
+			country_has_primary_culture = cu:north_german
+			country_has_primary_culture = cu:south_german
+		}
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+REPLACE_OR_CREATE:gov_danubian_federation_corporate_state = {
+	transfer_of_power = parliamentary_elective
+
+	male_ruler = "RULER_TITLE_MINISTER_PRESIDENT"
+	female_ruler = "RULER_TITLE_MINISTER_PRESIDENT"
+
+	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		c:KUK ?= this
+		has_law_or_variant = law_type:law_parliamentary_republic
+		has_law_or_variant = law_type:law_organic_democracy
+		NOR = {
+			has_law_or_variant = law_type:law_unitary
+			has_law_or_variant = law_type:law_ethnostate
+			has_law_or_variant = law_type:law_national_supremacy
+		}
+		#country_has_voting_franchise = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+REPLACE_OR_CREATE:gov_danubian_federation_technocratic_corporate_state = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_CHIEF_EXECUTIVE"
+	female_ruler = "RULER_TITLE_CHIEF_EXECUTIVE"
+
+	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		always = no
+		c:KUK ?= this
+		has_law_or_variant = law_type:law_organic_democracy
+		has_law_or_variant = law_type:law_technocracy
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+REPLACE_OR_CREATE:gov_folkhemmet = {
+	transfer_of_power = parliamentary_elective
+
+	male_ruler = "RULER_TITLE_STATSMINISTER"
+	female_ruler = "RULER_TITLE_STATSMINISTER"
+
+	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		has_law_or_variant = law_type:law_organic_democracy
+		bpm_country_is_bourgeois_republic = yes
+		NOT = {
+			has_law_or_variant = law_type:law_single_party_state
+		}
+		country_has_primary_culture = cu:swedish
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+REPLACE_OR_CREATE:gov_falangist_state = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_JEFE"
+	female_ruler = "RULER_TITLE_JEFA"
+
+	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		bpm_country_is_bourgeois_republic = yes
+		has_law_or_variant = law_type:law_organic_democracy
+		bpm_country_laws_are_very_undemocratic = yes
+		ruler ?= {
+			OR = {
+				has_ideology = ideology:ideology_fascist
+				has_ideology = ideology:ideology_integralist
+			}
+		}
+		OR = {
+			has_law_or_variant = law_type:law_autocracy
+			has_law_or_variant = law_type:law_oligarchy
+			has_law_or_variant = law_type:law_single_party_state
+		}
+		any_primary_culture = {
+			has_discrimination_trait = language_hispanophone
+		}
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+REPLACE_OR_CREATE:gov_fascist_corporate_state = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		bpm_country_is_bourgeois_republic = yes
+		has_law_or_variant = law_type:law_organic_democracy
+		bpm_country_laws_are_very_undemocratic = yes
+		ruler ?= {
+			OR = {
+				has_ideology = ideology:ideology_fascist
+				has_ideology = ideology:ideology_integralist
+			}
+		}
+		NOR = {
+			AND = {
+				has_law_or_variant = law_type:law_ethnostate
+				OR = {
+					country_has_primary_culture = cu:north_german
+					country_has_primary_culture = cu:south_german
+				}
+			}
+			AND = {
+				NOT = {
+					has_law_or_variant = law_type:law_ethnostate
+				}
+				c:AUS ?= this
+			}
+			any_primary_culture = {
+				has_discrimination_trait = language_hispanophone
+			}
+		}
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+REPLACE_OR_CREATE:gov_corporate_state = {
+	transfer_of_power = presidential_elective
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		bpm_country_is_bourgeois_republic = yes
+		bpm_country_laws_are_very_undemocratic = no
+		has_law_or_variant = law_type:law_organic_democracy
+		#country_has_voting_franchise = yes
+		# NOT = {
+		# 	has_law_or_variant = law_type:law_single_party_state
+		# }
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+REPLACE_OR_CREATE:gov_corporate_state_austrofascist = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_CHANCELLOR"
+	female_ruler = "RULER_TITLE_CHANCELLOR"
+
+	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		bpm_country_is_bourgeois_republic = yes
+		has_law_or_variant = law_type:law_organic_democracy
+		#has_law_or_variant = law_type:law_single_party_state
+		AND = {
+			NOT = {
+				has_law_or_variant = law_type:law_ethnostate
+			}
+			c:AUS ?= this
+		}
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+REPLACE_OR_CREATE:gov_technate_corporate = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_CHIEF_EXECUTIVE"
+	female_ruler = "RULER_TITLE_CHIEF_EXECUTIVE"
+
+	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+		always = no
+		has_law_or_variant = law_type:law_organic_democracy
+		has_law_or_variant = law_type:law_technocracy
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+
+REPLACE_OR_CREATE:gov_presidential_single_party_state = {
 	transfer_of_power = presidential_elective
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		NOT = { has_law = law_type:law_supreme_legislature }
 		has_law = law_type:law_party_single
@@ -1136,13 +1459,15 @@ gov_presidential_single_party_state = {
 	}
 }
 
-gov_military_dictatorship = {
+REPLACE_OR_CREATE:gov_military_dictatorship = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_GENERAL"
 	female_ruler = "RULER_TITLE_GENERAL"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_game_started = yes
 			has_global_variable = bpm_2_3_save_var
@@ -1151,11 +1476,11 @@ gov_military_dictatorship = {
 		has_law = law_type:law_autocracy 
 		OR = {
 			ruler = {
-				has_role = general
+				has_role_of_type = general
 			}
 			ig:ig_armed_forces = {
 				leader = {
-					is_ruler = yes
+					is_ruler_of_own_country = yes
 				}
 			}
 		}
@@ -1169,15 +1494,21 @@ gov_military_dictatorship = {
 	}
 }
 
-gov_presidential_dictatorship = {
+REPLACE_OR_CREATE:gov_presidential_dictatorship = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
-		has_law = law_type:law_autocracy 
+		has_law = law_type:law_autocracy
+		NAND = {
+			is_involved_in_journal_entry = je_peru_bolivia
+			has_variable = pbc_member
+		}
 	}
 
 	on_government_type_change = {
@@ -1188,13 +1519,15 @@ gov_presidential_dictatorship = {
 	}
 }
 
-gov_junta = {
+REPLACE_OR_CREATE:gov_junta = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_GENERAL"
 	female_ruler = "RULER_TITLE_GENERAL"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_presidential_republic
 			has_law = law_type:law_parliamentary_republic
@@ -1210,17 +1543,23 @@ gov_junta = {
 	}
 }
 
-gov_presidential_oligarchy = {
+REPLACE_OR_CREATE:gov_presidential_oligarchy = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_PRESIDENT"
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		has_law = law_type:law_oligarchy
 		NOT = {
 			coa_fascist_trigger = yes
+		}
+		NAND = {
+			is_involved_in_journal_entry = je_peru_bolivia
+			has_variable = pbc_member
 		}
 	}
 
@@ -1232,7 +1571,7 @@ gov_presidential_oligarchy = {
 	}
 }
 
-gov_presidential_democracy = {
+REPLACE_OR_CREATE:gov_presidential_democracy = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = no
 
@@ -1240,6 +1579,8 @@ gov_presidential_democracy = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_presidential_republic
 		NOR = { 
 			has_law = law_type:law_autocracy
@@ -1256,8 +1597,8 @@ gov_presidential_democracy = {
 				}
 				has_law = law_type:law_landed_voting
 				OR = {
-					has_law = law_type:law_tenant_farmers
-					has_law = law_type:law_serfdom
+					has_law_or_variant = law_type:law_tenant_farmers
+					has_law_or_variant = law_type:law_serfdom
 				}
 			}
 		}
@@ -1271,7 +1612,7 @@ gov_presidential_democracy = {
 	}
 }
 
-gov_parliamentary_single_party_state = {
+REPLACE_OR_CREATE:gov_parliamentary_single_party_state = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = yes
 
@@ -1279,9 +1620,14 @@ gov_parliamentary_single_party_state = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		OR = {
 			has_law = law_type:law_parliamentary_republic
-			has_law = law_type:law_supreme_legislature
+			AND = {
+				bpm_country_is_bourgeois_republic = yes
+				has_law = law_type:law_supreme_legislature
+			}
 		}
 		has_law = law_type:law_party_single
 	}
@@ -1294,7 +1640,7 @@ gov_parliamentary_single_party_state = {
 	}
 }
 
-gov_parliamentary_democracy = {
+REPLACE_OR_CREATE:gov_parliamentary_democracy = {
 	transfer_of_power = presidential_elective
 	## new_leader_on_reform_government = yes
 
@@ -1302,6 +1648,8 @@ gov_parliamentary_democracy = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_parliamentary_republic
 		NOT = { has_law = law_type:law_supreme_legislature }
 		NOR = {
@@ -1323,19 +1671,21 @@ gov_parliamentary_democracy = {
 	}
 }
 
-gov_soviet_single_party_state = {
+REPLACE_OR_CREATE:gov_soviet_single_party_state = {
 	transfer_of_power = presidential_elective
 
 	male_ruler = "RULER_GENERAL_SECRETARY"
 	female_ruler = "RULER_GENERAL_SECRETARY"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_council_republic
 		has_law = law_type:law_party_single
 		NOT = { has_law = law_type:law_syndicalism }
 		OR = {
 			root.capital.region = sr:region_russia
-			root.capital.region = sr:region_dnieper
+			root.capital.region = sr:region_eastern_europe
 		}
 	}
 
@@ -1347,13 +1697,15 @@ gov_soviet_single_party_state = {
 	}
 }
 
-gov_council_single_party_state = {
+REPLACE_OR_CREATE:gov_council_single_party_state = {
 	transfer_of_power = presidential_elective
 
 	male_ruler = "RULER_GENERAL_SECRETARY"
 	female_ruler = "RULER_GENERAL_SECRETARY"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_council_republic
 		has_law = law_type:law_party_single
 		NOT = { has_law = law_type:law_syndicalism }
@@ -1367,15 +1719,17 @@ gov_council_single_party_state = {
 	}
 }
 
-gov_papal_commune = {
+REPLACE_OR_CREATE:gov_papal_commune = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_PONTIFEX_POPULI"
 	female_ruler = "RULER_PONTIFEX_POPULI"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_council_republic
-		has_law = law_type:law_state_religion
+		has_law_or_variant = law_type:law_state_religion
 		NOT = { has_law = law_type:law_syndicalism }
 		exists = c:PAP
 		c:PAP = ROOT
@@ -1389,13 +1743,15 @@ gov_papal_commune = {
 	}
 }
 
-gov_soviet_dictatorship = {
+REPLACE_OR_CREATE:gov_soviet_dictatorship = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_CHAIRMAN"
 	female_ruler = "RULER_CHAIRWOMAN"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_council_republic
 		OR = {
 			has_law = law_type:law_autocracy
@@ -1405,7 +1761,7 @@ gov_soviet_dictatorship = {
 		NOT = { has_law = law_type:law_syndicalism }
 		OR = {
 			root.capital.region = sr:region_russia
-			root.capital.region = sr:region_dnieper
+			root.capital.region = sr:region_eastern_europe
 		}
 	}
 
@@ -1417,7 +1773,7 @@ gov_soviet_dictatorship = {
 	}
 }
 
-gov_soviet_republic = {
+REPLACE_OR_CREATE:gov_soviet_republic = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = yes
 
@@ -1425,6 +1781,8 @@ gov_soviet_republic = {
 	female_ruler = "RULER_TITLE_PRESIDENT"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_council_republic
 		NOT = { has_law = law_type:law_syndicalism }
 		#country_has_voting_franchise = yes
@@ -1439,7 +1797,7 @@ gov_soviet_republic = {
 		}
 		OR = {
 			root.capital.region = sr:region_russia
-			root.capital.region = sr:region_dnieper
+			root.capital.region = sr:region_eastern_europe
 		}
 		NOT = {
 			has_modifier = bpm_russia_obschina_empowered
@@ -1454,13 +1812,15 @@ gov_soviet_republic = {
 	}
 }
 
-gov_council_dictatorship = {
+REPLACE_OR_CREATE:gov_council_dictatorship = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_CHAIRMAN"
 	female_ruler = "RULER_CHAIRWOMAN"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_council_republic
 		NOT = { has_law = law_type:law_syndicalism }
 		OR = {
@@ -1478,13 +1838,15 @@ gov_council_dictatorship = {
 	}
 }
 
-gov_phalanstere = {
+REPLACE_OR_CREATE:gov_phalanstere = {
 	transfer_of_power = presidential_elective
 
 	male_ruler = "RULER_CHAIRMAN"
 	female_ruler = "RULER_CHAIRWOMAN"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		country_has_primary_culture = cu:french
 		has_law = law_type:law_council_republic
 		has_law = law_type:law_technocracy
@@ -1499,13 +1861,15 @@ gov_phalanstere = {
 	}
 }
 
-gov_cybernetic_state = {
+REPLACE_OR_CREATE:gov_cybernetic_state = {
 	transfer_of_power = presidential_elective
 
 	male_ruler = "RULER_FOREMAN"
 	female_ruler = "RULER_FOREWOMAN"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_council_republic
 		has_law = law_type:law_technocracy
 		NOT = { has_law = law_type:law_syndicalism }
@@ -1519,7 +1883,7 @@ gov_cybernetic_state = {
 	}
 }
 
-gov_council_republic = {
+REPLACE_OR_CREATE:gov_council_republic = {
 	transfer_of_power = presidential_elective
 	# new_leader_on_reform_government = yes
 
@@ -1527,6 +1891,8 @@ gov_council_republic = {
 	female_ruler = "RULER_CHAIRWOMAN"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_council_republic
 		#country_has_voting_franchise = yes
 		NOR = {
@@ -1553,7 +1919,7 @@ gov_council_republic = {
 	}
 }
 
-gov_anarchist_commune = {
+REPLACE_OR_CREATE:gov_anarchist_commune = {
 	transfer_of_power = parliamentary_elective
 	# new_leader_on_reform_government = yes
 	
@@ -1561,6 +1927,8 @@ gov_anarchist_commune = {
 	female_ruler = "RULER_REPRESENTATIVE"
 	
 	possible = {
+		has_gov_regency = no
+		is_domain_alliance_gov = no
 		has_law = law_type:law_council_republic
 		has_law = law_type:law_anarchy
 		NOT = { has_law = law_type:law_syndicalism }
@@ -1577,7 +1945,7 @@ gov_anarchist_commune = {
 	}
 }
 
-gov_kingdom = {
+REPLACE_OR_CREATE:gov_kingdom = {
 	transfer_of_power = hereditary
 
 	male_ruler = "RULER_TITLE_KING"
@@ -1587,7 +1955,10 @@ gov_kingdom = {
 	female_heir = "RULER_TITLE_PRINCESS"
 	
 	possible = {
+		is_domain_alliance_gov = no
 		has_law = law_type:law_monarchy
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
 		OR = {
 			has_law = law_type:law_oligarchy
 			has_law = law_type:law_technocracy
@@ -1600,7 +1971,15 @@ gov_kingdom = {
 				has_law = law_type:law_advisory_body
 			}
 		}
-		country_tier = kingdom
+		OR = {
+			country_tier = kingdom
+			c:ITA ?= this
+			c:IBE ?= this
+			AND = {
+				c:MON ?= this
+				has_variable = king_sounds_better
+			}
+		}
 	}
 
 	on_government_type_change = {
@@ -1611,7 +1990,7 @@ gov_kingdom = {
 	}
 }
 
-gov_constitutional_empire = {
+REPLACE_OR_CREATE:gov_constitutional_empire = {
 	transfer_of_power = hereditary
 
 	male_ruler = "RULER_TITLE_EMPEROR"
@@ -1621,7 +2000,10 @@ gov_constitutional_empire = {
 	female_heir = "RULER_TITLE_PRINCESS"
 	
 	possible = {
+		is_domain_alliance_gov = no
 		has_law = law_type:law_monarchy
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
 		country_has_voting_franchise = yes
 		OR = {
 			country_tier = hegemony
@@ -1630,7 +2012,7 @@ gov_constitutional_empire = {
 		NOR = {
 			has_variable = orleanist_restoration_var
 			has_variable = legitimist_restoration_var
-			has_law = law_type:law_answers_to_legislature
+			has_law_or_variant = law_type:law_answers_to_legislature
 		}
 	}
 
@@ -1643,7 +2025,7 @@ gov_constitutional_empire = {
 }
 
 
-gov_constitutional_kingdom = {
+REPLACE_OR_CREATE:gov_constitutional_kingdom = {
 	transfer_of_power = hereditary
 
 	male_ruler = "RULER_TITLE_KING"
@@ -1653,13 +2035,16 @@ gov_constitutional_kingdom = {
 	female_heir = "RULER_TITLE_PRINCESS"
 	
 	possible = {
+		is_domain_alliance_gov = no
 		has_law = law_type:law_monarchy
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
 		NOR = {
 			has_law = law_type:law_autocracy
 			has_law = law_type:law_oligarchy
 			has_law = law_type:law_technocracy
 			has_law = law_type:law_military_junta
-			has_law = law_type:law_answers_to_legislature
+			has_law_or_variant = law_type:law_answers_to_legislature
 			AND = {
 				OR = {
 					has_law = law_type:law_appointed_by_hos
@@ -1668,44 +2053,20 @@ gov_constitutional_kingdom = {
 				has_law = law_type:law_advisory_body
 			}
 		}
-		country_tier = kingdom
-	}
-
-	on_government_type_change = {
-		change_to_hereditary = yes
-	}
-	on_post_government_type_change = {
-		post_change_to_hereditary = yes
-	}
-}
-
-
-gov_absolute_empire = {
-	transfer_of_power = hereditary
-
-	male_ruler = "RULER_TITLE_EMPEROR"
-	female_ruler = "RULER_TITLE_EMPRESS"
-	
-	male_heir = "RULER_TITLE_PRINCE"
-	female_heir = "RULER_TITLE_PRINCESS"
-	
-	possible = {
-		has_law = law_type:law_monarchy
-		has_law = law_type:law_autocracy 
 		OR = {
-			country_tier = hegemony
-			country_tier = empire
-		}
-		NOR = {
-			has_variable = orleanist_restoration_var
-			has_variable = legitimist_restoration_var
-		}
-		OR = {
-			NOT = {
-				c:JAP ?= THIS
+			country_tier = kingdom
+			c:HAI ?= this
+			c:ITA ?= this
+			c:IBE ?= this
+			AND = {
+				c:MON ?= this
+				has_variable = king_sounds_better
 			}
-			has_variable = meiji_var
 		}
+
+		country_is_not_dual_or_triple_monarchy_subject = yes
+		country_is_not_united_kingdom_overlord = yes
+		country_is_not_united_kingdom_subject = yes
 	}
 
 	on_government_type_change = {
@@ -1716,7 +2077,8 @@ gov_absolute_empire = {
 	}
 }
 
-gov_feudal_empire = {
+
+REPLACE_OR_CREATE:gov_absolute_empire = {
 	transfer_of_power = hereditary
 
 	male_ruler = "RULER_TITLE_EMPEROR"
@@ -1726,9 +2088,123 @@ gov_feudal_empire = {
 	female_heir = "RULER_TITLE_PRINCESS"
 	
 	possible = {
+		is_domain_alliance_gov = no
 		has_law = law_type:law_monarchy
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_law = law_type:law_advisory_body
+		has_law = law_type:law_no_separate_hog
 		country_has_voting_franchise = no
-		has_law = law_type:law_serfdom
+		has_gov_regency = no
+		OR = {
+			country_tier = hegemony
+			country_tier = empire
+			c:HAI ?= this
+		}
+		NOR = {
+			has_variable = orleanist_restoration_var
+			has_variable = legitimist_restoration_var
+			c:ITA ?= this
+			c:IBE ?= this
+		}
+		country_is_not_united_kingdom_overlord = yes
+		country_is_not_united_kingdom_subject = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_prime_ministerial_dictatorship_kingdom = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+	
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+	
+	possible = {
+		is_domain_alliance_gov = no
+		has_gov_regency = no
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_law = law_type:law_monarchy
+		has_law = law_type:law_answers_to_legislature
+		has_law = law_type:law_advisory_body
+		OR = {
+			country_tier = kingdom
+			c:HAI ?= this
+			c:ITA ?= this
+			c:IBE ?= this
+			AND = {
+				c:MON ?= this
+				has_variable = king_sounds_better
+			}
+		}
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_prime_ministerial_dictatorship_empire = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_EMPEROR"
+	female_ruler = "RULER_TITLE_EMPRESS"
+	
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+	
+	possible = {
+		is_domain_alliance_gov = no
+		has_gov_regency = no
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_law = law_type:law_monarchy
+		has_law = law_type:law_answers_to_legislature
+		has_law = law_type:law_advisory_body
+		OR = {
+			country_tier = hegemony
+			country_tier = empire
+			c:HAI ?= this
+		}
+		NOR = {
+			c:ITA ?= this
+			c:IBE ?= this
+		}
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+REPLACE_OR_CREATE:gov_feudal_empire = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_EMPEROR"
+	female_ruler = "RULER_TITLE_EMPRESS"
+	
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+	
+	possible = {
+		is_domain_alliance_gov = no
+		has_law = law_type:law_monarchy
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		country_has_voting_franchise = no
+		has_law_or_variant = law_type:law_serfdom
 
 		OR = {
 			country_tier = hegemony
@@ -1738,9 +2214,11 @@ gov_feudal_empire = {
 			has_variable = orleanist_restoration_var
 			has_variable = legitimist_restoration_var
 		}
+		country_is_not_united_kingdom_overlord = yes
+		country_is_not_united_kingdom_subject = yes
 		OR = {
 			NOT = {
-				c:JAP ?= THIS
+				c:JAP ?= this
 			}
 			has_variable = meiji_var
 		}
@@ -1753,4 +2231,3 @@ gov_feudal_empire = {
 		post_change_to_hereditary = yes
 	}
 }
-

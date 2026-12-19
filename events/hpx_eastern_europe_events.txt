@@ -226,7 +226,7 @@ hpx_eastern_europe.10 = {# Dissolution
 	placement = root
 
 	event_image = { texture = "gfx/event_pictures/WSL.dds" }
-	gui_window = superevent
+	#gui_window = superevent
 	is_popup = yes
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/political_extremism"

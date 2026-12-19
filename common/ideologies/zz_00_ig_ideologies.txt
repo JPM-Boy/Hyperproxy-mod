@@ -2,22 +2,17 @@
 	icon = "gfx/interface/icons/ideology_icons/placeholder.dds"
 }
 
-ideology_paternalistic = {
+REPLACE_OR_CREATE:ideology_paternalistic = {
 	icon = "gfx/interface/icons/ideology_icons/paternalistic.dds"
 }
 
-ideology_laissez_faire = {
+REPLACE_OR_CREATE:ideology_laissez_faire = {
 	icon = "gfx/interface/icons/ideology_icons/laissez_faire.dds"
 
 }
 
-ideology_individualist = {
+REPLACE_OR_CREATE:ideology_individualist = {
 	icon = "gfx/interface/icons/ideology_icons/individualist.dds"
-
-}
-
-ideology_stratocratic = {
-	icon = "gfx/interface/icons/ideology_icons/stratocratic.dds"
 
 }
 
@@ -26,282 +21,333 @@ ideology_oligarchic = {
 	
 }
 
-ideology_pious = {
+REPLACE_OR_CREATE:ideology_pious = {
 	icon = "gfx/interface/icons/ideology_icons/pious.dds"
 
 }
 
-ideology_agrarian = {
+REPLACE_OR_CREATE:ideology_agrarian = {
 	icon = "gfx/interface/icons/ideology_icons/agrarian.dds"
 	
 }
 
-ideology_particularist = {
+REPLACE_OR_CREATE:ideology_particularist = {
 	icon = "gfx/interface/icons/ideology_icons/particularist.dds"
 
 }
 
-ideology_isolationist = {
+REPLACE_OR_CREATE:ideology_isolationist = {
 	icon = "gfx/interface/icons/ideology_icons/isolationist.dds"
 
 }
 
-ideology_moralist = {
+REPLACE_OR_CREATE:ideology_moralist = {
 	icon = "gfx/interface/icons/ideology_icons/moralist.dds"
 
 }
 
-ideology_meritocratic = {
+REPLACE_OR_CREATE:ideology_meritocratic = {
 	icon = "gfx/interface/icons/ideology_icons/meritocratic.dds"
 
 }
 
-ideology_patriotic = {
+REPLACE_OR_CREATE:ideology_patriotic = {
 	icon = "gfx/interface/icons/ideology_icons/patriotic.dds"
 
 }
 
-ideology_loyalist = {
+REPLACE_OR_CREATE:ideology_loyalist = {
 	icon = "gfx/interface/icons/ideology_icons/loyalist.dds"
 
 }
 
-ideology_liberal = {
+REPLACE_OR_CREATE:ideology_liberal = {
 	icon = "gfx/interface/icons/ideology_icons/liberal.dds"
 
 }
 
-ideology_anti_clerical = {
+REPLACE_OR_CREATE:ideology_anti_clerical = {
 	icon = "gfx/interface/icons/ideology_icons/anti_clerical.dds"
 
 }
 
-ideology_republican = {
+REPLACE_OR_CREATE:ideology_republican = {
 	icon = "gfx/interface/icons/ideology_icons/republican.dds"
 
 }
 
-ideology_proletarian = {
+REPLACE_OR_CREATE:ideology_proletarian = {
 	icon = "gfx/interface/icons/ideology_icons/proletarian.dds"
 
 }
 
-ideology_egalitarian = {
+REPLACE_OR_CREATE:ideology_egalitarian = {
 	icon = "gfx/interface/icons/ideology_icons/egalitarian.dds"
 
 }
 
-ideology_populist = {
+REPLACE_OR_CREATE:ideology_populist = {
 	icon = "gfx/interface/icons/ideology_icons/populist.dds"
 
 }
 
-ideology_socialist = {
-	icon = "gfx/interface/icons/ideology_icons/socialist.dds"
-
-}
-
-ideology_reactionary = {
+REPLACE_OR_CREATE:ideology_reactionary = {
 	icon = "gfx/interface/icons/ideology_icons/reactionary.dds"
 
 }
 
-ideology_plutocratic = {
+REPLACE_OR_CREATE:ideology_plutocratic = {
 	icon = "gfx/interface/icons/ideology_icons/plutocratic.dds"
 
 }
 
-ideology_patriarchal = {
+REPLACE_OR_CREATE:ideology_patriarchal = {
 	icon = "gfx/interface/icons/ideology_icons/patriarchal.dds"
 
 }
 
-ideology_anti_slavery = {
+REPLACE_OR_CREATE:ideology_anti_slavery = {
 	icon = "gfx/interface/icons/ideology_icons/abolitionist.dds"
 
 }
 
-ideology_pro_slavery = {
+REPLACE_OR_CREATE:ideology_pro_slavery = {
 	icon = "gfx/interface/icons/ideology_icons/slaver.dds"
 
 }
 
-ideology_ig_anarchist = {
-	icon = "gfx/interface/icons/ideology_icons/nationalism.dds"
-
-}
-
-ideology_ig_fascist = {
-	icon = "gfx/interface/icons/ideology_icons/fascist.dds"
-
-}
-
-ideology_ig_united_socialist = {
-		icon = "gfx/interface/icons/ideology_icons/communist.dds"
-
-}
-
-ideology_ig_reformist_socialist = {
-	icon = "gfx/interface/icons/ideology_icons/reformer.dds"
-
-}
-
-ideology_ig_revolutionist_socialist = {
-	icon = "gfx/interface/icons/ideology_icons/vanguardist.dds"
-
-}
-
-ideology_ig_social_democrat = {
-	icon = "gfx/interface/icons/ideology_icons/social_democrat.dds"
-
-}
-
-ideology_corporatist = {
+REPLACE_OR_CREATE:ideology_corporatist = {
 	icon = "gfx/interface/icons/ideology_icons/corporatist.dds"
 
 }
 
-ideology_republican_paternalistic = {
+REPLACE_OR_CREATE:ideology_republican_paternalistic = {
 	icon = "gfx/interface/icons/ideology_icons/republican_paternalistic.dds"
 
 }
 
-ideology_scholar_paternalistic = {
+REPLACE_OR_CREATE:ideology_scholar_paternalistic = {
 	icon = "gfx/interface/icons/ideology_icons/scholar_paternalistic.dds"
 
 }
 
-ideology_junker_paternalistic = {
+REPLACE_OR_CREATE:ideology_junker_paternalistic = {
 	icon = "gfx/interface/icons/ideology_icons/junker_paternalistic.dds"
 
 }
 
-ideology_papal_paternalistic = {
+REPLACE_OR_CREATE:ideology_papal_paternalistic = {
 	icon = "gfx/interface/icons/ideology_icons/paternalistic.dds"
 
 }
 
-ideology_papal_moralist = {
+REPLACE_OR_CREATE:ideology_papal_moralist = {
 	icon = "gfx/interface/icons/ideology_icons/papal_moralist.dds"
 
 }
 
-ideology_confucian = {
+REPLACE_OR_CREATE:ideology_confucian = {
 	icon = "gfx/interface/icons/ideology_icons/confucian.dds"
 
 }
 
-ideology_bakufu = {
+REPLACE_OR_CREATE:ideology_bakufu = {
 	icon = "gfx/interface/icons/ideology_icons/bakufu.dds"
 
 }
 
-ideology_shinto_moralist = {
+REPLACE_OR_CREATE:ideology_shinto_moralist = {
 	icon = "gfx/interface/icons/ideology_icons/shinto_moralist.dds"
 
 }
 
-ideology_caudillismo = {
+REPLACE_OR_CREATE:ideology_caudillismo = {
 	icon = "gfx/interface/icons/ideology_icons/caudillismo.dds"
 
 }
 
-ideology_austrian_hegemony = {
+REPLACE_OR_CREATE:ideology_austrian_hegemony = {
 	icon = "gfx/interface/icons/ideology_icons/caudillismo.dds"
 
 }
 
-ideology_russian_patriarch = {
+REPLACE_OR_CREATE:ideology_russian_patriarch = {
 	icon = "gfx/interface/icons/ideology_icons/russian_patriarch.dds" 
 
 }
 
-ideology_orthodox_patriarch = {
+REPLACE_OR_CREATE:ideology_orthodox_patriarch = {
 	icon = "gfx/interface/icons/ideology_icons/orthodox_patriarch.dds"
 
 }
 
-ideology_buddhist_moralist = {
+REPLACE_OR_CREATE:ideology_buddhist_moralist = {
 	icon = "gfx/interface/icons/ideology_icons/buddhist_moralist.dds"
 
 }
 
-ideology_hindu_moralist = {
+REPLACE_OR_CREATE:ideology_hindu_moralist = {
 	icon = "gfx/interface/icons/ideology_icons/hindu_moralist.dds"
 
 }
 
-ideology_sikh_moralist = {
+REPLACE_OR_CREATE:ideology_sikh_moralist = {
 	icon = "gfx/interface/icons/ideology_icons/sikh_moralist.dds" 
 
 }
 
-ideology_oriental_orthodox_patriarch = {
+REPLACE_OR_CREATE:ideology_oriental_orthodox_patriarch = {
 	icon = "gfx/interface/icons/ideology_icons/coptic_patriarch.dds"
 
 }
 
-ideology_heavenly_kingdom_theocratic = {
+REPLACE_OR_CREATE:ideology_heavenly_kingdom_theocratic = {
 	icon = "gfx/interface/icons/ideology_icons/moralist.dds"
 
 }
 
-ideology_agrarian_jeffersonian = {
+REPLACE_OR_CREATE:ideology_agrarian_jeffersonian = {
 	icon = "gfx/interface/icons/ideology_icons/frontier_expansionist.dds"
 
 }
 
-ideology_constitutionalist = {
-	icon = "gfx/interface/icons/ideology_icons/unused/reformer.dds"
+REPLACE_OR_CREATE:ideology_constitutionalist = {
+	icon = "gfx/interface/icons/ideology_icons/reformer.dds"
 
 }
 
-ideology_patriarchal_suffrage = {
+REPLACE_OR_CREATE:ideology_patriarchal_suffrage = {
 	icon = "gfx/interface/icons/ideology_icons/patriarchal.dds"
 
 }
 
-ideology_feminist_ig = {
+REPLACE_OR_CREATE:ideology_feminist_ig = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_womens_liberation.dds"
 
 }
 
-ideology_modernizer = {
+REPLACE_OR_CREATE:ideology_modernizer = {
 	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
 
 }
 
-ideology_liberal_modern = {
+REPLACE_OR_CREATE:ideology_liberal_modern = {
 	icon = "gfx/interface/icons/ideology_icons/liberal.dds"
 
 }
 
-ideology_egalitarian_modern = {
+REPLACE_OR_CREATE:ideology_egalitarian_modern = {
 	icon = "gfx/interface/icons/ideology_icons/egalitarian.dds"
 
 }
 
-ideology_colonialist = {
+REPLACE_OR_CREATE:ideology_colonialist = {
 	icon = "gfx/interface/icons/ideology_icons/colonialist.dds"
 	
 }
 
-ideology_utilitarian_millian = { 
+REPLACE_OR_CREATE:ideology_utilitarian_millian = {
 	icon = "gfx/interface/icons/ideology_icons/utilitarian.dds"
 	
 }
 
-ideology_sovereignist = {
+REPLACE_OR_CREATE:ideology_sovereignist = {
 	icon = "gfx/interface/icons/ideology_icons/sovereignist.dds"
 
 }
 
-ideology_enclavist = {
+REPLACE_OR_CREATE:ideology_enclavist = {
 	icon = "gfx/interface/icons/ideology_icons/enclavist.dds"
 	
 }
 
-ideology_malthusian = {
+REPLACE_OR_CREATE:ideology_malthusian = {
 	icon = "gfx/interface/icons/ideology_icons/malthusian.dds"
 
+}
+
+ideology_pro_slavery_colonial = {
+	icon = "gfx/interface/icons/ideology_icons/slaver.dds"
+}
+
+REPLACE_OR_CREATE:ideology_liberal_praetorian = {
+	icon = "gfx/interface/icons/ideology_icons/despotic_utopian.dds"
+}
+
+REPLACE_OR_CREATE:ideology_conservative_praetorian = {
+	icon = "gfx/interface/icons/ideology_icons/caudillismo.dds"
+}
+
+REPLACE_OR_CREATE:ideology_ilustrado = {
+	icon = "gfx/interface/icons/ideology_icons/ilustrado.dds"
+}
+REPLACE_OR_CREATE:ideology_regenerator = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+}
+REPLACE_OR_CREATE:ideology_military_absolutist = {
+	icon = "gfx/interface/icons/ideology_icons/militarist.dds"
+}
+
+REPLACE_OR_CREATE:ideology_ibadi_imamate = {
+	icon = "gfx/interface/icons/ideology_icons/ibadi_imamate.dds"
+}
+
+REPLACE_OR_CREATE:ideology_ibadi_shura = {
+	icon = "gfx/interface/icons/ideology_icons/ibadi_shura.dds"
+}
+
+REPLACE_OR_CREATE:ideology_carlist_ig = {
+	icon = "gfx/interface/icons/ideology_icons/carlist.dds"
+}
+
+REPLACE_OR_CREATE:ideology_carlist_ig_2 = {
+	icon = "gfx/interface/icons/ideology_icons/carlist.dds"
+}
+
+REPLACE_OR_CREATE:ideology_technocratic = {
+	icon = "gfx/interface/icons/ideology_icons/technocratic.dds"
+}
+
+REPLACE_OR_CREATE:ideology_magnatial = {
+	icon = "gfx/interface/icons/ideology_icons/paternalistic.dds"
+}
+
+REPLACE_OR_CREATE:ideology_moderantist = {
+	icon = "gfx/interface/icons/ideology_icons/oligarchic.dds"
+}
+
+REPLACE_OR_CREATE:ideology_cartist = {
+	icon = "gfx/interface/icons/ideology_icons/enclavist.dds"
+}
+
+REPLACE_OR_CREATE:ideology_conservative_praetorian = {
+	icon = "gfx/interface/icons/ideology_icons/caudillismo.dds"
+}
+
+ideology_hierarchic = {
+	icon = "gfx/interface/icons/ideology_icons/hierarchic.dds"
+}
+
+REPLACE_OR_CREATE:ideology_rangaku = {
+	icon = "gfx/interface/icons/ideology_icons/ilustrado.dds"
+}
+
+REPLACE_OR_CREATE:ideology_mercantile = {
+	icon = "gfx/interface/icons/ideology_icons/market_liberal.dds"
+}
+
+REPLACE_OR_CREATE:ideology_japan_paternalistic = {
+	icon = "gfx/interface/icons/ideology_icons/paternalistic.dds"
+}
+
+REPLACE_OR_CREATE:ideology_japan_hierarchic = {
+	icon = "gfx/interface/icons/ideology_icons/hierarchic.dds"
+}
+
+REPLACE_OR_CREATE:ideology_japan_hierarchic_2 = {
+	icon = "gfx/interface/icons/ideology_icons/hierarchic.dds"
+}
+
+ideology_communist = {
+	icon = "gfx/interface/icons/ideology_icons/communist.dds"
 }

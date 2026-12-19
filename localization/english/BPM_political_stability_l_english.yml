@@ -54,6 +54,7 @@
 
  notification_bpm_add_political_stability_huge_name: "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased by 50."
  notification_bpm_add_political_stability_huge_desc: "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased dramatically."
+ notification_bpm_add_political_stability_huge_tooltip: "$notification_bpm_add_political_stability_huge_name$"
  notification_bpm_add_political_stability_big_name: "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased by 20."
  notification_bpm_add_political_stability_big_desc: "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased dramatically."
  notification_bpm_add_political_stability_big_tooltip: "#header $notification_bpm_add_political_stability_big_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_add_political_stability_big_desc$"
@@ -68,8 +69,9 @@
  notification_bpm_add_political_stability_tiny_tooltip: "#header $notification_bpm_add_political_stability_tiny_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_add_political_stability_tiny_desc$"
  
 
- notification_bpm_pm_nocofidence_name: "The $bpm_hog_title_default$ has lost a vote of confidence."
-  notification_bpm_pm_nocofidence_desc: "The $bpm_hog_title_default$ has lost a vote of confidence, we must appoint a new government with enough support to govern."
+ notification_bpm_pm_nocofidence_name: "The $bpm_hog_title_default_contextless$ has lost a vote of confidence."
+ notification_bpm_pm_nocofidence_desc: "The $bpm_hog_title_default_contextless$ has lost a vote of confidence, we must appoint a new government with enough support to govern."
+ notification_bpm_pm_nocofidence_tooltip: "$notification_bpm_pm_nocofidence_name$"
 
  bpm_decorative_modify_rigidity: "Target $bpm_political_stability$"
  bpm_decorative_modify_rigidity_desc: "An increase or decrease in the target that [Concept('concept_bpm_political_stability', 'Political Rigidity')] approaches in our country."
@@ -101,6 +103,7 @@
  bpm_political_stability: "[Concept('concept_bpm_political_stability', '$concept_bpm_political_stability$')]"
  bpm_stability_unstable: "[Concept('concept_bpm_politically_unstable', 'Unstable')] $concept_bpm_political_stability$"
  bpm_stability_stagnant: "[Concept('concept_bpm_politically_stagnant', 'Stagnant')] $concept_bpm_political_stability$"
+ bpm_stability_stagnant_ai: "$bpm_stability_stagnant$"
  bpm_stability_dynamic: "[Concept('concept_bpm_politically_dynamic', 'Dynamic')] $concept_bpm_political_stability$"
  country_rigidity_baseline_add: "Target $bpm_political_stability$"
  country_rigidity_baseline_add_desc: "An increase or decrease in the target that [Concept('concept_bpm_political_stability', 'Political Rigidity')] approaches in our country."

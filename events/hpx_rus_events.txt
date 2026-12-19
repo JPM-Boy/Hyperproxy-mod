@@ -11,7 +11,7 @@ hpx_RUS_event.1 = { # Give Autonomy
 	desc = hpx_RUS_event.1.d
 	flavor = hpx_RUS_event.1.f
 	duration = 3
-	popup = yes
+	is_popup = yes
 
 	immediate = {
 	set_global_variable = { name = soviet_unity_autonomy value = 0 }
@@ -279,7 +279,10 @@ hpx_RUS_event.1 = { # Give Autonomy
 			s:STATE_KHORASAN.region_state:RUS = {
 				set_state_owner = c:TRC
 			}
-			s:STATE_MAZANDARAN.region_state:RUS = {
+            s:STATE_SEMNAN.region_state:RUS = {
+                set_state_owner = c:TRC
+            }
+            s:STATE_MAZANDARAN.region_state:RUS = {
 				set_state_owner = c:TRC
 			}
 
@@ -395,7 +398,7 @@ hpx_RUS_event.1 = { # Give Autonomy
 	}
 }
 
-hpx_RUS_event.2 = { # Give Autonomy
+hpx_RUS_event.2 = { # Dissolve
 	type = country_event
 	placement = root
 
@@ -406,7 +409,7 @@ hpx_RUS_event.2 = { # Give Autonomy
 	desc = hpx_RUS_event.2.d
 	flavor = hpx_RUS_event.2.f
 	duration = 3
-	popup = yes
+	is_popup = yes
 
 	option = {
 		name = hpx_RUS_event.2.a
@@ -414,7 +417,9 @@ hpx_RUS_event.2 = { # Give Autonomy
 	}
 
 	immediate = {
-		remove_global_variable = soviet_unity
+		remove_global_variable = hpx_soviet_unity
+        remove_global_variable = hpx_soviet_decadence
+        remove_global_variable = hpx_soviet_unity_autonomy
 		dissolve_soviet = yes
 	}
 }

@@ -1,48 +1,46 @@
-﻿default_building_subsistence_farms = {
+﻿default_building_subsistence_farm = {
 	texture = "gfx/interface/icons/production_method_icons/subsistence_farming.dds"
+
 	building_modifiers = {
-		workforce_scaled = {
- # 55
-			goods_output_grain_add = 1.0 # 20
-			goods_output_fabric_add = 0.5 # 10
-			goods_output_wood_add = 0.5 # 10
-			goods_output_services_add = 0.5 # 15
+		workforce_scaled = { # 55
+			goods_output_grain_add = 50 # 20
+			goods_output_fabric_add = 25 # 10
+			goods_output_wood_add = 25 # 10
+			goods_output_services_add = 25 # 15
 		}
 
 		level_scaled = {
-			building_employment_peasants_add = 25000
+			building_employment_peasants_add = 5000
 		}
 	}
 }
 
-pm_home_workshops_no_building_subsistence_farms = {
+pm_home_workshops_no_building_subsistence_farm = {
 	texture = "gfx/interface/icons/production_method_icons/no_home_workshops.dds"
 	unlocking_laws = {
 		law_collectivized_agriculture
 	}
 
-	building_modifiers = {
- # 20
-		unscaled = {
-			goods_output_grain_add = 0.5 # 10
-			goods_output_fabric_add = 0.25 # 5
-			goods_output_wood_add = 0.25 # 5
+	building_modifiers = { # 20
+		workforce_scaled = {
+			goods_output_grain_add = 25  # 10
+			goods_output_fabric_add = 15  # 5
+			goods_output_wood_add = 15 # 5
 		}
 	}
 }
 
-pm_home_workshops_building_subsistence_farms = {
+pm_home_workshops_building_subsistence_farm = {
 	texture = "gfx/interface/icons/production_method_icons/home_workshops.dds"
 	disallowing_laws = {
 		law_collectivized_agriculture
 	}
 
 	building_modifiers = {
-		workforce_scaled = {
- # 22.5
-			goods_output_clothes_add = 0.25 # 7.5
-			goods_output_furniture_add = 0.25 # 7.5
-			goods_output_liquor_add = 0.25 # 7.5 
+		workforce_scaled = { # 22.5
+			goods_output_clothes_add = 15 # 7.5
+			goods_output_furniture_add = 15 # 7.5
+			goods_output_liquor_add = 15 # 7.5
 		}
 	}
 }
@@ -52,11 +50,59 @@ pm_serfdom_no = {
 	unlocking_laws = {
 		law_tenant_farmers
 		law_commercialized_agriculture
+		law_collectivized_agriculture
+		law_latifundias
+		law_expanded_latifundias
 	}
 
 	building_modifiers = {
 		unscaled = {
+			building_subsistence_output_add = 8
+		}
+	}
+}
+
+pm_corvee_labor = {
+	texture = "gfx/interface/icons/production_method_icons/corvee_labor.dds"
+	unlocking_laws = {
+		law_manorialism
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_output_grain_add = 15
+		}
+
+		unscaled = {
+			building_subsistence_output_add = 3
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_agriculture_construction_efficiency_add = 0.001
+			building_group_bg_plantations_construction_efficiency_add = 0.001
+		}
+	}
+}
+
+pm_peasant_proprietorship_building_subsistence = {
+	texture = "gfx/interface/icons/production_method_icons/homesteading.dds"
+	unlocking_laws = {
+		law_peasant_proprietorship
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_output_grain_add = 15
+		}
+
+		unscaled = {
 			building_subsistence_output_add = 4
+		}
+
+		level_scaled = {
+			building_employment_peasants_add = -50
+			building_employment_farmers_add = 50
 		}
 	}
 }
@@ -69,7 +115,7 @@ pm_homesteading_building_subsistence = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_grain_add = 0.25
+			goods_output_grain_add = 15
 		}
 
 		unscaled = {
@@ -77,8 +123,8 @@ pm_homesteading_building_subsistence = {
 		}
 
 		level_scaled = {
-			building_employment_peasants_add = -500
-			building_employment_farmers_add = 500
+			building_employment_peasants_add = -100
+			building_employment_farmers_add = 100
 		}
 	}
 }
@@ -88,10 +134,9 @@ pm_serfdom = {
 	unlocking_laws = {
 		law_serfdom
 	}
-
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_grain_add = 0.5 # 10
+			goods_output_grain_add = 10 # 10
 		}
 
 		unscaled = {
@@ -100,65 +145,62 @@ pm_serfdom = {
 	}
 }
 
-default_building_subsistence_orchards = {
+default_building_subsistence_orchard = {
 	texture = "gfx/interface/icons/production_method_icons/subsistence_farming.dds"
+
 	building_modifiers = {
-		workforce_scaled = {
- # 55
-			goods_output_grain_add = 0.25 # 5 
-			goods_output_fruit_add = 0.5 # 15
-			goods_output_fabric_add = 0.5 # 10
-			goods_output_wood_add = 0.5 # 10
-			goods_output_services_add = 0.5 # 15
+		workforce_scaled = { # 55
+			goods_output_grain_add = 15 # 5
+			goods_output_fruit_add = 25 # 15
+			goods_output_fabric_add = 25 # 10
+			goods_output_wood_add = 25 # 10
+			goods_output_services_add = 25 # 15
 		}
 
 		level_scaled = {
-			building_employment_peasants_add = 25000
+			building_employment_peasants_add = 5000
 		}
 	}
 }
 
-pm_home_workshops_no_building_subsistence_orchards = {
+pm_home_workshops_no_building_subsistence_orchard = {
 	texture = "gfx/interface/icons/production_method_icons/no_home_workshops.dds"
 	unlocking_laws = {
 		law_collectivized_agriculture
 	}
 
-	building_modifiers = {
- # 20
-		unscaled = {
-			goods_output_fruit_add = 0.33 # 10
-			goods_output_fabric_add = 0.25 # 5
-			goods_output_wood_add = 0.25 # 5
+	building_modifiers = { # 20
+		workforce_scaled = {
+			goods_output_fruit_add = 20 # 10
+			goods_output_fabric_add = 15 # 5
+			goods_output_wood_add = 15 # 5
 		}
 	}
 }
 
-pm_home_workshops_building_subsistence_orchards = {
+pm_home_workshops_building_subsistence_orchard = {
 	texture = "gfx/interface/icons/production_method_icons/home_workshops.dds"
 	disallowing_laws = {
 		law_collectivized_agriculture
 	}
 
 	building_modifiers = {
-		workforce_scaled = {
- # 22.5
-			goods_output_clothes_add = 0.25 # 7.5
-			goods_output_furniture_add = 0.25 # 7.5
-			goods_output_liquor_add = 0.25 # 7.5
+		workforce_scaled = { # 22.5
+			goods_output_clothes_add = 15 # 7.5
+			goods_output_furniture_add = 15 # 7.5
+			goods_output_liquor_add = 15 # 7.5
 		}
 	}
 }
 
-pm_serfdom_building_subsistence_orchards = {
+pm_serfdom_building_subsistence_orchard = {
 	texture = "gfx/interface/icons/production_method_icons/serfdom.dds"
 	unlocking_laws = {
 		law_serfdom
 	}
-
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_fruit_add = 0.33 # 10
+			goods_output_fruit_add = 20 # 10
 		}
 
 		unscaled = {
@@ -167,64 +209,61 @@ pm_serfdom_building_subsistence_orchards = {
 	}
 }
 
-default_building_subsistence_pastures = {
+default_building_subsistence_pasture = {
 	texture = "gfx/interface/icons/production_method_icons/subsistence_farming.dds"
+
 	building_modifiers = {
-		workforce_scaled = {
- # 55
-			goods_output_grain_add = 0.25 # 5
-			goods_output_meat_add = 0.5 # 15
-			goods_output_fabric_add = 0.75 # 15
-			goods_output_wood_add = 0.25 # 5
-			goods_output_services_add = 0.5 # 15
+		workforce_scaled = { # 55
+			goods_output_grain_add = 15 # 5
+			goods_output_meat_add = 25 # 15
+			goods_output_fabric_add = 35 # 15
+			goods_output_wood_add = 15 # 5
+			goods_output_services_add = 25 # 15
 		}
 
 		level_scaled = {
-			building_employment_peasants_add = 25000
+			building_employment_peasants_add = 5000
 		}
 	}
 }
 
-pm_home_workshops_no_building_subsistence_pastures = {
+pm_home_workshops_no_building_subsistence_pasture = {
 	texture = "gfx/interface/icons/production_method_icons/no_home_workshops.dds"
 	unlocking_laws = {
 		law_collectivized_agriculture
 	}
 
 	building_modifiers = {
-		unscaled = {
- # 20
-			goods_output_meat_add = 0.33 # 10
-			goods_output_fabric_add = 0.5 # 10
+		workforce_scaled = { # 20
+			goods_output_meat_add = 20 # 10
+			goods_output_fabric_add = 25 # 10
 		}
 	}
 }
 
-pm_home_workshops_building_subsistence_pastures = {
+pm_home_workshops_building_subsistence_pasture = {
 	texture = "gfx/interface/icons/production_method_icons/home_workshops.dds"
 	disallowing_laws = {
 		law_collectivized_agriculture
 	}
 
 	building_modifiers = {
-		workforce_scaled = {
- # 22.5
-			goods_output_clothes_add = 0.25 # 0.75
-			goods_output_furniture_add = 0.25 # 0.75
-			goods_output_liquor_add = 0.25 # 0.75
+		workforce_scaled = { # 22.5
+			goods_output_clothes_add = 15 # 0.75
+			goods_output_furniture_add = 15 # 0.75
+			goods_output_liquor_add = 15 # 0.75
 		}
 	}
 }
 
-pm_serfdom_building_subsistence_pastures = {
+pm_serfdom_building_subsistence_pasture = {
 	texture = "gfx/interface/icons/production_method_icons/serfdom.dds"
 	unlocking_laws = {
 		law_serfdom
 	}
-
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_meat_add = 0.33 # 10
+			goods_output_meat_add = 20 # 10
 		}
 
 		unscaled = {
@@ -233,65 +272,62 @@ pm_serfdom_building_subsistence_pastures = {
 	}
 }
 
-default_building_subsistence_fishing_villages = {
+default_building_subsistence_fishing_village = {
 	texture = "gfx/interface/icons/production_method_icons/subsistence_farming.dds"
+
 	building_modifiers = {
-		workforce_scaled = {
- # 55
-			goods_output_grain_add = 0.5 # 10
-			goods_output_fish_add = 1.0 # 20
-			goods_output_fabric_add = 0.25 # 5
-			goods_output_wood_add = 0.25 # 5
-			goods_output_services_add = 0.5 # 15
+		workforce_scaled = { # 55
+			goods_output_grain_add = 25 # 10
+			goods_output_fish_add = 50 # 20
+			goods_output_fabric_add = 20 # 5
+			goods_output_wood_add = 20 # 5
+			goods_output_services_add = 25 # 15
 		}
 
 		level_scaled = {
-			building_employment_peasants_add = 25000
+			building_employment_peasants_add = 5000
 		}
 	}
 }
 
-pm_home_workshops_no_building_subsistence_fishing_villages = {
+pm_home_workshops_no_building_subsistence_fishing_village = {
 	texture = "gfx/interface/icons/production_method_icons/no_home_workshops.dds"
 	unlocking_laws = {
 		law_collectivized_agriculture
 	}
 
-	building_modifiers = {
- # 20
-		unscaled = {
-			goods_output_fish_add = 0.5 # 10
-			goods_output_fabric_add = 0.25 # 5
-			goods_output_wood_add = 0.25 # 5
+	building_modifiers = { # 20
+		workforce_scaled = {
+			goods_output_fish_add = 50 # 10
+			goods_output_fabric_add = 25 # 5
+			goods_output_wood_add = 25 # 5
 		}
 	}
 }
 
-pm_home_workshops_building_subsistence_fishing_villages = {
+pm_home_workshops_building_subsistence_fishing_village = {
 	texture = "gfx/interface/icons/production_method_icons/home_workshops.dds"
 	disallowing_laws = {
 		law_collectivized_agriculture
 	}
 
 	building_modifiers = {
-		workforce_scaled = {
- # 22.5
-			goods_output_clothes_add = 0.25 # 7.5
-			goods_output_furniture_add = 0.25 # 7.5
-			goods_output_liquor_add = 0.25 # 7.5
+		workforce_scaled = { # 22.5
+			goods_output_clothes_add = 25 # 7.5
+			goods_output_furniture_add = 25 # 7.5
+			goods_output_liquor_add = 25 # 7.5
 		}
 	}
 }
 
-pm_serfdom_building_subsistence_fishing_villages = {
+pm_serfdom_building_subsistence_fishing_village = {
 	texture = "gfx/interface/icons/production_method_icons/serfdom.dds"
 	unlocking_laws = {
 		law_serfdom
 	}
-
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_fish_add = 0.5 # 10
+			goods_output_fish_add = 50 # 10
 		}
 
 		unscaled = {
@@ -300,64 +336,61 @@ pm_serfdom_building_subsistence_fishing_villages = {
 	}
 }
 
-default_building_subsistence_rice_paddies = {
+default_building_subsistence_rice_farm = {
 	texture = "gfx/interface/icons/production_method_icons/subsistence_farming.dds"
+
 	building_modifiers = {
-		workforce_scaled = {
- # 100
-			goods_output_grain_add = 2 # 40
-			goods_output_fabric_add = 0.75 # 15
-			goods_output_wood_add = 0.75 # 15
-			goods_output_services_add = 1 # 30
+		workforce_scaled = { # 100
+			goods_output_grain_add = 100 # 40
+			goods_output_fabric_add = 50 # 15
+			goods_output_wood_add = 50 # 15
+			goods_output_services_add = 75 # 30
 		}
 
 		level_scaled = {
-			building_employment_peasants_add = 50000
+			building_employment_peasants_add = 10000
 		}
 	}
 }
 
-pm_home_workshops_no_building_subsistence_rice_paddies = {
+pm_home_workshops_no_building_subsistence_rice_farm = {
 	texture = "gfx/interface/icons/production_method_icons/no_home_workshops.dds"
 	unlocking_laws = {
 		law_collectivized_agriculture
 	}
 
 	building_modifiers = {
-		unscaled = {
- # 40
-			goods_output_grain_add = 1 # 20
-			goods_output_fabric_add = 0.5 # 10
-			goods_output_wood_add = 0.5 # 10
+		workforce_scaled = { # 40
+			goods_output_grain_add = 50 # 20
+			goods_output_fabric_add = 25 # 10
+			goods_output_wood_add = 25 # 10
 		}
 	}
 }
 
-pm_home_workshops_building_subsistence_rice_paddies = {
+pm_home_workshops_building_subsistence_rice_farm = {
 	texture = "gfx/interface/icons/production_method_icons/home_workshops.dds"
 	disallowing_laws = {
 		law_collectivized_agriculture
 	}
 
 	building_modifiers = {
-		workforce_scaled = {
- # 45
-			goods_output_clothes_add = 0.5 # 15
-			goods_output_furniture_add = 0.5 # 15
-			goods_output_liquor_add = 0.5 # 15
+		workforce_scaled = { # 45
+			goods_output_clothes_add = 25 # 15
+			goods_output_furniture_add = 25 # 15
+			goods_output_liquor_add = 25 # 15
 		}
 	}
 }
 
-pm_serfdom_building_subsistence_rice_paddies = {
+pm_serfdom_building_subsistence_rice_farm = {
 	texture = "gfx/interface/icons/production_method_icons/serfdom.dds"
 	unlocking_laws = {
 		law_serfdom
 	}
-
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_grain_add = 1 # 20
+			goods_output_grain_add = 10 # 20
 		}
 
 		unscaled = {

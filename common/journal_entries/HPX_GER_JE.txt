@@ -1,80 +1,80 @@
-﻿# German Unification
-
-je_hpx_germany = {
-	icon = "gfx/interface/icons/timed_modifier_icons/GER.dds"
-
-	group = je_group_internal_affairs
-
-	is_shown_when_inactive = {
-		OR = {
-			c:WGE ?= root
-			c:EGE ?= root
-		}
-		NOT = {exists = c:WSL}
-	}
-	
-	possible = {
-		NOT = {exists = c:WSL}
-	}
-
-	should_be_pinned_by_default = yes
-
-	weight = 200
-
-	status_desc = {
-		desc = germany_is_divided
-	}
-	invalid = {
-		exists = c:SRB
-	}
-	complete = {
-		OR = {
-			OR = {
-				NOT = {exists = c:WGE custom_tooltip = Western_Germany_Doesnt_Exist}
-				
-				NOT = {exists = c:EGE custom_tooltip = Eastern_Germany_Doesnt_Exist}
-
-			}
-			AND = {
-			 c:WGE ?= {has_law = law_type:law_council_republic}
-			 c:EGE ?= {has_law = law_type:law_council_republic}
-			}
-			AND = {
-			 c:WGE ?= {NOT = {has_law = law_type:law_council_republic}}
-			 c:EGE ?= {NOT = {has_law = law_type:law_council_republic}}
-			}
-		}
-		
-	}
-
-	on_complete = {
-		c:GBR.power_bloc = {
-			save_scope_as = edo
-		}
-		c:RUS.power_bloc = {
-			save_scope_as = warsaw
-		}
-		if = {
-			limit = { root ?= c:WGE}
-			change_tag = GER
-			set_capital = STATE_BRANDENBURG
-			annex ?= c:EGE
-		}
-		else_if = {
-			limit = { root ?= c:EGE}
-			change_tag = GER
-			set_capital = STATE_BRANDENBURG
-			annex ?= c:WGE
-		}
-		if = {
-			limit = { c:GER ?= {has_law = law_type:law_republic}  }
-			root = {join_power_bloc = scope:edo}
-		} else_if =  {
-			limit = { c:GER ?= {has_law = law_type:law_council_republic}  }
-			root = {join_power_bloc = scope:warsaw}
-		}
-		add_primary_culture = cu:north_german
-		add_primary_culture = cu:south_german
-		remove_primary_culture = cu:sorb
-	}
-}
+﻿# # German Unification
+#
+# je_hpx_germany = {
+# 	icon = "gfx/interface/icons/timed_modifier_icons/GER.dds"
+#
+# 	group = je_group_internal_affairs
+#
+# 	is_shown_when_inactive = {
+# 		OR = {
+# 			c:WGE ?= root
+# 			c:EGE ?= root
+# 		}
+# 		NOT = {exists = c:WSL}
+# 	}
+#
+# 	possible = {
+# 		NOT = {exists = c:WSL}
+# 	}
+#
+# 	should_be_pinned_by_default = yes
+#
+# 	weight = 200
+#
+# 	status_desc = {
+# 		desc = germany_is_divided
+# 	}
+# 	invalid = {
+# 		exists = c:SRB
+# 	}
+# 	complete = {
+# 		OR = {
+# 			OR = {
+# 				NOT = {exists = c:WGE custom_tooltip = Western_Germany_Doesnt_Exist}
+#
+# 				NOT = {exists = c:EGE custom_tooltip = Eastern_Germany_Doesnt_Exist}
+#
+# 			}
+# 			AND = {
+# 			 c:WGE ?= {has_law = law_type:law_council_republic}
+# 			 c:EGE ?= {has_law = law_type:law_council_republic}
+# 			}
+# 			AND = {
+# 			 c:WGE ?= {NOT = {has_law = law_type:law_council_republic}}
+# 			 c:EGE ?= {NOT = {has_law = law_type:law_council_republic}}
+# 			}
+# 		}
+#
+# 	}
+#
+# 	on_complete = {
+# 		c:GBR.power_bloc = {
+# 			save_scope_as = edo
+# 		}
+# 		c:RUS.power_bloc = {
+# 			save_scope_as = warsaw
+# 		}
+# 		if = {
+# 			limit = { root ?= c:WGE}
+# 			change_tag = GER
+# 			set_capital = STATE_BRANDENBURG
+# 			annex ?= c:EGE
+# 		}
+# 		else_if = {
+# 			limit = { root ?= c:EGE}
+# 			change_tag = GER
+# 			set_capital = STATE_BRANDENBURG
+# 			annex ?= c:WGE
+# 		}
+# 		if = {
+# 			limit = { c:GER ?= {has_law = law_type:law_republic}  }
+# 			root = {join_power_bloc = scope:edo}
+# 		} else_if =  {
+# 			limit = { c:GER ?= {has_law = law_type:law_council_republic}  }
+# 			root = {join_power_bloc = scope:warsaw}
+# 		}
+# 		add_primary_culture = cu:north_german
+# 		add_primary_culture = cu:south_german
+# 		remove_primary_culture = cu:sorb
+# 	}
+# }

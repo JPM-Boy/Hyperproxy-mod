@@ -947,13 +947,13 @@ generic_laws.9 = {
 			}
 			random_scope_pop = {
 				limit = { 
-					any_scope_pop = { pop_acceptance >= acceptance_status_4 }
+					pop_acceptance >= acceptance_status_4
 				}
 				save_scope_as = primary_culture_pop_scope
 			}
 			random_scope_pop = {
 				limit = {
-					any_scope_pop = { pop_acceptance < acceptance_status_4 }
+					pop_acceptance < acceptance_status_4
 				}
 				save_scope_as = non_accepted_culture_pop_scope
 				culture = {

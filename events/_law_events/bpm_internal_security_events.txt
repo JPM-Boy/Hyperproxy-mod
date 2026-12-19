@@ -810,9 +810,10 @@ internal_security_events.6 = {
 					}
 				}
 				bpm_ig_increase_law_enactment_approval_small = yes
-				add_enactment_modifier = { 
+				add_modifier = { 
 					name = blamed_police_modifier
 					multiplier = -0.5
+					days = normal_modifier_time
 				}
 			}
 		}
@@ -878,9 +879,10 @@ internal_security_events.6 = {
 				}
 			}
 			bpm_ig_decrease_law_enactment_approval_small = yes
-			add_enactment_modifier = { 
+			add_modifier = { 
 				name = violent_suppression_ig_modifier
 				multiplier = -0.5
+				days = normal_modifier_time
 			}
 		}
 	}

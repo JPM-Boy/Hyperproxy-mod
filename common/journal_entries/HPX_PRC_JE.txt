@@ -1,12 +1,20 @@
-﻿je_hpx_prc_cultural_revolution = {
+﻿## REWORKED
+je_hpx_prc_cultural_revolution = {
 	icon = "gfx/interface/icons/timed_modifier_icons/PRC.dds"
 	group = je_group_internal_affairs
-	should_be_pinned_by_default = yes
 
 	is_shown_when_inactive = { c:CHI ?= this }
-	possible = { always = yes }
 
-	scripted_button = maoist_purge
+    scripted_button = maoist_purge
+
+    possible = { always = yes }
+
+    immediate = {
+        calculate_china_characters = yes
+        c:CHI.ruler ?= {
+            save_scope_as = mao_zedong
+        }
+    }
 
 	on_monthly_pulse = {
 		effect = {
@@ -18,79 +26,124 @@
 		}
 	}
 
-	immediate = {
-		calculate_china_characters = yes
-		c:CHI.ruler ?= {
-			save_scope_as = mao_zedong
-		}
-	}
 
 	modifiers_while_active = {
 		cultural_revolution
 	}
 
-	complete = {
-		custom_tooltip = {
-			text = "MAO_DEATH"
-			scope:mao_zedong = { is_character_alive = no }
-		}
-	}
+	## JIANG QING
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
 
-	on_complete = {
-		if = { ## MAOISTS ##
-			limit = {
-				AND = {
-					root.var:maoists > root.var:reformists
-					root.var:maoists > root.var:liberals
-				}
+        trigger = {
+            custom_tooltip = {
+                text = "MAO_DEATH"
+                scope:mao_zedong = { is_character_alive = no }
+            }
+			root.var:maoists > root.var:reformists
+			root.var:maoists > root.var:liberals
+			has_variable = lin_biao_incident
+        }
+		effect = {
+			create_character = {
+				template = jiang_qing
 			}
-			if = { ## GANG OF FOUR ##
-				limit = { has_variable = lin_biao_incident }
-				create_character = {
-					template = jiang_qing
-				}
-				set_variable = jiang_qing
-			} else = { ## LIN BIAO ##
-				create_character = {
-					template = lin_biao
-				}
-			}
+			set_variable = jiang_qing
 		}
-		else_if = {
-			limit = {
-				AND = {
-					root.var:reformists > root.var:maoists
-					root.var:reformists > root.var:liberals
-				}
+    }
+	
+	## LIN BIAO
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+
+        trigger = {
+            custom_tooltip = {
+                text = "MAO_DEATH"
+                scope:mao_zedong = { is_character_alive = no }
+            }
+			root.var:maoists > root.var:reformists
+			root.var:maoists > root.var:liberals
+        }
+		effect = {
+			create_character = {
+				template = lin_biao
 			}
-			if = { ## HUA GUOFENG ##
-				limit = { has_variable = lin_biao_incident }
-				create_character = {
-					template = hua_guofeng
-				}
-			} else = { ## XU XIANGQIAN ##
-				create_character = {
-					template = xu_xiangqian
-				}
-			}
+			add_journal_entry = { type = je_hpx_prc_transitional_chairman }
+			trigger_event = hpx_china.4
 		}
-		else = {
-			create_character = { ## ZHOU ENLAI ##
+    }
+
+	## HUA GUOFENG
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+
+        trigger = {
+            custom_tooltip = {
+                text = "MAO_DEATH"
+                scope:mao_zedong = { is_character_alive = no }
+            }
+			root.var:maoists > root.var:reformists
+			root.var:maoists > root.var:liberals
+			has_variable = lin_biao_incident
+        }
+		effect = {
+			create_character = {
+				template = hua_guofeng
+			}
+			add_journal_entry = { type = je_hpx_prc_transitional_chairman }
+			trigger_event = hpx_china.4
+		}
+    }
+
+	## XU XIANGQIAN
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+
+        trigger = {
+            custom_tooltip = {
+                text = "MAO_DEATH"
+                scope:mao_zedong = { is_character_alive = no }
+            }
+			root.var:reformists > root.var:maoists
+			root.var:reformists > root.var:liberals
+        }
+		effect = {
+			create_character = {
+				template = xu_xiangqian
+			}
+			add_journal_entry = { type = je_hpx_prc_transitional_chairman }
+			trigger_event = hpx_china.4
+		}
+    }
+
+	## ZHOU ENLAI
+	outcome = {
+		header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+
+        trigger = {
+            custom_tooltip = {
+                text = "MAO_DEATH"
+                scope:mao_zedong = { is_character_alive = no }
+            }
+        }
+		effect = {
+			create_character = {
 				template = zhou_enlai
 			}
-		}
-		if = {
-			limit = { NOT = {has_variable = jiang_qing} }
 			add_journal_entry = { type = je_hpx_prc_transitional_chairman }
 			trigger_event = hpx_china.4
 		}
 	}
 }
-
+## REWORKED
 je_hpx_prc_transitional_chairman = {
 	icon = "gfx/interface/icons/timed_modifier_icons/PRC.dds"
 	group = je_group_internal_affairs
-	should_be_pinned_by_default = yes
 	weight = 1000
 	timeout = 730
 	scripted_button = challenge_chairman
@@ -106,37 +159,52 @@ je_hpx_prc_transitional_chairman = {
 	scripted_progress_bar = china_civil
 	scripted_progress_bar = china_militar
 
-	complete = {
-		has_variable = challenged_leadership
-	}
-
 	modifiers_while_active = { transitional_china }
 
-	on_complete = {
-		if = {
-			limit = { ruler = { has_template = lin_biao} }
-			create_character = { template = li_xiannian }
-		} else_if = {
-			limit = { ruler = {has_template = hua_guofeng} }
-			create_character = { template = deng_xiaoping }
-		}
-	}
+	## CHALLENGE
+	outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
 
-	fail = {
-		custom_tooltip = {
-			text = SOLIDIFIED_CHAIRMAN
-			has_variable = solidified_chairman
+        trigger = {
+            has_variable = challenged_leadership
+        }
+		effect = {
+			if = {
+				limit = { ruler = { has_template = lin_biao} }
+				create_character = { template = li_xiannian }
+			} else_if = {
+				limit = { ruler = {has_template = hua_guofeng} }
+				create_character = { template = deng_xiaoping }
+			}
 		}
-	}
+    }
 
-	on_timeout = {
-		if = {
-				## PARTY ##
+	## SOLIDIFY TRANSITIONAL GOV
+	outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+
+        trigger = {
+			custom_tooltip = {
+				text = SOLIDIFIED_CHAIRMAN
+				has_variable = solidified_chairman
+			}
+		}
+    }
+
+	## Other Outcomes
+	outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+		flags = {
+			timeout
+		}
+		effect = {
+			if = {
 				limit = {
-					AND = {
-						root.var:party > root.var:civil
-						root.var:party > root.var:militar
-					}
+					root.var:party > root.var:civil
+					root.var:party > root.var:militar
 				}
 				if = { ## Deng Liqun ##
 					limit = { ruler = { has_template = lin_biao} }
@@ -144,26 +212,23 @@ je_hpx_prc_transitional_chairman = {
 						template = deng_liqun
 					}
 				}
-				if = { ## PENG ZHEN ##
+				else_if = { ## PENG ZHEN ##
 					limit = { ruler = { has_template = xu_xiangqian} }
 					create_character = {
 						template = peng_zhen
 					}
 				}
-				if = { ## BO YIBO ##
+				else_if = { ## BO YIBO ##
 					limit = { ruler = { has_template = zhou_enlai} }
 					create_character = {
 						template = bo_yibo
 					}
 				}
 			}
-		else_if = {
-				## CIVIL ##
+			else_if = {
 				limit = {
-					AND = {
-						root.var:civil > root.var:party
-						root.var:civil > root.var:militar
-					}
+					root.var:civil > root.var:party
+					root.var:civil > root.var:militar
 				}
 				if = { ## DENG XIAOPING ##
 					limit = { ruler = { has_template = xu_xiangqian} }
@@ -172,13 +237,10 @@ je_hpx_prc_transitional_chairman = {
 					}
 				}
 			}
-		else_if = {
-				## MILITAR ##
+			else_if = {
 				limit = {
-					AND = {
-						root.var:militar > root.var:party
-						root.var:militar > root.var:civil
-					}
+					root.var:militar > root.var:party
+					root.var:militar > root.var:civil
 				}
 				if = { ## Chen Xilian ##
 					limit = { ruler = { has_template = lin_biao} }
@@ -186,16 +248,17 @@ je_hpx_prc_transitional_chairman = {
 						template = chen_xilian
 					}
 				}
-				if = { ## Su Zhenhua ##
+				else_if = { ## Su Zhenhua ##
 					limit = { ruler = { has_template = xu_xiangqian} }
 					create_character = {
 						template = su_zhenhua
 					}
 				}
 			}
-	}
+		}
+    }
 }
-
+## REWORKED
 je_hpx_internal_revolution = {
 	icon = "gfx/interface/icons/timed_modifier_icons/PRC.dds"
 	group = je_group_internal_affairs
@@ -204,6 +267,7 @@ je_hpx_internal_revolution = {
 
 	immediate = {
 		set_variable = { name = internal_revolution value = 0 }
+		set_variable = { name = chairman value = owner.ruler}
 		calculate_china_characters = yes
 	}
 
@@ -214,42 +278,47 @@ je_hpx_internal_revolution = {
 		}
 	}
 
-	fail = {
-		custom_tooltip = {
-			text = TIANANMEN_TANKS
-			has_variable = tiananmen_tanks
-		}
-
-	}
-
-	complete = {
-		custom_tooltip = {
-			text = WAR_WITH_ROC
-			var:internal_revolution >= 100
-		}
-	}
-
-	on_complete = {
-		custom_tooltip = {
-			text = WAR_WITH_CHINA
-			c:TPG = {
-				create_diplomatic_play = {
-					type = dp_return_state
-					target_state = s:STATE_GUANGDONG.region_state:CHI
-					target_country = c:CHI
-					war = yes
-					add_war_goal = {holder = c:TPG type = return_state target_state = s:STATE_JIANGXI.region_state:CHI }
-					add_war_goal = {holder = c:TPG type = return_state target_state = s:STATE_GUANGXI.region_state:CHI }
-					add_war_goal = {holder = c:CHI type = return_state target_state = s:STATE_SOUTHERN_ANHUI.region_state:TPG }
-					add_war_goal = {holder = c:CHI type = return_state target_state = s:STATE_NANJING.region_state:TPG }
-					add_war_goal = {holder = c:CHI type = return_state target_state = s:STATE_SHAOZHOU.region_state:TPG }
-				}
+	outcome = {
+		header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+		trigger = {
+			custom_tooltip = {
+				text = TIANANMEN_TANKS
+				has_variable = tiananmen_tanks
 			}
 		}
+	}
+	outcome = {
+		header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+		trigger = {
+			custom_tooltip = {
+				text = WAR_WITH_ROC
+				var:internal_revolution >= 100
+			}
+		}
+		effect = {
+			custom_tooltip = {
+				text = WAR_WITH_CHINA
+				c:TPG = {
+					create_diplomatic_play = {
+						type = dp_return_state
+						target_state = s:STATE_GUANGDONG.region_state:CHI
+						target_country = c:CHI
+						war = yes
+						add_war_goal = {holder = c:TPG type = return_state target_state = s:STATE_JIANGXI.region_state:CHI }
+						add_war_goal = {holder = c:TPG type = return_state target_state = s:STATE_GUANGXI.region_state:CHI }
+						add_war_goal = {holder = c:CHI type = return_state target_state = s:STATE_SOUTHERN_ANHUI.region_state:TPG }
+						add_war_goal = {holder = c:CHI type = return_state target_state = s:STATE_NANJING.region_state:TPG }
+						add_war_goal = {holder = c:CHI type = return_state target_state = s:STATE_SHAOZHOU.region_state:TPG }
+					}
+				}
+			}
 
-		add_modifier = {
-			name = unprepared_army
-			years = 5
+			add_modifier = {
+				name = unprepared_army
+				years = 5
+			}
 		}
 	}
 

@@ -7,7 +7,7 @@ progressive_party = {
 	name = { desc = progressive_party}
 	
 	icon = {
-		default = "/gfx/interface/icons/political_parties/social_democrats.dds"
+		default = "/gfx/interface/icons/political_parties/socialist.dds"
 	}
 	unlocking_technologies = {
 	}

@@ -35,7 +35,7 @@ hpx_china.1 = { # Occupation of Rome
 				OR = {
 					AND = {
 						has_ideology = ideology:ideology_maoism
-						is_ruler = no
+						is_ruler_of_own_country = no
 					}
 					has_ideology = ideology:ideology_ultramaoism
 				}
@@ -127,6 +127,10 @@ hpx_china.4 = {
 	flavor = hpx_china.4.f
 	duration = 2
 
+	trigger = {
+		has_journal_entry = je_hpx_prc_transitional_chairman
+	}
+
 	option = {
 		name = hpx_china.5.t
 		change_variable = { name = party add = -20 }
@@ -157,6 +161,10 @@ hpx_china.5 = {
 	flavor = hpx_china.5.f
 	duration = 2
 
+	trigger = {
+		has_journal_entry = je_hpx_prc_transitional_chairman
+	}
+
 	option = {
 		name = hpx_china.7.t
 		change_variable = { name = civil add = 20 }
@@ -184,6 +192,10 @@ hpx_china.6 = {
 	desc = hpx_china.6.d
 	flavor = hpx_china.6.f
 	duration = 2
+
+	trigger = {
+		has_journal_entry = je_hpx_prc_transitional_chairman
+	}
 
 	option = {
 		name = hpx_china.8.t
@@ -215,6 +227,10 @@ hpx_china.7 = {
 	desc = hpx_china.7.d
 	flavor = hpx_china.7.f
 	duration = 2
+
+	trigger = {
+		has_journal_entry = je_hpx_prc_transitional_chairman
+	}
 
 	option = {
 		name = hpx_china.10.t
@@ -248,6 +264,10 @@ hpx_china.8 = {
 	flavor = hpx_china.8.f
 	duration = 2
 
+	trigger = {
+		has_journal_entry = je_hpx_prc_transitional_chairman
+	}
+
 	option = {
 		name = hpx_china.11.t
 		change_variable = { name = party add = 30 }
@@ -272,6 +292,10 @@ hpx_china.9 = {
 	desc = hpx_china.9.d
 	flavor = hpx_china.9.f
 	duration = 2
+
+	trigger = {
+		has_journal_entry = je_hpx_prc_transitional_chairman
+	}
 
 	option = {
 		name = hpx_china.11.t
@@ -305,6 +329,10 @@ hpx_china.10 = {
 	flavor = hpx_china.10.f
 	duration = 2
 
+	trigger = {
+		has_journal_entry = je_hpx_prc_transitional_chairman
+	}
+
 	option = {
 		name = hpx_china.end
 	}
@@ -322,6 +350,10 @@ hpx_china.11 = {
 	flavor = hpx_china.11.f
 	duration = 2
 
+	trigger = {
+		has_journal_entry = je_hpx_prc_transitional_chairman
+	}
+
 	option = {
 		name = hpx_china.end
 	}
@@ -338,6 +370,10 @@ hpx_china.12 = {
 	desc = hpx_china.12.d
 	flavor = hpx_china.12.f
 	duration = 2
+
+	trigger = {
+		has_journal_entry = je_hpx_prc_transitional_chairman
+	}
 
 	option = {
 		name = hpx_china.end
@@ -359,7 +395,7 @@ hpx_china.13 = {
 		name = hpx_china.13.a
 		every_scope_character = {
 			limit = {
-				is_ruler = no
+				is_ruler_of_own_country = no
 				OR = {
 					has_ideology = ideology:ideology_maoism_liberal
 					has_ideology = ideology:ideology_democratic_marxism

@@ -2,7 +2,6 @@
     on_actions = {
         hpx_update_movements_oa
         hpx_update_splits_oa
-        hpx_update_factions_oa
     }
 }
 
@@ -137,147 +136,158 @@ hpx_update_splits_oa = {
                 limit = {
                     has_variable = hpx_neoliberal_movement
                     OR = {
-                        ig:ig_reactionary = {
-                            has_variable = hpx_movement_neoliberal_pressure
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_neoliberal
+                            OR = {
+                                "movement_pressure(ig:ig_cons)" > 0.2
+                                "movement_pressure(ig:ig_reactionary)" > 0.2
+                            }
                         }
-                        ig:ig_cons = {
-                            has_variable = hpx_movement_neoliberal_pressure
-                        }
-                    }
-
-                    OR = {
-                        ig:ig_cons.var:hpx_movement_neoliberal_pressure > 0.2
-                        ig:ig_reactionary.var:hpx_movement_neoliberal_pressure > 0.2
-                        AND = {
-                            var:hpx_neoliberal_movement.political_movement_radicalism > 0.3
-                            var:hpx_neoliberal_movement.political_movement_support > 0.3
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_neoliberal
+                            political_movement_radicalism > 0.3
+                            political_movement_support > 0.3
                         }
                     }
                     NOT = {
-                        hpx_has_movement_interaction = { int = hpx_neoliberal_mov }
+                        hpx_interest_group_is_activated_neoliberal = yes
+                        hpx_interest_group_is_activated_neocon = yes
                     }
                 }
-                hpx_do_hpx_neoliberal_split = yes
+                hpx_do_neoliberal_split = yes
+                hpx_do_neocon_split = yes
             }
             # Environmental Movement
             if = {
                 limit = {
                     has_variable = hpx_environmental_movement
-                    ig:ig_rural_folk = {
-                        has_variable = hpx_movement_environmental_pressure
-                    }
                     OR = {
-                        ig:ig_rural_folk.var:hpx_movement_environmental_pressure > 0.2
-                        AND = {
-                            var:hpx_environmental_movement.political_movement_radicalism > 0.3
-                            var:hpx_environmental_movement.political_movement_support > 0.3
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_environmental
+                            "movement_pressure(ig:ig_rural_folk)" > 0.2
+                        }
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_environmental
+                            political_movement_radicalism > 0.3
+                            political_movement_support > 0.3
                         }
                     }
                     NOT = {
-                        hpx_has_movement_interaction = { int = hpx_environmental_mov }
+                        hpx_interest_group_is_activated_ecologist = yes
                     }
                 }
-                hpx_do_hpx_environmental_split = yes
+                hpx_do_environmental_split = yes
             }
             # Capital Movement
             if = {
                 limit = {
                     has_variable = hpx_capital_modernizer_movement
-                    ig:ig_intelligentsia = {
-                        has_variable = hpx_movement_capital_modernizer_pressure
-                    }
                     OR = {
-                        ig:ig_intelligentsia.var:hpx_movement_capital_modernizer_pressure > 0.2
-                        AND = {
-                            var:hpx_capital_modernizer_movement.political_movement_radicalism > 0.3
-                            var:hpx_capital_modernizer_movement.political_movement_support > 0.3
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_capital_modernizer
+                            "movement_pressure(ig:ig_intelligentsia)" > 0.2
+                        }
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_capital_modernizer
+                            political_movement_radicalism > 0.3
+                            political_movement_support > 0.3
                         }
                     }
                     NOT = {
-                        hpx_has_movement_interaction = { int = hpx_capital_modernizer }
+                        hpx_interest_group_is_activated_trade_unions = yes
+                        hpx_interest_group_is_activated_industrialists = yes
                     }
                 }
-                hpx_do_hpx_capital_split = yes
+                hpx_do_unions_split = yes
+                hpx_do_industrial_split = yes
             }
             # Security Movement
             if = {
                 limit = {
                     has_variable = hpx_military_modernizer_movement
-                    ig:ig_armed_forces = {
-                        has_variable = hpx_movement_military_modernizer_pressure
-                    }
                     OR = {
-                        ig:ig_armed_forces.var:hpx_movement_military_modernizer_pressure > 0.2
-                        AND = {
-                            var:hpx_military_modernizer_movement.political_movement_radicalism > 0.3
-                            var:hpx_military_modernizer_movement.political_movement_support > 0.3
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_military_modernizer
+                            "movement_pressure(ig:ig_armed_forces)" > 0.2
+                        }
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_military_modernizer
+                            political_movement_radicalism > 0.3
+                            political_movement_support > 0.3
                         }
                     }
                     NOT = {
-                        hpx_has_movement_interaction = { int = hpx_militar_modernizer }
+                        hpx_interest_group_is_activated_security = yes
                     }
                 }
-                hpx_do_hpx_military_split = yes
+                hpx_do_security_split = yes
             }
             # Counterculture Movement
             if = {
                 limit = {
                     has_variable = hpx_counterculture_movement
-                    ig:ig_socdem = {
-                        has_variable = hpx_movement_counterculture_pressure
-                    }
                     OR = {
-                        ig:ig_socdem.var:hpx_movement_counterculture_pressure > 0.2
-                        AND = {
-                            var:hpx_counterculture_movement.political_movement_radicalism > 0.3
-                            var:hpx_counterculture_movement.political_movement_support > 0.3
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_counterculture
+                            "movement_pressure(ig:ig_socdem)" > 0.2
+                        }
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_counterculture
+                            political_movement_radicalism > 0.3
+                            political_movement_support > 0.3
                         }
                     }
                     NOT = {
-                        hpx_has_movement_interaction = { int = hpx_counterculture_split }
+                        hpx_interest_group_is_activated_anarchist = yes
+                        hpx_interest_group_is_activated_new_leftism = yes
                     }
                 }
-                hpx_do_hpx_counterculture_split = yes
+                hpx_do_anarchist_split = yes
+                hpx_do_new_left_split = yes
             }
             # Communist Split
             if = {
                 limit = {
                     has_variable = hpx_communist_movement
-                    ig:ig_orthodox_communist = {
-                        has_variable = hpx_movement_communist_pressure
-                    }
                     OR = {
-                        ig:ig_orthodox_communist.var:hpx_movement_communist_pressure > 0.2
-                        AND = {
-                            var:hpx_communist_movement.political_movement_radicalism > 0.3
-                            var:hpx_communist_movement.political_movement_support > 0.3
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_communist
+                            "movement_pressure(ig:ig_orthodox_communist)" > 0.2
+                        }
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_communist
+                            political_movement_radicalism > 0.3
+                            political_movement_support > 0.3
                         }
                     }
                     NOT = {
-                        hpx_has_movement_interaction = { int = hpx_communist_split }
+                        hpx_interest_group_is_activated_reformist_communist = yes
                     }
                 }
-                hpx_do_hpx_communist_split = yes
+                hpx_do_revisionist_split = yes
             }
             # Liberal Split
             if = {
-                limit = { 
+                limit = {
                     has_variable = hpx_liberal_movement
-                    ig:ig_classical_liberal = {
-                        has_variable = hpx_movement_liberal_pressure
-                    }
-                    OR = { 
-                        ig:ig_classical_liberal.var:hpx_movement_liberal_pressure > 0.2
-                        AND = {
-                            var:hpx_liberal_movement.political_movement_radicalism > 0.3
-                            var:hpx_liberal_movement.political_movement_support > 0.3
+                    OR = {
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_liberal
+                            "movement_pressure(ig:ig_classical_liberal)" > 0.2
+                        }
+                        any_political_movement = {
+                            is_political_movement_type = hpx_movement_liberal
+                            political_movement_radicalism > 0.3
+                            political_movement_support > 0.3
                         }
                     }
                     NOT = {
-                        hpx_has_movement_interaction = { int = hpx_liberal_split }
+                        hpx_interest_group_is_activated_liberal = yes
+                        hpx_interest_group_is_activated_academia = yes
                     }
                 }
-                hpx_do_hpx_liberal_split = yes
+                hpx_do_liberal_split = yes
+                hpx_do_academia_split = yes
             }
         }
     }
@@ -290,41 +300,6 @@ hpx_do_ai_splits_oa = {
                 is_player = no
             }
             hpx_do_ai_splits = yes
-        }
-    }
-}
-
-hpx_update_factions_oa = {
-    effect = { 
-        if = {
-            limit = {
-                is_player = yes 
-                game_date > 1970.1.20
-            }
-            every_interest_group = { 
-                save_scope_as = selected_ig
-                owner = {
-                    every_political_movement = {
-                        limit = { any_influenced_interest_group = { type = scope:selected_ig.type } }
-                        scope:selected_ig = { add_to_variable_list = { name = hpx_factions target = prev } }
-                    }
-                }
-                set_variable = { 
-                    name = hpx_influenced_clout
-                    value = 0
-                }
-                set_variable = { 
-                    name = hpx_strongly_influenced_clout
-                    value = 0
-                }
-                remove_variable = hpx_largest_faction_pressure
-                remove_variable = hpx_largest_faction
-
-            }
-            set_variable = {
-                name = hpx_movement_factions_reload
-                days = 1
-            }
         }
     }
 }

@@ -1,38 +1,12 @@
 ﻿############ GOVERNMENT BUILDINGS
-building_port = {
-	building_group = bg_public_infrastructure
-	city_type = port
-	icon = "gfx/interface/icons/building_icons/building_port.dds"
-
-	has_max_level = yes
-	ignore_stateregion_max_level = yes
-	port = yes
-
-	unlocking_technologies = { globalization }
-
-	production_method_groups = {
-		pmg_base_building_port
-	}
-
-	required_construction = construction_cost_medium
-
-	terrain_manipulator = urban_port
-	
-	potential = {
-		is_coastal = yes
-	}
-
-	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
-}
-
 building_government_administration = {
 	building_group = bg_bureaucracy
 	city_type = city
 
-	levels_per_mesh = 10
+	levels_per_mesh = 50
 
 	unlocking_technologies = {
-		globalization
+		tech_bureaucracy
 	}
 
 	should_auto_expand = {
@@ -64,10 +38,10 @@ building_university = {
 
 	city_type = city
 
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 
 	unlocking_technologies = {
-		globalization
+		academia
 	}
 
 	production_method_groups = {
@@ -83,7 +57,7 @@ building_university = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 
 	ai_value = {
-		value = 1000
+		value = 2000 # Higher base value
 
 		if = { # British dictates
 			limit = {
@@ -105,6 +79,19 @@ building_university = {
 			}
 			add = 2000
 		}
+		
+		if = { # Taming the North
+			limit = {
+				owner = {
+					has_journal_entry = je_taming_the_north
+				}
+				state_region = s:STATE_HOKKAIDO
+				NOT = {
+					has_building = building_university
+				}
+			}
+			add = 500
+		}
 	}
 }
 
@@ -117,9 +104,6 @@ building_skyscraper = {
 	levels_per_mesh = 1
 
 	enable_air_connection = yes
-
-	override_centerpiece_mesh = yes
-	centerpiece_mesh_weight = 2
 
 	expandable = no
 
@@ -142,8 +126,8 @@ building_skyscraper = {
 	}
 	can_build_private = {
 		always = no
-	}	
-	
+	}
+
 	ai_value = 50000
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"

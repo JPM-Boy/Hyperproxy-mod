@@ -531,7 +531,7 @@ rightwing_party = {
 				owner = {
 					country_has_primary_culture = cu:french
 				}
-				is_interest_group_type = ig_neolib
+				is_interest_group_type = ig_neoliberal
 			}
 			add = {
 				value = 10
@@ -545,7 +545,7 @@ rightwing_party = {
 					has_law = law_type:law_monarchy
 					has_variable = bonapartist_restoration_var
 				}
-				is_interest_group_type = ig_neolib
+				is_interest_group_type = ig_neoliberal
 			}
 			add = {
 				value = 20
@@ -570,7 +570,7 @@ rightwing_party = {
 		}
 		if = {
 			limit = {
-				is_interest_group_type = ig_neolib
+				is_interest_group_type = ig_neoliberal
 				owner = {
 					any_interest_group = {
 						OR = {

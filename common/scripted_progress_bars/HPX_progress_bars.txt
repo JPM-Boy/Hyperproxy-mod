@@ -67,9 +67,10 @@ french_english_progress_bar = {
  	desc = "french_english_progress_bar_france_desc"
  	second_desc = "french_english_progress_bar_britain_desc"
 
- 	double_sided_gold = yes
+    default = yes
+    marker = yes
 
- 	start_value = 100
+    start_value = 100
  	min_value = 0
  	max_value = 200
 }
@@ -87,44 +88,44 @@ soviet_unity_bar = {
  	monthly_progress = {
  	if = {
  		limit = {
-			exists = global_var:soviet_unity_autonomy
+			exists = global_var:hpx_soviet_unity_autonomy
 		}
 		add = {
 			desc = "soviet_unity_autonomy_balance"
-			value = global_var:soviet_unity_autonomy
+			value = global_var:hpx_soviet_unity_autonomy
 		}
  	}
  	if = {
  		limit = {
-			exists = global_var:soviet_radical_var
+			exists = global_var:hpx_soviet_radical_var
 		}
 		add = {
 			desc = "soviet_unity_radical_balance"
-			value = global_var:soviet_radical_var
+			value = global_var:hpx_soviet_radical_var
 		}
  	}	
  	}
  	yearly_progress = {
  	if = {
  		limit = {
-			exists = global_var:soviet_decadence
+			exists = global_var:hpx_soviet_decadence
 		}
  		add = {
  			desc = "soviet_decadence_balance"
- 			value = global_var:soviet_decadence
+ 			value = global_var:hpx_soviet_decadence
  		}
  	}
  	if = {
  		limit = {
-			exists = global_var:communist_nations_modifier
+			exists = global_var:hpx_communist_nations_modifier
 		}
  		add = {
  			desc = "communist_balance"
- 			value = global_var:communist_nations_modifier
+ 			value = global_var:hpx_communist_nations_modifier
  		}
  	}
  	}
-}
+} #Reworked
 
 euro_bar = {
 	name = euro_bar_name

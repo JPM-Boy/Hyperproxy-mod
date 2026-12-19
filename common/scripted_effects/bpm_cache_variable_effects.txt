@@ -1,4 +1,4 @@
-bpm_cache_country_igs_radical_opposition_effect = {
+﻿bpm_cache_country_igs_radical_opposition_effect = {
 	# Set the attraction variables for each interest group
 	every_interest_group = {
 		remove_variable = bpm_ig_very_radical_opposition_var
@@ -33,7 +33,7 @@ bpm_cache_country_variables_monthly_effect = {
 	if = {
 		limit = {
 			owner = { NOT = { has_law = law_type:law_council_republic } }
-			ig:ig_fascists ?= { is_powerful = yes }
+			ig:ig_fascist ?= { is_powerful = yes }
 		}
 		set_variable = bpm_country_has_powerful_fascists_var
 	}
@@ -41,9 +41,9 @@ bpm_cache_country_variables_monthly_effect = {
 		limit = {
 			owner = { NOT = { has_law = law_type:law_council_republic } }
 			OR = {
-				ig:ig_revolutionist_socialists ?= { is_powerful = yes }
-				ig:ig_anarchists ?= { is_powerful = yes }
-				ig:ig_reformist_socialists ?= { is_powerful = yes }
+                ig:ig_orthodox_communist ?= { is_powerful = yes }
+				ig:ig_anarchist ?= { is_powerful = yes }
+				ig:ig_reformist_communist ?= { is_powerful = yes }
 			}
 		}
 		set_variable = bpm_country_has_powerful_socialists_var
@@ -62,53 +62,7 @@ bpm_cache_country_variables_monthly_effect = {
 		limit = {
 			owner = {
 				bpm_performance_significant_country = yes
-				OR = {
-					has_technology_researched = egalitarianism
-					has_global_variable = first_intl_chain_complete_var
-				}
-			}
-		}
-		# Peasant pop yandev
-		set_variable = {
-			name = bpm_peasant_population_yandev_var
-			value = 0
-		}
-		if = {
-			limit = { pop_type_percent_country = { pop_type = peasants percent > 0.6 } }
-			if = {
-				limit = { pop_type_percent_country = { pop_type = peasants percent > 0.8 } }
-				set_variable = { name = bpm_peasant_population_yandev_var value = 8 }
-			}
-			else_if = {
-				limit = { pop_type_percent_country = { pop_type = peasants percent > 0.7 } }
-				set_variable = { name = bpm_peasant_population_yandev_var value = 7 }
-			}
-			else = {
-				set_variable = { name = bpm_peasant_population_yandev_var value = 6 }
-			}
-		}
-		else_if = {
-			limit = { pop_type_percent_country = { pop_type = peasants percent > 0.3 } }
-			if = {
-				limit = { pop_type_percent_country = { pop_type = peasants percent > 0.5 } }
-				set_variable = { name = bpm_peasant_population_yandev_var value = 5 }
-			}
-			else_if = {
-				limit = { pop_type_percent_country = { pop_type = peasants percent > 0.4 } }
-				set_variable = { name = bpm_peasant_population_yandev_var value = 4 }
-			}
-			else = {
-				set_variable = { name = bpm_peasant_population_yandev_var value = 3 }
-			}
-		}
-		else = {
-			if = {
-				limit = { pop_type_percent_country = { pop_type = peasants percent > 0.2 } }
-				set_variable = { name = bpm_peasant_population_yandev_var value = 2 }
-			}
-			else_if = {
-				limit = { pop_type_percent_country = { pop_type = peasants percent > 0.1 } }
-				set_variable = { name = bpm_peasant_population_yandev_var value = 1 }
+				has_technology_researched = egalitarianism
 			}
 		}
 
@@ -148,13 +102,13 @@ bpm_cache_country_variables_monthly_effect = {
 			value = 0
 		}
 		if = {
-			limit = { pop_type_percent_country = { pop_type = laborers percent > 0.3 } }
+			limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.3 } }
 			if = {
-				limit = { pop_type_percent_country = { pop_type = laborers percent > 0.5 } }
+				limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.5 } }
 				set_variable = { name = bpm_laborer_population_yandev_var value = 5 }
 			}
 			else_if = {
-				limit = { pop_type_percent_country = { pop_type = laborers percent > 0.4 } }
+				limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.4 } }
 				set_variable = { name = bpm_laborer_population_yandev_var value = 4 }
 			}
 			else = {
@@ -163,11 +117,11 @@ bpm_cache_country_variables_monthly_effect = {
 		}
 		else = {
 			if = {
-				limit = { pop_type_percent_country = { pop_type = laborers percent > 0.2 } }
+				limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.2 } }
 				set_variable = { name = bpm_laborer_population_yandev_var value = 2 }
 			}
 			else_if = {
-				limit = { pop_type_percent_country = { pop_type = laborers percent > 0.1 } }
+				limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.1 } }
 				set_variable = { name = bpm_laborer_population_yandev_var value = 1 }
 			}
 		}
@@ -178,9 +132,9 @@ bpm_cache_country_variables_monthly_effect = {
 			value = 0
 		}
 		if = {
-			limit = { pop_type_percent_country = { pop_type = machinists percent > 0.2 } }
+			limit = { pop_type_percent_country = { target = pop_type:machinists value > 0.2 } }
 			if = {
-				limit = { pop_type_percent_country = { pop_type = machinists percent > 0.3 } }
+				limit = { pop_type_percent_country = { target = pop_type:machinists value > 0.3 } }
 				set_variable = { name = bpm_machinist_population_yandev_var value = 3 }
 			}
 			else = {
@@ -189,11 +143,11 @@ bpm_cache_country_variables_monthly_effect = {
 		}
 		else = {
 			if = {
-				limit = { pop_type_percent_country = { pop_type = machinists percent > 0.1 } }
+				limit = { pop_type_percent_country = { target = pop_type:machinists value > 0.1 } }
 				set_variable = { name = bpm_machinist_population_yandev_var value = 1 }
 			}
 			else_if = {
-				limit = { pop_type_percent_country = { pop_type = machinists percent > 0.05 } }
+				limit = { pop_type_percent_country = { target = pop_type:machinists value > 0.05 } }
 				set_variable = { name = bpm_machinist_population_yandev_var value = 0.5 }
 			}
 		}
@@ -258,6 +212,66 @@ bpm_cache_country_variables_monthly_effect = {
 			}
 		}
 	}
+
+		# Labourer and machinists loyalists for syndicalism JE change
+		set_variable = {
+            		name = bpm_laborer_loyalists_yandev_var
+            		value = 0
+	        }
+	        if = {
+			limit = { loyalist_fraction = { pop_type = laborers value > 0.4 } }
+	            	if = {
+				limit = { loyalist_fraction = { pop_type = laborers value > 0.8 } }
+	                	set_variable = { name = bpm_laborer_loyalists_yandev_var value = 8 }
+	            	}
+	           	else_if = {
+	                	limit = { loyalist_fraction = { pop_type = laborers value > 0.6 } }
+	                	set_variable = { name = bpm_laborer_loyalists_yandev_var value = 6 }
+	            	}
+	            	else = {
+	                	set_variable = { name = bpm_laborer_loyalists_yandev_var value = 4 }
+	            	}
+	        }
+	        else = {
+	            	if = {
+	                	limit = { loyalist_fraction = { pop_type = laborers value > 0.15 } }
+	                	set_variable = { name = bpm_laborer_loyalists_yandev_var value = 2 }
+	            	}
+	            	else_if = {
+	                	limit = { loyalist_fraction = { pop_type = laborers value > 0.05 } }
+	                	set_variable = { name = bpm_laborer_loyalists_yandev_var value = 1 }
+	            	}
+        	}
+
+		# 
+		set_variable = {
+            		name = bpm_machinist_loyalists_yandev_var
+            		value = 0
+	        }
+	        if = {
+			limit = { loyalist_fraction = { pop_type = machinists value > 0.4 } }
+	            	if = {
+				limit = { loyalist_fraction = { pop_type = machinists value > 0.8 } }
+	                	set_variable = { name = bpm_machinist_loyalists_yandev_var value = 8 }
+	            	}
+	           	else_if = {
+	                	limit = { loyalist_fraction = { pop_type = machinists value > 0.6 } }
+	                	set_variable = { name = bpm_machinist_loyalists_yandev_var value = 6 }
+	            	}
+	            	else = {
+	                	set_variable = { name = bpm_machinist_loyalists_yandev_var value = 4 }
+	            	}
+	        }
+	        else = {
+	            	if = {
+	                	limit = { loyalist_fraction = { pop_type = machinists value > 0.15 } }
+	                	set_variable = { name = bpm_machinist_loyalists_yandev_var value = 2 }
+	            	}
+	            	else_if = {
+	                	limit = { loyalist_fraction = { pop_type = machinists value > 0.05 } }
+	                	set_variable = { name = bpm_machinist_loyalists_yandev_var value = 1 }
+	            	}
+        	}
 }
 
 bpm_cache_country_variables_half_yearly_effect = {
@@ -272,10 +286,7 @@ bpm_cache_country_variables_half_yearly_effect = {
 		remove_variable = bpm_ig_is_socialist_var
 		if = {
 			limit = {
-				OR = {
-					bpm_ig_is_socialist = yes
-					leader = { bpm_leader_is_socialist = yes }
-				}
+				bpm_ig_is_socialist = yes
 			}
 			set_variable = bpm_ig_is_socialist_var
 		}
@@ -285,7 +296,7 @@ bpm_cache_country_variables_half_yearly_effect = {
 			value = {
 				value = 1.0
 				every_scope_character = {
-					limit = { has_role = agitator }
+					limit = { has_role_of_type = agitator }
 					multiply = bpm_ig_agitator_popularity
 				}
 				max = 1.5
@@ -357,10 +368,9 @@ bpm_cache_country_variables_half_yearly_effect = {
 			owner = {
 				OR = {
 					ig:ig_trade_unions ?= { bpm_ig_is_popular = yes }
-					ig:ig_socialists ?= { bpm_ig_is_marginal = no }
-					ig:ig_anarchists ?= { bpm_ig_is_marginal = no }
-					ig:ig_revolutionist_socialists ?= { bpm_ig_is_marginal = no }
-					ig:ig_reformist_socialists ?= { bpm_ig_is_marginal = no }
+					ig:ig_anarchist ?= { bpm_ig_is_marginal = no }
+					ig:ig_orthodox_communist ?= { bpm_ig_is_marginal = no }
+					ig:ig_reformist_communist ?= { bpm_ig_is_marginal = no }
 				}
 			}
 		}

@@ -1,22 +1,25 @@
 ﻿pm_picks_and_shovels_building_coal_mine = {
 	texture = "gfx/interface/icons/production_method_icons/picks_and_shovels.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_tools_add = 5
+
 			# output goods
-			goods_output_coal_add = 75
+			goods_output_coal_add = 25
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
 
 pm_atmospheric_engine_pump_building_coal_mine = {
 	texture = "gfx/interface/icons/production_method_icons/pumps.dds"
+
 	unlocking_technologies = {
 		atmospheric_engine
 	}
@@ -31,52 +34,25 @@ pm_atmospheric_engine_pump_building_coal_mine = {
 		workforce_scaled = {
 			# input goods
 			goods_input_tools_add = 10
+
 			# output goods
-			goods_output_coal_add = 100
+			goods_output_coal_add = 40
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17750
-			building_employment_machinists_add = 2500
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3750
+			building_employment_machinists_add = 500
+			building_employment_engineers_add = 250
 		}
 	}
 }
 
 pm_condensing_engine_pump_building_coal_mine = {
 	texture = "gfx/interface/icons/production_method_icons/condensing_engine_pump.dds"
+
 	unlocking_technologies = {
 		watertube_boiler
-	}
-
-	state_modifiers = {
-		workforce_scaled = {
-			state_pollution_generation_add = 10
-		}
-	}
-
-	building_modifiers = {
-		workforce_scaled = {
-			# input goods
-			goods_input_tools_add = 15
-			# output goods
-			goods_output_coal_add = 140
-		}
-
-		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
-		}
-	}
-}
-
-pm_diesel_pump_building_coal_mine = {
-	texture = "gfx/interface/icons/production_method_icons/diesel_pump.dds"
-	unlocking_technologies = {
-		compression_ignition
 	}
 
 	state_modifiers = {
@@ -89,16 +65,48 @@ pm_diesel_pump_building_coal_mine = {
 		workforce_scaled = {
 			# input goods
 			goods_input_tools_add = 15
-			goods_input_oil_add = 5
+
 			# output goods
-			goods_output_coal_add = 160
+			goods_output_coal_add = 60
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 11500
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 3750
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
+		}
+	}
+}
+
+pm_diesel_pump_building_coal_mine = {
+	texture = "gfx/interface/icons/production_method_icons/diesel_pump.dds"
+
+	unlocking_technologies = {
+		compression_ignition
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_tools_add = 15
+			goods_input_oil_add = 5
+
+			# output goods
+			goods_output_coal_add = 90
+		}
+
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2250
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 750
 		}
 	}
 }
@@ -109,8 +117,9 @@ pm_no_explosives = {
 
 pm_nitroglycerin_building_coal_mine = {
 	texture = "gfx/interface/icons/production_method_icons/nitroglycerin.dds"
+
 	unlocking_technologies = {
-		nitroglycerin
+	 	nitroglycerin
 	}
 
 	state_modifiers = {
@@ -123,12 +132,13 @@ pm_nitroglycerin_building_coal_mine = {
 		workforce_scaled = {
 			# input goods
 			goods_input_explosives_add = 5
+
 			# output goods
-			goods_output_coal_add = 30
+			goods_output_coal_add = 15
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 
 		unscaled = {
@@ -141,6 +151,7 @@ pm_nitroglycerin_building_coal_mine = {
 
 pm_dynamite_building_coal_mine = {
 	texture = "gfx/interface/icons/production_method_icons/dynamite.dds"
+
 	unlocking_technologies = {
 		dynamite
 	}
@@ -154,12 +165,13 @@ pm_dynamite_building_coal_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_explosives_add = 10
+
 			# output goods
-			goods_output_coal_add = 60
+			goods_output_coal_add = 25
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 	}
 }
@@ -170,6 +182,7 @@ pm_no_steam_automation = {
 
 pm_steam_donkey_building_coal_mine = {
 	texture = "gfx/interface/icons/production_method_icons/steam_donkey.dds"
+
 	unlocking_technologies = {
 		steam_donkey
 	}
@@ -186,13 +199,13 @@ pm_steam_donkey_building_coal_mine = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			# input goods					
-			goods_input_engines_add = 1
-			goods_output_coal_add = -3
-		}
+			# input goods
+				goods_input_engines_add = 1
+				goods_output_coal_add = -3
+			}
 
 		level_scaled = {
-			building_employment_laborers_add = -5000
+			building_employment_laborers_add = -1000
 		}
 	}
 }
@@ -203,23 +216,26 @@ pm_road_carts = {
 
 pm_picks_and_shovels_building_iron_mine = {
 	texture = "gfx/interface/icons/production_method_icons/picks_and_shovels.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_tools_add = 5
+
 			# output goods
-			goods_output_iron_add = 60
+			goods_output_iron_add = 20
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
 
 pm_atmospheric_engine_pump_building_iron_mine = {
 	texture = "gfx/interface/icons/production_method_icons/pumps.dds"
+
 	unlocking_technologies = {
 		atmospheric_engine
 	}
@@ -235,53 +251,25 @@ pm_atmospheric_engine_pump_building_iron_mine = {
 			# input goods
 			goods_input_tools_add = 10
 			goods_input_coal_add = 10
+
 			# output goods
-			goods_output_iron_add = 100
+			goods_output_iron_add = 40
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17750
-			building_employment_machinists_add = 2500
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3750
+			building_employment_machinists_add = 500
+			building_employment_engineers_add = 250
 		}
 	}
 }
 
 pm_condensing_engine_pump_building_iron_mine = {
 	texture = "gfx/interface/icons/production_method_icons/condensing_engine_pump.dds"
+
 	unlocking_technologies = {
 		watertube_boiler
-	}
-
-	state_modifiers = {
-		workforce_scaled = {
-			state_pollution_generation_add = 10
-		}
-	}
-
-	building_modifiers = {
-		workforce_scaled = {
-			# input goods
-			goods_input_tools_add = 15
-			goods_input_coal_add = 15
-			# output goods
-			goods_output_iron_add = 140
-		}
-
-		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
-		}
-	}
-}
-
-pm_diesel_pump_building_iron_mine = {
-	texture = "gfx/interface/icons/production_method_icons/diesel_pump.dds"
-	unlocking_technologies = {
-		compression_ignition
 	}
 
 	state_modifiers = {
@@ -294,16 +282,49 @@ pm_diesel_pump_building_iron_mine = {
 		workforce_scaled = {
 			# input goods
 			goods_input_tools_add = 15
-			goods_input_oil_add = 5
+			goods_input_coal_add = 15
+
 			# output goods
-			goods_output_iron_add = 160
+			goods_output_iron_add = 60
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 11500
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 3750
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
+		}
+	}
+}
+
+pm_diesel_pump_building_iron_mine = {
+	texture = "gfx/interface/icons/production_method_icons/diesel_pump.dds"
+
+	unlocking_technologies = {
+		compression_ignition
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_tools_add = 15
+			goods_input_oil_add = 5
+
+			# output goods
+			goods_output_iron_add = 70
+		}
+
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2250
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 750
 		}
 	}
 }
@@ -317,19 +338,20 @@ pm_nitroglycerin_building_iron_mine = {
 	}
 
 	unlocking_technologies = {
-		nitroglycerin
+	 	nitroglycerin
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_explosives_add = 5
+
 			# output goods
-			goods_output_iron_add = 25
+			goods_output_iron_add = 12
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 
 		unscaled = {
@@ -355,12 +377,13 @@ pm_dynamite_building_iron_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_explosives_add = 10
+
 			# output goods
-			goods_output_iron_add = 50
+			goods_output_iron_add = 20
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 	}
 }
@@ -383,13 +406,13 @@ pm_steam_donkey_mine = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			# input goods					
+			# input goods
 			goods_input_engines_add = 1
 			goods_input_coal_add = 4
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -5000
+			building_employment_laborers_add = -1000
 		}
 	}
 }
@@ -408,29 +431,31 @@ pm_rail_transport_mine = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			# input goods					
+			# input goods
 			goods_input_transportation_add = 5
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -5000
+			building_employment_laborers_add = -1000
 		}
 	}
 }
 
 pm_picks_and_shovels_building_lead_mine = {
 	texture = "gfx/interface/icons/production_method_icons/picks_and_shovels.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_tools_add = 5
+
 			# output goods
 			goods_output_lead_add = 20
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
@@ -452,15 +477,16 @@ pm_atmospheric_engine_pump_building_lead_mine = {
 			# input goods
 			goods_input_tools_add = 10
 			goods_input_coal_add = 10
+
 			# output goods
 			goods_output_lead_add = 40
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17750
-			building_employment_machinists_add = 2500
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3750
+			building_employment_machinists_add = 500
+			building_employment_engineers_add = 250
 		}
 	}
 }
@@ -469,7 +495,7 @@ pm_condensing_engine_pump_building_lead_mine = {
 	texture = "gfx/interface/icons/production_method_icons/condensing_engine_pump.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_pollution_generation_add = 10
+			state_pollution_generation_add = 15
 		}
 	}
 
@@ -482,15 +508,16 @@ pm_condensing_engine_pump_building_lead_mine = {
 			# input goods
 			goods_input_tools_add = 15
 			goods_input_coal_add = 15
+
 			# output goods
 			goods_output_lead_add = 60
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
@@ -499,7 +526,7 @@ pm_diesel_pump_building_lead_mine = {
 	texture = "gfx/interface/icons/production_method_icons/diesel_pump.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_pollution_generation_add = 15
+			state_pollution_generation_add = 10
 		}
 	}
 
@@ -512,15 +539,16 @@ pm_diesel_pump_building_lead_mine = {
 			# input goods
 			goods_input_tools_add = 15
 			goods_input_oil_add = 5
+
 			# output goods
 			goods_output_lead_add = 70
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 11250
-			building_employment_machinists_add = 751500
-			building_employment_engineers_add = 3750
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2250
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 750
 		}
 	}
 }
@@ -534,19 +562,20 @@ pm_nitroglycerin_building_lead_mine = {
 	}
 
 	unlocking_technologies = {
-		nitroglycerin
+	 	nitroglycerin
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_explosives_add = 5
+
 			# output goods
 			goods_output_lead_add = 12
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 
 		unscaled = {
@@ -572,29 +601,32 @@ pm_dynamite_building_lead_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_explosives_add = 10
+
 			# output goods
 			goods_output_lead_add = 20
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 	}
 }
 
 pm_picks_and_shovels_building_sulfur_mine = {
 	texture = "gfx/interface/icons/production_method_icons/picks_and_shovels.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_tools_add = 5
+
 			# output goods
 			goods_output_sulfur_add = 20
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
@@ -616,15 +648,16 @@ pm_atmospheric_engine_pump_building_sulfur_mine = {
 			# input goods
 			goods_input_tools_add = 10
 			goods_input_coal_add = 10
+
 			# output goods
 			goods_output_sulfur_add = 40
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17750
-			building_employment_machinists_add = 2500
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3750
+			building_employment_machinists_add = 500
+			building_employment_engineers_add = 250
 		}
 	}
 }
@@ -633,7 +666,7 @@ pm_condensing_engine_pump_building_sulfur_mine = {
 	texture = "gfx/interface/icons/production_method_icons/condensing_engine_pump.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_pollution_generation_add = 10
+			state_pollution_generation_add = 15
 		}
 	}
 
@@ -646,15 +679,16 @@ pm_condensing_engine_pump_building_sulfur_mine = {
 			# input goods
 			goods_input_tools_add = 15
 			goods_input_coal_add = 15
+
 			# output goods
 			goods_output_sulfur_add = 60
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
@@ -663,7 +697,7 @@ pm_diesel_pump_building_sulfur_mine = {
 	texture = "gfx/interface/icons/production_method_icons/diesel_pump.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_pollution_generation_add = 15
+			state_pollution_generation_add = 10
 		}
 	}
 
@@ -676,15 +710,16 @@ pm_diesel_pump_building_sulfur_mine = {
 			# input goods
 			goods_input_tools_add = 15
 			goods_input_oil_add = 5
+
 			# output goods
 			goods_output_sulfur_add = 80
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 11250
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 3750
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2250
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 750
 		}
 	}
 }
@@ -698,19 +733,20 @@ pm_nitroglycerin_building_sulfur_mine = {
 	}
 
 	unlocking_technologies = {
-		nitroglycerin
+	 	nitroglycerin
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_explosives_add = 5
+
 			# output goods
 			goods_output_sulfur_add = 10
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 
 		unscaled = {
@@ -736,35 +772,39 @@ pm_dynamite_building_sulfur_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_explosives_add = 10
+
 			# output goods
 			goods_output_sulfur_add = 20
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 	}
 }
 
+
 pm_picks_and_shovels_building_gold_mine = {
 	texture = "gfx/interface/icons/production_method_icons/picks_and_shovels.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_tools_add = 5
+
 			# output goods
-			goods_output_gold_add = 12
+			goods_output_gold_add = 8
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 
 	country_modifiers = {
 		workforce_scaled = {
-			country_minting_add = 1000
+			country_minting_add = 250
 		}
 	}
 }
@@ -786,21 +826,22 @@ pm_atmospheric_engine_pump_building_gold_mine = {
 			# input goods
 			goods_input_tools_add = 10
 			goods_input_coal_add = 10
+
 			# output goods
-			goods_output_gold_add = 24
+			goods_output_gold_add = 15
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17750
-			building_employment_machinists_add = 2500
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3750
+			building_employment_machinists_add = 500
+			building_employment_engineers_add = 250
 		}
 	}
 
 	country_modifiers = {
 		workforce_scaled = {
-			country_minting_add = 1500
+			country_minting_add = 500
 		}
 	}
 }
@@ -809,7 +850,7 @@ pm_condensing_engine_pump_building_gold_mine = {
 	texture = "gfx/interface/icons/production_method_icons/condensing_engine_pump.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_pollution_generation_add = 10
+			state_pollution_generation_add = 15
 		}
 	}
 
@@ -822,21 +863,22 @@ pm_condensing_engine_pump_building_gold_mine = {
 			# input goods
 			goods_input_tools_add = 15
 			goods_input_coal_add = 15
+
 			# output goods
-			goods_output_gold_add = 36
+			goods_output_gold_add = 25
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 
 	country_modifiers = {
 		workforce_scaled = {
-			country_minting_add = 2000
+			country_minting_add = 750
 		}
 	}
 }
@@ -845,7 +887,7 @@ pm_diesel_pump_building_gold_mine = {
 	texture = "gfx/interface/icons/production_method_icons/diesel_pump.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_pollution_generation_add = 15
+			state_pollution_generation_add = 10
 		}
 	}
 
@@ -858,21 +900,22 @@ pm_diesel_pump_building_gold_mine = {
 			# input goods
 			goods_input_tools_add = 15
 			goods_input_oil_add = 5
+
 			# output goods
-			goods_output_gold_add = 48
+			goods_output_gold_add = 30
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 11250
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 3750
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2250
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 750
 		}
 	}
 
 	country_modifiers = {
 		workforce_scaled = {
-			country_minting_add = 2500
+			country_minting_add = 1000
 		}
 	}
 }
@@ -886,19 +929,20 @@ pm_nitroglycerin_building_gold_mine = {
 	}
 
 	unlocking_technologies = {
-		nitroglycerin
+	 	nitroglycerin
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_explosives_add = 5
+
 			# output goods
 			goods_output_gold_add = 5
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 
 		unscaled = {
@@ -930,12 +974,13 @@ pm_dynamite_building_gold_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_explosives_add = 10
+
 			# output goods
-			goods_output_gold_add = 5
+			goods_output_gold_add = 10
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 1250
+			building_employment_engineers_add = 250
 		}
 	}
 
@@ -946,22 +991,22 @@ pm_dynamite_building_gold_mine = {
 	}
 }
 
-default_building_gold_fields = {
+default_building_gold_field = {
 	texture = "gfx/interface/icons/production_method_icons/gold_mining.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_gold_add = 20
+			goods_output_gold_add = 10
 		}
-
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 
 	country_modifiers = {
 		workforce_scaled = {
-			country_minting_add = 1000
+			country_minting_add = 500
 		}
 	}
 }

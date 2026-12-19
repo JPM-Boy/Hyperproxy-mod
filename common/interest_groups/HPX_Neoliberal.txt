@@ -27,8 +27,8 @@ ig_neoliberal = {
 	on_enable = {
 		ig:ig_neoliberal = {
 			# set_ig_trait = ig_trait:ig_trait_left_systematic_corruption
-			set_ig_trait = ig_trait:ig_trait_left_bastion_of_freedom
-			set_ig_trait = ig_trait:ig_trait_left_systematic_opposition
+			# set_ig_trait = ig_trait:ig_trait_left_bastion_of_freedom
+			# set_ig_trait = ig_trait:ig_trait_left_systematic_opposition
 		}
 	}
 	on_disable = {}
@@ -132,7 +132,7 @@ ig_neoliberal = {
 				}
 			}
 			else_if = {
-				limit = { strata = rich }
+				limit = { strata = upper }
 				add = {
 					value = 50
 					desc = "URBAN_UPPER_CLASS"

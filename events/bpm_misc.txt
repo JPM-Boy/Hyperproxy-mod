@@ -41,7 +41,7 @@ bpm_misc.2 = { # Delayed initialization of Political Stability and renames
 	}
 
 	immediate = {
-		bpm_rename_igs = yes
+		hpx_rename_igs = yes
 		bpm_update_political_stability = yes
 	}
 }

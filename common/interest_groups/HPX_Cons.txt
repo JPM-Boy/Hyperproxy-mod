@@ -30,8 +30,8 @@
 	on_enable = {
 		ig:ig_cons = {
 			# set_ig_trait = ig_trait:ig_trait_right_systematic_corruption
-			set_ig_trait = ig_trait:ig_trait_right_bastion_of_freedom
-			set_ig_trait = ig_trait:ig_trait_right_systematic_opposition
+			# set_ig_trait = ig_trait:ig_trait_right_bastion_of_freedom
+			# set_ig_trait = ig_trait:ig_trait_right_systematic_opposition
 		}
 	}
 	on_disable = {}
@@ -98,7 +98,7 @@
 				value = 50
 			}
 			if = {
-				limit = { strata = rich }
+				limit = { strata = upper }
 				add = {
 					desc = "RURAL_UPPER_CLASS"
 					value = 1000
@@ -112,7 +112,7 @@
 				scope:interest_group = { has_ideology = ideology:ideology_wel_paternalistic_welfare }
 			}
 			if = {
-				limit = { strata = rich }
+				limit = { strata = upper }
 				add = {
 					desc = "PATCON_CAPITALISTS"
 					value = 500

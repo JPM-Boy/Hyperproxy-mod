@@ -1,19 +1,21 @@
 ﻿############# PLANTATIONS
 
 building_coffee_plantation = {
-	building_group = bg_coffee_plantations
+	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/coffee_plantation.dds"
 	required_construction = construction_cost_low
 
 	unlocking_technologies = {
-		globalization
+		enclosure
 	}
 
 	city_type = farm
-	levels_per_mesh = 5
-	
+	levels_per_mesh = 50
+
 	production_method_groups = {
 		pmg_base_building_coffee_plantation
+		pmg_drying_coffee_plantation
+		pmg_coffee_exploitation
 		pmg_train_automation_building_coffee_plantation
 	}
 	ownership_type = self
@@ -22,19 +24,20 @@ building_coffee_plantation = {
 }
 
 building_cotton_plantation = {
-	building_group = bg_cotton_plantations
+	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/cotton_plantation.dds"
 	required_construction = construction_cost_low
 
 	unlocking_technologies = {
-		globalization
+		enclosure
 	}
 
 	city_type = farm
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 
 	production_method_groups = {
 		pmg_base_building_cotton_plantation
+		pmg_cotton_exploitation
 		pmg_train_automation_building_cotton_plantation
 	}
 	ownership_type = self
@@ -48,8 +51,19 @@ building_cotton_plantation = {
 			limit = {
 				owner = {
 					has_journal_entry = je_british_dictate_plantations
-					ROOT = { var:dictate_plantation_type = 4 }
+					var:dictate_plantation_type ?= 4
 				}
+			}
+			add = 2000
+		}
+
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
 			}
 			add = 2000
 		}
@@ -57,7 +71,7 @@ building_cotton_plantation = {
 }
 
 building_dye_plantation = {
-	building_group = bg_dye_plantations
+	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/dye_plantation.dds"
 	required_construction = construction_cost_low
 
@@ -66,16 +80,17 @@ building_dye_plantation = {
 	}
 
 	city_type = farm
-	levels_per_mesh = 5
-	
+	levels_per_mesh = 50
+
 	production_method_groups = {
 		pmg_base_building_dye_plantation
+		pmg_dye_exploitation
 		pmg_train_automation_building_dye_plantation
 	}
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
-	
+
 	ai_value = {
 		value = 1000
 
@@ -83,7 +98,7 @@ building_dye_plantation = {
 			limit = {
 				owner = {
 					has_journal_entry = je_british_dictate_plantations
-					ROOT = { var:dictate_plantation_type = 3 }
+					var:dictate_plantation_type ?= 3
 				}
 			}
 			add = 2000
@@ -92,32 +107,32 @@ building_dye_plantation = {
 }
 
 building_opium_plantation = {
-	building_group = bg_opium_plantations
+	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/opium_plantation.dds"
 	required_construction = construction_cost_low
 
 	unlocking_technologies = {
-		globalization
+		enclosure
 	}
 
 	city_type = farm
-	levels_per_mesh = 5
-	
+	levels_per_mesh = 50
+
 	production_method_groups = {
 		pmg_base_building_opium_plantation
 		pmg_train_automation_building_opium_plantation
 	}
-	
+
 	can_build_government = {
 		owner = { NOT = { is_banning_goods = g:opium } }
 	}
 	can_build_private = {
 		owner = { NOT = { is_banning_goods = g:opium } }
-	}	
+	}
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
-	
+
 	ai_value = {
 		value = 1000
 
@@ -125,8 +140,19 @@ building_opium_plantation = {
 			limit = {
 				owner = {
 					has_journal_entry = je_british_dictate_plantations
-					ROOT = { var:dictate_plantation_type = 1 }
+					var:dictate_plantation_type ?= 1
 				}
+			}
+			add = 2000
+		}
+
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
 			}
 			add = 2000
 		}
@@ -134,25 +160,26 @@ building_opium_plantation = {
 }
 
 building_tea_plantation = {
-	building_group = bg_tea_plantations
+	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/tea_plantation.dds"
 	required_construction = construction_cost_low
 
 	unlocking_technologies = {
-		globalization
+		enclosure
 	}
 
 	city_type = farm
-	levels_per_mesh = 5
-	
+	levels_per_mesh = 50
+
 	production_method_groups = {
 		pmg_base_building_tea_plantation
+		pmg_tea_exploitation
 		pmg_train_automation_building_tea_plantation
 	}
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
-	
+
 	ai_value = {
 		value = 1000
 
@@ -160,8 +187,19 @@ building_tea_plantation = {
 			limit = {
 				owner = {
 					has_journal_entry = je_british_dictate_plantations
-					ROOT = { var:dictate_plantation_type = 2 }
+					var:dictate_plantation_type ?= 2
 				}
+			}
+			add = 2000
+		}
+
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
 			}
 			add = 2000
 		}
@@ -169,25 +207,27 @@ building_tea_plantation = {
 }
 
 building_tobacco_plantation = {
-	building_group = bg_tobacco_plantations
+	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/tobacco_plantation.dds"
 	required_construction = construction_cost_low
 
 	unlocking_technologies = {
-		globalization
+		enclosure
 	}
 
 	city_type = farm
-	levels_per_mesh = 5
-	
+	levels_per_mesh = 50
+
 	production_method_groups = {
 		pmg_base_building_tobacco_plantation
+		pmg_manufacture_tobacco
+		pmg_working_conditions_tobacco
 		pmg_train_automation_building_tobacco_plantation
 	}
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
-	
+
 	ai_value = {
 		value = 1000
 
@@ -195,8 +235,19 @@ building_tobacco_plantation = {
 			limit = {
 				owner = {
 					has_journal_entry = je_british_dictate_plantations
-					ROOT = { var:dictate_plantation_type = 5 }
+					var:dictate_plantation_type ?= 5
 				}
+			}
+			add = 2000
+		}
+
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
 			}
 			add = 2000
 		}
@@ -204,19 +255,21 @@ building_tobacco_plantation = {
 }
 
 building_sugar_plantation = {
-	building_group = bg_sugar_plantations
+	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/sugar_plantation.dds"
 	required_construction = construction_cost_low
 
 	unlocking_technologies = {
-		globalization
+		enclosure
 	}
-	
+
 	city_type = farm
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 
 	production_method_groups = {
 		pmg_base_building_sugar_plantation
+		pmg_refinement_building_sugar_plantation
+		pmg_exploitation_sugar
 		pmg_train_automation_building_sugar_plantation
 	}
 	ownership_type = self
@@ -225,7 +278,7 @@ building_sugar_plantation = {
 }
 
 building_banana_plantation = {
-	building_group = bg_banana_plantations
+	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/banana_plantation.dds"
 	required_construction = construction_cost_low
 
@@ -234,10 +287,11 @@ building_banana_plantation = {
 	}
 
 	city_type = farm
-	levels_per_mesh = 5
-	
+	levels_per_mesh = 50
+
 	production_method_groups = {
 		pmg_base_building_banana_plantation
+		pmg_banana_exploitation
 		pmg_train_automation_building_banana_plantation
 	}
 	ownership_type = self
@@ -246,16 +300,16 @@ building_banana_plantation = {
 }
 
 building_silk_plantation = {
-	building_group = bg_silk_plantations
+	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/silk_plantation.dds"
 	required_construction = construction_cost_low
 
 	unlocking_technologies = {
-		globalization
+		enclosure
 	}
 
 	city_type = farm
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 
 	production_method_groups = {
 		pmg_base_building_silk_plantation
@@ -264,25 +318,19 @@ building_silk_plantation = {
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
-}
-
-building_vineyard_plantation = {
-	building_group = bg_vineyard_plantations
-	icon = "gfx/interface/icons/building_icons/vineyards.dds"
-	required_construction = construction_cost_low
-
-	unlocking_technologies = {
-		globalization
-	}
-
-	city_type = farm
-	levels_per_mesh = 5
 	
-	production_method_groups = {
-		pmg_base_building_vineyard_plantation
-		pmg_train_automation_building_vineyard_plantation
-	}
-	ownership_type = self
+	ai_value = {
+		value = 1000
 
-	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
+			}
+			add = 2000
+		}
+	}
 }

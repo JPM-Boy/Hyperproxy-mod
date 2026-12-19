@@ -1,0 +1,14 @@
+﻿COUNTRIES = {
+	every_country = {
+		if = {
+			limit = {
+				hpx_is_non_western = yes
+			}
+			starting_technology_non_western = yes
+		}
+		else = {
+			starting_technology_western = yes
+		}
+        start_parliamentary = yes
+    }
+}

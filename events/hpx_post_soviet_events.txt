@@ -5,7 +5,7 @@ post_soviet.1 = { # Fall of the Soviet Union
 	placement = root
 
 	event_image = { texture = "gfx/event_pictures/test.dds" }
-	gui_window = superevent
+	#gui_window = superevent
 	is_popup = yes
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/political_extremism"
@@ -24,9 +24,6 @@ post_soviet.1 = { # Fall of the Soviet Union
 	option = {
 		name = post_soviet.1.a
 		default_option = yes
-	}
-	after = {
-		bpm_refresh_parties = yes
 	}
 }
 

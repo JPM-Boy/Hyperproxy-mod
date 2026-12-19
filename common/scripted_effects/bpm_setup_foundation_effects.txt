@@ -1,4 +1,4 @@
-bpm_setup_foundation_laws = {
+﻿bpm_setup_foundation_laws = {
     if = {
         limit = {
             has_law = law_type:law_parliamentary_republic
@@ -15,7 +15,7 @@ bpm_setup_foundation_laws = {
             limit = {
                 country_has_voting_franchise = yes
                 NOT = {
-                    has_law = law_type:law_colonial_admin
+                    has_law = law_type:law_colonial_administration
                 }
             }
             activate_law = law_type:law_separated_powers
@@ -29,6 +29,10 @@ bpm_setup_foundation_laws = {
             has_law = law_type:law_monarchy 
         }
         if = {
+            limit = {var:civil_war_type_var ?= movement_type:movement_tokugawa_loyalist}
+            activate_law = law_type:law_bakufu
+        }
+        else_if = {
             limit = {
                 country_has_voting_franchise = yes
             }
@@ -48,16 +52,6 @@ bpm_setup_foundation_laws = {
             else = {
                 activate_law = law_type:law_no_separate_hog
             }
-            if = {
-                limit = {
-                    NOT = {
-                        c:JAP ?= THIS
-                    }
-                }
-                add_journal_entry = {
-                    type = je_bpm_constitutional_restrictions
-                }
-            }
         }
     }
 }
@@ -66,14 +60,14 @@ bpm_republic_switcharoo = {
     if = {
         limit = {
             has_law = law_type:law_presidential_republic
-            has_law = law_type:law_answers_to_legislature
+            has_law_or_variant = law_type:law_answers_to_legislature
         }
         activate_law = law_type:law_parliamentary_republic
     }
     if = {
         limit = {
             has_law = law_type:law_parliamentary_republic
-            NOT = { has_law = law_type:law_answers_to_legislature }
+            NOT = { has_law_or_variant = law_type:law_answers_to_legislature }
         }
         activate_law = law_type:law_presidential_republic
     }

@@ -1,4 +1,4 @@
-# goods						The good being referenced
+﻿# goods						The good being referenced
 # weight					The base weight that is applied to this good based on market Sell Order share
 # max_supply_share			The maximum weight that can be applied to this good based on market Sell Order share, relative supply above this amount will have no further impact on base weight
 # min_supply_share			If above 0, a minimum of this multiplier of the base weight will be applied to a good regardless of its market Sell Order share
@@ -469,5 +469,41 @@ popneed_leisure = {
 		max_supply_share = 0.25
 		min_supply_share = 0.0
 	}
+}
+
+popneed_stimulants = {
+    default = sugar
+
+    entry = {
+        goods = sugar
+
+        weight = 1
+        max_supply_share = 0.75
+        min_supply_share = 0.0
+    }
+
+    entry = {
+        goods = tea
+
+        weight = 0.95
+        max_supply_share = 0.75
+        min_supply_share = 0.0
+    }
+
+    entry = {
+        goods = coffee
+
+        weight = 0.95
+        max_supply_share = 0.75
+        min_supply_share = 0.0
+    }
+
+    entry = {
+        goods = tobacco
+
+        weight = 0.8
+        max_supply_share = 0.75
+        min_supply_share = 0.0
+    }
 }
 

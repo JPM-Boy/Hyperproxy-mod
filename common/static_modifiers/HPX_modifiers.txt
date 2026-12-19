@@ -1,4 +1,4 @@
-﻿huge_ig_support = {
+huge_ig_support = {
     icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
     interest_group_pop_attraction_mult = 1
 }

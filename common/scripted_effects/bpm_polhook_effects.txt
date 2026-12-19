@@ -2,18 +2,15 @@ polhook_setter = {
     owner = {
         set_variable = BPM_POLHOOK_SETTER
     }
-    bpm_polhook_setter_subp = { PARTY = agrarian }
-    bpm_polhook_setter_subp = { PARTY = anarchist }
-    bpm_polhook_setter_subp = { PARTY = communist }
-    bpm_polhook_setter_subp = { PARTY = conservative }
-    bpm_polhook_setter_subp = { PARTY = fascist }
-    bpm_polhook_setter_subp = { PARTY = free_trade }
-    bpm_polhook_setter_subp = { PARTY = liberal }
-    bpm_polhook_setter_subp = { PARTY = military }
-    bpm_polhook_setter_subp = { PARTY = radical }
-    bpm_polhook_setter_subp = { PARTY = reactionary }
-    bpm_polhook_setter_subp = { PARTY = religious }
-    bpm_polhook_setter_subp = { PARTY = social_democrat }    
+    bpm_polhook_setter_subp = { PARTY = centre_left }
+    bpm_polhook_setter_subp = { PARTY = centre_right }
+    bpm_polhook_setter_subp = { PARTY = democrat }
+    bpm_polhook_setter_subp = { PARTY = republican }
+    bpm_polhook_setter_subp = { PARTY = progressive }
+    bpm_polhook_setter_subp = { PARTY = leftwing }
+    bpm_polhook_setter_subp = { PARTY = rightwing }
+    bpm_polhook_setter_subp = { PARTY = far_right }
+    bpm_polhook_setter_subp = { PARTY = far_left }
 }
 
 bpm_polhook_setter_subp = {

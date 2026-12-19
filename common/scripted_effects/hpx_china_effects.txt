@@ -81,7 +81,7 @@ calculate_internal_revolution = {
             chance = 50
             random_scope_character = {
                 limit = {
-                    is_ruler = no
+                    is_ruler_of_own_country = no
                 }
                 interest_group = {
                     save_scope_as = IG

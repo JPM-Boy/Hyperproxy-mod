@@ -33,7 +33,7 @@ law_autocracy = {
 		country_peasants_pol_str_mult = -0.4
 		state_pop_pol_str_mult = -0.95
 		state_political_strength_from_wealth_mult = 1
-		state_pop_pol_str_add = -6
+		state_pop_pol_str_add = -100
 		country_authority_add = 200
 		# country_bpm_base_mandate_add = 60
 	}

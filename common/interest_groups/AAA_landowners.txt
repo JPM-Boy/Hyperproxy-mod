@@ -31,9 +31,9 @@
 	
 	on_enable = {
 		ig:ig_landowners = {
-			set_ig_trait = ig_trait:ig_trait_rural_systematic_corruption
-			set_ig_trait = ig_trait:ig_trait_rural_well_oiled_machine
-			set_ig_trait = ig_trait:ig_trait_right_systematic_opposition
+			# set_ig_trait = ig_trait:ig_trait_rural_systematic_corruption
+			# set_ig_trait = ig_trait:ig_trait_rural_well_oiled_machine
+			# set_ig_trait = ig_trait:ig_trait_right_systematic_opposition
 		}
 
 		ig:ig_landowners = { bpm_reorder_ideologies = yes }
@@ -75,7 +75,7 @@
 
 		if = {
 			limit = {
-				strata = rich
+				strata = upper
 				OR = {
 					pop_employment_building_group = bg_agriculture
 					pop_employment_building_group = bg_ranching

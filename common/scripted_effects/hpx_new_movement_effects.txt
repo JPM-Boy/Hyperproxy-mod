@@ -1,26 +1,23 @@
 hpx_activate_interest_group_initialize = {
-	hpx_activate_interest_group_liberal_and_academia = yes
-	hpx_activate_interest_group_revisionist = yes
-	hpx_activate_interest_group_anarchist_and_new_left = yes
-	hpx_activate_interest_group_security = yes
-	hpx_activate_interest_group_trade_unions_and_industrialists = yes
-	hpx_activate_interest_group_ecologist = yes
-	hpx_activate_interest_group_neoliberal_and_neocon = yes
+	hpx_activate_interest_group_liberal = yes #D
+	hpx_activate_interest_group_academia = yes #D
+	hpx_activate_interest_group_revisionist = yes #D
+	hpx_activate_interest_group_anarchist = yes #D
+	hpx_activate_interest_group_new_left = yes #D
+	hpx_activate_interest_group_security = yes #D
+	hpx_activate_interest_group_trade_unions = yes #D
+	hpx_activate_interest_group_industrialists = yes #D
+	hpx_activate_interest_group_ecologist = yes #D
+	hpx_activate_interest_group_neoliberal = yes #D
+    hpx_activate_interest_group_neocon = yes #D
 
 }
-hpx_activate_interest_group_neoliberal_and_neocon = {
+hpx_activate_interest_group_neoliberal = {
 	if = {
 		limit = {
-			OR = {
-				is_secessionist = yes
-				is_revolutionary = yes
-			}
-			civil_war_origin_country = {
-				ig:ig_neoliberal = { hpx_interest_group_is_activated = yes }
-				ig:ig_neocon = { hpx_interest_group_is_activated = yes }
-			}
+			ig:ig_neoliberal.type = owner.ruler.interest_group.type
 		}
-		hpx_add_movement_interaction = { int = hpx_neoliberal_mov }
+		hpx_add_movement_interaction = { int = hpx_neoliberal_split }
 		if = {
 			limit = { owner = c:USA }
 			ig:ig_reactionary = {set_interest_group_name = ig_paleocon}
@@ -29,29 +26,55 @@ hpx_activate_interest_group_neoliberal_and_neocon = {
 		}
 		ig:ig_cons = {set_interest_group_name = ig_social_cons}
 	}
-	else_if = {
-		limit = {
-			this = owner.ruler.interest_group
-		}
-		hpx_add_movement_interaction = { int = hpx_neoliberal_mov }
-		if = {
-			limit = { owner = c:USA }
-			ig:ig_reactionary = {set_interest_group_name = ig_paleocon}
-		} else = {
-			ig:ig_reactionary = {set_interest_group_name = ig_natcons}
-		}
-		ig:ig_cons = {set_interest_group_name = ig_social_cons}
-	}
+    else_if = {
+        limit = {
+            OR = {
+                is_secessionist = yes
+                is_revolutionary = yes
+            }
+            civil_war_origin_country = {
+                ig:ig_neoliberal = { hpx_interest_group_is_activated = yes }
+            }
+        }
+        hpx_add_movement_interaction = { int = hpx_neoliberal_split }
+        if = {
+            limit = { owner = c:USA }
+            ig:ig_reactionary = {set_interest_group_name = ig_paleocon}
+        } else = {
+            ig:ig_reactionary = {set_interest_group_name = ig_natcons}
+        }
+        ig:ig_cons = {set_interest_group_name = ig_social_cons}
+    }
+}
+hpx_activate_interest_group_neocon = {
+    if = {
+        limit = {
+            ig:ig_neocon.type = owner.ruler.interest_group.type
+        }
+        hpx_add_movement_interaction = { int = hpx_neocon_split }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                is_secessionist = yes
+                is_revolutionary = yes
+            }
+            civil_war_origin_country = {
+                ig:ig_neocon = { hpx_interest_group_is_activated = yes }
+            }
+        }
+        hpx_add_movement_interaction = { int = hpx_neocon_split }
+    }
 }
 hpx_activate_interest_group_security = {
 	if = {
 		limit = {
 			OR = {
 				hpx_is_non_western = no
-				this = owner.ruler.interest_group
+				ig:ig_security.type = owner.ruler.interest_group.type
 			}
 		}
-		hpx_add_movement_interaction = { int = hpx_militar_modernizer }
+		hpx_add_movement_interaction = { int = hpx_security_split }
 	}
 	else_if = {
 		limit = {
@@ -63,18 +86,41 @@ hpx_activate_interest_group_security = {
 				ig:ig_security = { hpx_interest_group_is_activated = yes }
 			}
 		}
-		hpx_add_movement_interaction = { int = hpx_militar_modernizer }
+		hpx_add_movement_interaction = { int = hpx_security_split }
 	}
 }
-hpx_activate_interest_group_anarchist_and_new_left = {
+hpx_activate_interest_group_anarchist = {
+    if = {
+        limit = {
+            OR = {
+                hpx_is_non_western = no
+                ig:ig_anarchist.type = owner.ruler.interest_group.type
+            }
+        }
+        hpx_add_movement_interaction = { int = hpx_anarchist_split }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                is_secessionist = yes
+                is_revolutionary = yes
+            }
+            civil_war_origin_country = {
+                ig:ig_anarchist = { hpx_interest_group_is_activated = yes }
+            }
+        }
+        hpx_add_movement_interaction = { int = hpx_anarchist_split }
+    }
+}
+hpx_activate_interest_group_new_left = {
 	if = {
 		limit = {
 			OR = {
 				hpx_is_non_western = no
-				this = owner.ruler.interest_group
+                ig:ig_new_leftism.type = owner.ruler.interest_group.type
 			}
 		}
-		hpx_add_movement_interaction = { int = hpx_counterculture_split }
+		hpx_add_movement_interaction = { int = hpx_new_left_split }
 	}
 	else_if = {
 		limit = {
@@ -84,10 +130,9 @@ hpx_activate_interest_group_anarchist_and_new_left = {
 			}
 			civil_war_origin_country = {
 				ig:ig_new_leftism = { hpx_interest_group_is_activated = yes }
-				ig:ig_anarchist = { hpx_interest_group_is_activated = yes }
 			}
 		}
-		hpx_add_movement_interaction = { int = hpx_counterculture_split }
+		hpx_add_movement_interaction = { int = hpx_new_left_split }
 	}
 }
 hpx_activate_interest_group_revisionist = {
@@ -95,10 +140,10 @@ hpx_activate_interest_group_revisionist = {
 		limit = {
 			OR = {
 				hpx_is_non_western = no
-				this = owner.ruler.interest_group
+                ig:ig_reformist_communist.type = owner.ruler.interest_group.type
 			}
 		}
-		hpx_add_movement_interaction = { int = hpx_communist_split }
+		hpx_add_movement_interaction = { int = hpx_revisionist_split }
 		ig:ig_orthodox_communist = {set_interest_group_name = ig_hpx_orthodox_communist}
 	}
 	else_if = {
@@ -111,19 +156,42 @@ hpx_activate_interest_group_revisionist = {
 				ig:ig_reformist_communist = { hpx_interest_group_is_activated = yes }
 			}
 		}
-		hpx_add_movement_interaction = { int = hpx_communist_split }
+		hpx_add_movement_interaction = { int = hpx_revisionist_split }
 		ig:ig_orthodox_communist = {set_interest_group_name = ig_hpx_orthodox_communist}
 	}
 }
-hpx_activate_interest_group_trade_unions_and_industrialists = {
+hpx_activate_interest_group_trade_unions = {
 	if = {
 		limit = {
 			OR = {
 				hpx_is_non_western = no
-				this = owner.ruler.interest_group
+                ig:ig_trade_unions.type = owner.ruler.interest_group.type
 			}
 		}
-		hpx_add_movement_interaction = { int = hpx_capital_modernizer }
+		hpx_add_movement_interaction = { int = hpx_trade_union_split }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_secessionist = yes
+				is_revolutionary = yes
+			}
+			civil_war_origin_country = {
+				ig:ig_trade_unions = { hpx_interest_group_is_activated = yes }
+			}
+		}
+		hpx_add_movement_interaction = { int = hpx_trade_union_split }
+	}
+}
+hpx_activate_interest_group_industrialists = {
+	if = {
+		limit = {
+			OR = {
+				hpx_is_non_western = no
+                ig:ig_industrialists.type = owner.ruler.interest_group.type
+			}
+		}
+		hpx_add_movement_interaction = { int = hpx_industrial_split }
 		ig:ig_intelligentsia = {set_interest_group_name = ig_hpx_small_business}
 	}
 	else_if = {
@@ -134,19 +202,18 @@ hpx_activate_interest_group_trade_unions_and_industrialists = {
 			}
 			civil_war_origin_country = {
 				ig:ig_industrialists = { hpx_interest_group_is_activated = yes }
-				ig:ig_trade_unions = { hpx_interest_group_is_activated = yes }
 			}
 		}
-		hpx_add_movement_interaction = { int = hpx_capital_modernizer }
+		hpx_add_movement_interaction = { int = hpx_industrial_split }
 		ig:ig_intelligentsia = {set_interest_group_name = ig_hpx_small_business}
 	}
 }
-hpx_activate_interest_group_liberal_and_academia = {
+hpx_activate_interest_group_liberal = {
 	if = {
 		limit = {
 			OR = {
 				hpx_is_non_western = no
-				this = owner.ruler.interest_group
+                ig:ig_liberal.type = owner.ruler.interest_group.type
 			}
 		}
 		hpx_add_movement_interaction = { int = hpx_liberal_split }
@@ -160,32 +227,54 @@ hpx_activate_interest_group_liberal_and_academia = {
 			}
 			civil_war_origin_country = {
 				ig:ig_liberal = { hpx_interest_group_is_activated = yes }
-				ig:ig_academia = { hpx_interest_group_is_activated = yes }
 			}
 		}
 		hpx_add_movement_interaction = { int = hpx_liberal_split }
 		ig:ig_classical_liberal = {set_interest_group_name = ig_hpx_classical_liberal}
 	}
 }
-hpx_activate_interest_group_ecologist = {
+hpx_activate_interest_group_academia = {
 	if = {
+		limit = {
+			OR = {
+				hpx_is_non_western = no
+                ig:ig_academia.type = owner.ruler.interest_group.type
+			}
+		}
+		hpx_add_movement_interaction = { int = hpx_academia_split }
+	}
+	else_if = {
 		limit = {
 			OR = {
 				is_secessionist = yes
 				is_revolutionary = yes
 			}
 			civil_war_origin_country = {
-				ig:ig_ecologist = { hpx_interest_group_is_activated = yes }
+				ig:ig_academia = { hpx_interest_group_is_activated = yes }
 			}
 		}
-		hpx_add_movement_interaction = { int = hpx_environmental_mov }
-		ig:ig_rural_folk = {set_interest_group_name = ig_agricultural_interests}
+		hpx_add_movement_interaction = { int = hpx_academia_split }
 	}
-	else_if = {
-		limit = {
-			this = owner.ruler.interest_group
-		}
-		hpx_add_movement_interaction = { int = hpx_environmental_mov }
-		ig:ig_rural_folk = {set_interest_group_name = ig_agricultural_interests}
-	}
+}
+hpx_activate_interest_group_ecologist = {
+    if = {
+        limit = {
+            ig:ig_ecologist.type = owner.ruler.interest_group.type
+        }
+        hpx_add_movement_interaction = { int = hpx_environmental_split }
+        ig:ig_rural_folk = {set_interest_group_name = ig_agricultural_interests}
+    }
+    else_if = {
+        limit = {
+            OR = {
+                is_secessionist = yes
+                is_revolutionary = yes
+            }
+            civil_war_origin_country = {
+                ig:ig_ecologist = { hpx_interest_group_is_activated = yes }
+            }
+        }
+        hpx_add_movement_interaction = { int = hpx_environmental_split }
+        ig:ig_rural_folk = {set_interest_group_name = ig_agricultural_interests}
+    }
 }

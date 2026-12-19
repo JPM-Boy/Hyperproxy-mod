@@ -1,23 +1,26 @@
 ﻿pm_bakery = {
 	texture = "gfx/interface/icons/production_method_icons/bakeries.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_grain_add = 40 # x20 =  800
+			goods_input_grain_add = 40		# x20 =  800
+
 			# output goods
-			goods_output_groceries_add = 45 # x30 = 1350
+			goods_output_groceries_add = 45	# x30 = 1350
 		}
 
 		level_scaled = {
 			# profit = 550
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
 
 pm_sweeteners = {
 	texture = "gfx/interface/icons/production_method_icons/sweeteners.dds"
+
 	unlocking_technologies = {
 		distillation
 	}
@@ -25,23 +28,25 @@ pm_sweeteners = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_grain_add = 40 # x20 = 800
-			goods_input_sugar_add = 15 # x30 = 450
+			goods_input_grain_add = 40		# x20 = 800
+			goods_input_sugar_add = 15		# x30 = 450
+
 			# output goods
-			goods_output_groceries_add = 65 # x30 = 1950
+			goods_output_groceries_add = 65	# x30 = 1950
 		}
 
 		level_scaled = {
 			# profit = 700
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 20000
-			building_employment_machinists_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4000
+			building_employment_machinists_add = 500
 		}
 	}
 }
 
 pm_baking_powder = {
 	texture = "gfx/interface/icons/production_method_icons/baking_powder.dds"
+
 	unlocking_technologies = {
 		baking_powder
 	}
@@ -49,18 +54,19 @@ pm_baking_powder = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_grain_add = 80 # x20 = 1600
-			goods_input_sugar_add = 30 # x30 =  900
+			goods_input_grain_add = 80		# x20 = 1600
+			goods_input_sugar_add = 30		# x30 =  900
+
 			# output goods
-			goods_output_groceries_add = 120 # x30 = 3600
+			goods_output_groceries_add = 120	# x30 = 3600
 		}
 
 		level_scaled = {
 			# profit = 1100
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17500
-			building_employment_machinists_add = 3750
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3500
+			building_employment_machinists_add = 750
+			building_employment_engineers_add = 250
 		}
 	}
 }
@@ -71,6 +77,7 @@ pm_disabled_canning = {
 
 pm_cannery = {
 	texture = "gfx/interface/icons/production_method_icons/canneries.dds"
+
 	unlocking_technologies = {
 		canneries
 	}
@@ -78,22 +85,24 @@ pm_cannery = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_grain_add = -20 # x20 = -400
-			goods_input_meat_add = 20 # x30 =  600
-			goods_input_iron_add = 10 # x40 =  400
+			goods_input_grain_add = -20		# x20 = -400
+			goods_input_meat_add = 20		# x30 =  600
+			goods_input_iron_add = 10		# x40 =  400
+
 			# output goods
-			goods_output_groceries_add = 30 # x30 =  900
+			goods_output_groceries_add = 30	# x30 =  900
 		}
 
 		level_scaled = {
 			# profit = 300 (20.8)
-			building_employment_machinists_add = 2500 # x1.5 = 750 laborer wages
+			building_employment_machinists_add = 500	# x1.5 = 750 laborer wages
 		}
 	}
 }
 
 pm_cannery_fish = {
 	texture = "gfx/interface/icons/production_method_icons/canneries.dds"
+
 	unlocking_technologies = {
 		canneries
 	}
@@ -101,16 +110,17 @@ pm_cannery_fish = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_grain_add = -20 # x20 = -400
-			goods_input_fish_add = 30 # x20 =  600
-			goods_input_iron_add = 10 # x40 =  400
+			goods_input_grain_add = -20		# x20 = -400
+			goods_input_fish_add = 30		# x20 =  600
+			goods_input_iron_add = 10		# x40 =  400
+
 			# output goods
-			goods_output_groceries_add = 30 # x30 =  900
+			goods_output_groceries_add = 30	# x30 =  900
 		}
 
 		level_scaled = {
 			# profit = 300 (20.8)
-			building_employment_machinists_add = 2500 # x1.5 = 750 laborer wages
+			building_employment_machinists_add = 500	# x1.5 = 750 laborer wages
 		}
 	}
 }
@@ -118,6 +128,7 @@ pm_cannery_fish = {
 pm_vacuum_canning = {
 	texture = "gfx/interface/icons/production_method_icons/vaccum_canning.dds"
 	replacement_if_valid = pm_vacuum_canning_principle_3
+
 	unlocking_technologies = {
 		vacuum_canning
 	}
@@ -125,19 +136,20 @@ pm_vacuum_canning = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_grain_add = -30 # x20 = -600
-			goods_input_fish_add = 30 # x20 = 600
-			goods_input_meat_add = 20 # x30 = 600
-			goods_input_iron_add = 10 # x40 =  400
-			goods_input_oil_add = 5 # x40 =  200
+			goods_input_grain_add = -30		# x20 = -600
+			goods_input_fish_add = 30		# x20 = 600
+			goods_input_meat_add = 20		# x30 = 600
+			goods_input_iron_add = 10		# x40 =  400
+			goods_input_oil_add = 5 			# x40 =  200
+
 			# output goods
-			goods_output_groceries_add = 60 # x30 = 1800
+			goods_output_groceries_add = 60	# x30 = 1800
 		}
 
 		level_scaled = {
 			# profit = 600 (23.1)
-			building_employment_machinists_add = 2500 # x1.5 = 750 laborer wages
-			building_employment_engineers_add = 100 # x3.0 = 600 laborer wages
+			building_employment_machinists_add = 500	# x1.5 = 750 laborer wages
+			building_employment_engineers_add = 200		# x3.0 = 600 laborer wages
 		}
 	}
 }
@@ -145,6 +157,7 @@ pm_vacuum_canning = {
 pm_vacuum_canning_principle_3 = {
 	texture = "gfx/interface/icons/production_method_icons/vaccum_canning.dds"
 	is_hidden_when_unavailable = yes
+
 	unlocking_principles = {
 		principle_food_standardization_3
 	}
@@ -156,19 +169,20 @@ pm_vacuum_canning_principle_3 = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_grain_add = -30 # x20 = -600
-			goods_input_fish_add = 30 # x20 = 600
-			goods_input_meat_add = 20 # x30 = 600
-			goods_input_iron_add = 10 # x40 =  400
-			goods_input_oil_add = 5 # x40 =  200
+			goods_input_grain_add = -30		# x20 = -600
+			goods_input_fish_add = 30		# x20 = 600
+			goods_input_meat_add = 20		# x30 = 600
+			goods_input_iron_add = 10		# x40 =  400
+			goods_input_oil_add = 5 			# x40 =  200
+
 			# output goods
-			goods_output_groceries_add = 70 # x30 = 2100
+			goods_output_groceries_add = 70	# x30 = 2100
 		}
 
 		level_scaled = {
 			# profit = 600 (23.1)
-			building_employment_machinists_add = 2500 # x1.5 = 750 laborer wages
-			building_employment_engineers_add = 1000 # x3.0 = 600 laborer wages
+			building_employment_machinists_add = 500	# x1.5 = 750 laborer wages
+			building_employment_engineers_add = 200		# x3.0 = 600 laborer wages
 		}
 	}
 }
@@ -179,6 +193,7 @@ pm_disabled_distillery = {
 
 pm_pot_stills = {
 	texture = "gfx/interface/icons/production_method_icons/pot_stills.dds"
+
 	unlocking_technologies = {
 		distillation
 	}
@@ -186,22 +201,24 @@ pm_pot_stills = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_sugar_add = 25 # x30 =  750
+			goods_input_sugar_add = 25				# x30 =  750
+
 			# output goods
-			goods_output_liquor_add = 60 # x30 = 1800
-			goods_output_groceries_add = -30 # x30 = -900
+			goods_output_liquor_add = 60				# x30 = 1800
+			goods_output_groceries_add = -30 		# x30 = -900
 		}
 
 		level_scaled = {
 			# profit = 150 (13.6)
-			building_employment_shopkeepers_add = 500 # x2.0 = 200 laborer wages
-			building_employment_machinists_add = 1250 # x1.5 = 375 laborer wages
+			building_employment_shopkeepers_add = 100	# x2.0 = 200 laborer wages
+			building_employment_machinists_add = 250	# x1.5 = 375 laborer wages
 		}
 	}
 }
 
 pm_patent_stills = {
 	texture = "gfx/interface/icons/production_method_icons/patent_stills.dds"
+
 	unlocking_technologies = {
 		fractional_distillation
 	}
@@ -209,18 +226,19 @@ pm_patent_stills = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_sugar_add = 25 # x30 =   750
-			goods_input_glass_add = 10 # x40 =   400
+			goods_input_sugar_add = 25				# x30 =   750
+			goods_input_glass_add = 10				# x40 =   400
+
 			# output goods
-			goods_output_liquor_add = 100 # x30 =  3000
-			goods_output_groceries_add = -40 # x30 = -1200
+			goods_output_liquor_add = 100			# x30 =  3000
+			goods_output_groceries_add = -40			# x30 = -1200
 		}
 
 		level_scaled = {
 			# profit = 650 (19.3)
-			building_employment_shopkeepers_add = 1000 # x2.0 = 400 laborer wages
-			building_employment_machinists_add = 2500 # x1.5 = 750 laborer wages
-			building_employment_engineers_add = 1000 # x3.0 = 600 laborer wages
+			building_employment_shopkeepers_add = 200	# x2.0 = 400 laborer wages
+			building_employment_machinists_add = 500	# x1.5 = 750 laborer wages
+			building_employment_engineers_add = 200		# x3.0 = 600 laborer wages
 		}
 	}
 }
@@ -231,6 +249,7 @@ pm_manual_dough_processing = {
 
 pm_automated_bakery = {
 	texture = "gfx/interface/icons/production_method_icons/automated_bakery.dds"
+
 	disallowing_laws = {
 		law_industry_banned
 	}
@@ -242,60 +261,63 @@ pm_automated_bakery = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 10 # x40 = 400
+			goods_input_tools_add = 10		# x40 = 400
 		}
 
 		level_scaled = {
 			# profit = -400 (break-even when annual laborer wage > 8.32)
-			building_employment_laborers_add = -12500
+			building_employment_laborers_add = -2500
 		}
 	}
 }
 
 pm_handsewn_clothes = {
 	texture = "gfx/interface/icons/production_method_icons/handsewn_clothes.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_fabric_add = 40 # x20 =  800
+			goods_input_fabric_add = 40		# x20 =  800
+
 			# output goods
-			goods_output_clothes_add = 45 # x30 = 1350
+			goods_output_clothes_add = 45	# x30 = 1350
 		}
 
 		level_scaled = {
 			# profit = 550 (6.3)
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
 
 pm_dye_workshops = {
 	texture = "gfx/interface/icons/production_method_icons/dye_workshops.dds"
-	unlocking_technologies = {
-		lathe
-	}
+
+	unlocking_technologies = { lathe }
 
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_fabric_add = 40 # x20 =  800
-			goods_input_dye_add = 5 # x40 =  200
+			goods_input_fabric_add = 40		# x20 =  800
+			goods_input_dye_add = 5			# x40 =  200
+
 			# output goods
-			goods_output_clothes_add = 60 # x30 = 1800
+			goods_output_clothes_add = 60	# x30 = 1800
 		}
 
 		level_scaled = {
 			# profit = 800 (8.8)
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 20000
-			building_employment_machinists_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4000
+			building_employment_machinists_add = 500
 		}
 	}
 }
 
 pm_sewing_machines = {
 	texture = "gfx/interface/icons/production_method_icons/sewing_machines.dds"
+
 	unlocking_technologies = {
 		mechanized_workshops
 	}
@@ -303,25 +325,27 @@ pm_sewing_machines = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_fabric_add = 60 # x20 = 1200
-			goods_input_dye_add = 10 # x40 =  400
-			goods_input_tools_add = 5 # x40 =  200
+			goods_input_fabric_add = 60		# x20 = 1200
+			goods_input_dye_add = 10			# x40 =  400
+			goods_input_tools_add = 5		# x40 =  200
+
 			# output goods
-			goods_output_clothes_add = 100 # x30 = 3000
+			goods_output_clothes_add = 100	# x30 = 3000
 		}
 
 		level_scaled = {
 			# profit = 1000
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17500
-			building_employment_machinists_add = 3750
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3500
+			building_employment_machinists_add = 750
+			building_employment_engineers_add = 250
 		}
 	}
 }
 
 pm_electric_sewing_machines = {
 	texture = "gfx/interface/icons/production_method_icons/electric_sewing_machines.dds"
+
 	unlocking_technologies = {
 		electrical_capacitors
 	}
@@ -333,18 +357,20 @@ pm_electric_sewing_machines = {
 			goods_input_dye_add = 20
 			goods_input_tools_add = 10
 			goods_input_electricity_add = 10
+
 			# output goods
 			goods_output_clothes_add = 140
 		}
 
 		level_scaled = {
 			# profit = 1300
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
+
 	required_input_goods = electricity
 }
 
@@ -354,25 +380,28 @@ pm_no_luxury_clothes = {
 
 pm_craftsman_sewing = {
 	texture = "gfx/interface/icons/production_method_icons/craftsman_sewing.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_silk_add = 15 # x40 = -600
-			goods_input_fabric_add = -15 # x20 =  300
+			goods_input_silk_add = 15				# x40 = -600
+			goods_input_fabric_add = -15				# x20 =  300
+
 			# output goods
-			goods_output_clothes_add = -30 # x30 = -900
-			goods_output_luxury_clothes_add = 30 # x60 = 1800
+			goods_output_clothes_add = -30			# x30 = -900
+			goods_output_luxury_clothes_add = 30		# x60 = 1800
 		}
 
 		level_scaled = {
 			# profit = 400 (20.8)
-			building_employment_shopkeepers_add = 2500
+			building_employment_shopkeepers_add = 500
 		}
 	}
 }
 
 pm_elastics = {
 	texture = "gfx/interface/icons/production_method_icons/elastics.dds"
+
 	unlocking_technologies = {
 		vulcanization
 	}
@@ -384,18 +413,19 @@ pm_elastics = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			# input goods	
-			goods_input_rubber_add = 10 # x40 = -400
-			goods_input_silk_add = 35 # x40 = -1400
-			goods_input_fabric_add = -35 # x20 =  600
-			# output goods	
-			goods_output_clothes_add = -70 # x30 = -2100
-			goods_output_luxury_clothes_add = 70 # x60 =  4200
+			# input goods
+			goods_input_rubber_add = 10 			# x40 = -400
+			goods_input_silk_add = 35 				# x40 = -1400
+			goods_input_fabric_add = -35				# x20 =  600
+
+			# output goods
+			goods_output_clothes_add = -70 			# x30 = -2100
+			goods_output_luxury_clothes_add = 70		# x60 =  4200
 		}
 
 		level_scaled = {
 			# profit = 900 (23.4)
-			building_employment_shopkeepers_add = 5000
+			building_employment_shopkeepers_add = 1000
 		}
 	}
 }
@@ -406,6 +436,7 @@ pm_traditional_looms = {
 
 pm_mechanized_looms = {
 	texture = "gfx/interface/icons/production_method_icons/mechanized_looms.dds"
+
 	unlocking_technologies = {
 		mechanized_workshops
 	}
@@ -417,18 +448,19 @@ pm_mechanized_looms = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 5 # x40 =  200
+			goods_input_tools_add = 5				# x40 =  200
 		}
 
 		level_scaled = {
 			# profit = -200 (break-even when annual laborer wage > 6.9)
-			building_employment_laborers_add = -7500
+			building_employment_laborers_add = -1500
 		}
 	}
 }
 
 pm_automatic_power_looms = {
 	texture = "gfx/interface/icons/production_method_icons/automatic_power_looms.dds"
+
 	unlocking_technologies = {
 		electrical_capacitors
 	}
@@ -440,39 +472,43 @@ pm_automatic_power_looms = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 5 # x40 =  200
-			goods_input_electricity_add = 10 # x30 =  300
+			goods_input_tools_add = 5				# x40 =  200
+			goods_input_electricity_add = 10			# x30 =  300
 		}
 
 		level_scaled = {
 			# profit = -500 (break-even when annual laborer wage > 10.4)
-			building_employment_laborers_add = -12500
+			building_employment_laborers_add = -2500
 		}
 	}
+
 	required_input_goods = electricity
 }
 
 pm_handcrafted_furniture = {
 	texture = "gfx/interface/icons/production_method_icons/furniture_handicraft.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_wood_add = 30 # x20 =  600
-			goods_input_fabric_add = 10 # x20 =  200
+			goods_input_wood_add = 30		# x20 =  600
+			goods_input_fabric_add = 10		# x20 =  200
+
 			# output goods
-			goods_output_furniture_add = 45 # x30 = 1350
+			goods_output_furniture_add = 45	# x30 = 1350
 		}
 
 		level_scaled = {
 			# profit = 550 (6.4)
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
 
 pm_lathe = {
 	texture = "gfx/interface/icons/production_method_icons/lathes.dds"
+
 	unlocking_technologies = {
 		lathe
 	}
@@ -483,22 +519,24 @@ pm_lathe = {
 			goods_input_wood_add = 30
 			goods_input_fabric_add = 10
 			goods_input_tools_add = 5
+
 			# output goods
 			goods_output_furniture_add = 65
 		}
 
 		level_scaled = {
 			# profit = 950 (8.8)
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 16250
-			building_employment_machinists_add = 500
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3250
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 250
 		}
 	}
 }
 
 pm_mechanized_workshops = {
 	texture = "gfx/interface/icons/production_method_icons/mechanized_workshops.dds"
+
 	unlocking_technologies = {
 		mechanized_workshops
 	}
@@ -515,15 +553,16 @@ pm_mechanized_workshops = {
 			goods_input_wood_add = 50
 			goods_input_fabric_add = 10
 			goods_input_tools_add = 10
+
 			# output goods
 			goods_output_furniture_add = 110
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 1500
-			building_employment_machinists_add = 6250
-			building_employment_engineers_add = 3750
+		building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1250
+			building_employment_engineers_add = 750
 		}
 	}
 }
@@ -534,24 +573,27 @@ pm_no_luxuries = {
 
 pm_luxury_furniture = {
 	texture = "gfx/interface/icons/production_method_icons/luxury_furniture.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_hardwood_add = 15
 			goods_input_wood_add = -15
+
 			# output goods
 			goods_output_furniture_add = -25
 			goods_output_luxury_furniture_add = 25
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
+			building_employment_shopkeepers_add = 500
 		}
 	}
 }
 
 pm_precision_tools = {
 	texture = "gfx/interface/icons/production_method_icons/precision_tools.dds"
+
 	unlocking_technologies = {
 		mechanical_tools
 	}
@@ -564,16 +606,17 @@ pm_precision_tools = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_hardwood_add = 25 # x40 = -1000
-			goods_input_tools_add = 10 # x40 = -400
-			goods_input_wood_add = -25 # x20 =  500
+			goods_input_hardwood_add = 25			# x40 = -1000
+			goods_input_tools_add = 10				# x40 = -400
+			goods_input_wood_add = -25				# x20 =  500
+
 			# output goods
-			goods_output_furniture_add = -55 # x30 = -1650
-			goods_output_luxury_furniture_add = 55 # x60 =  3300
+			goods_output_furniture_add = -55			# x30 = -1650
+			goods_output_luxury_furniture_add = 55	# x60 =  3300
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 5000
+			building_employment_shopkeepers_add = 1000
 		}
 	}
 }
@@ -582,8 +625,9 @@ pm_automation_disabled = {
 	texture = "gfx/interface/icons/production_method_icons/no_automation.dds"
 }
 
-pm_watertube_boiler_building_furniture_manufacturies = {
+pm_watertube_boiler_building_furniture_manufactory = {
 	texture = "gfx/interface/icons/production_method_icons/watertube_boiler.dds"
+
 	unlocking_technologies = {
 		watertube_boiler
 	}
@@ -606,13 +650,14 @@ pm_watertube_boiler_building_furniture_manufacturies = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -7500
+			building_employment_laborers_add = -1500
 		}
 	}
 }
 
-pm_rotary_valve_engine_building_furniture_manufacturies = {
+pm_rotary_valve_engine_building_furniture_manufactory = {
 	texture = "gfx/interface/icons/production_method_icons/rotary_valve_engine.dds"
+
 	unlocking_technologies = {
 		rotary_valve_engine
 	}
@@ -635,13 +680,14 @@ pm_rotary_valve_engine_building_furniture_manufacturies = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -10000
+			building_employment_laborers_add = -2000
 		}
 	}
 }
 
-pm_assembly_lines_building_furniture_manufacturies = {
+pm_assembly_lines_building_furniture_manufactory = {
 	texture = "gfx/interface/icons/production_method_icons/assembly_lines.dds"
+
 	unlocking_technologies = {
 		conveyors
 	}
@@ -665,31 +711,35 @@ pm_assembly_lines_building_furniture_manufacturies = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -15000
+			building_employment_laborers_add = -3000
 		}
 	}
+
 	required_input_goods = electricity
 }
 
 pm_forest_glass = {
 	texture = "gfx/interface/icons/production_method_icons/forest_glass.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_wood_add = 30
+
 			# output goods
 			goods_output_glass_add = 30
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
 
 pm_leaded_glass = {
 	texture = "gfx/interface/icons/production_method_icons/leaded_glass.dds"
+
 	unlocking_technologies = {
 		lathe
 	}
@@ -705,20 +755,22 @@ pm_leaded_glass = {
 			# input goods
 			goods_input_wood_add = 20
 			goods_input_lead_add = 10
+
 			# output goods
 			goods_output_glass_add = 40
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 20000
-			building_employment_machinists_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4000
+			building_employment_machinists_add = 500
 		}
 	}
 }
 
 pm_crystal_glass = {
 	texture = "gfx/interface/icons/production_method_icons/crystal_glass.dds"
+
 	unlocking_technologies = {
 		crystal_glass
 	}
@@ -733,21 +785,23 @@ pm_crystal_glass = {
 		workforce_scaled = {
 			# input goods
 			goods_input_lead_add = 35
+
 			# output goods
-			goods_output_glass_add = 70
+			goods_output_glass_add = 60
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 1500
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
 pm_houseware_plastics = {
 	texture = "gfx/interface/icons/production_method_icons/houseware_plastics.dds"
+
 	unlocking_technologies = {
 		plastics
 	}
@@ -761,17 +815,18 @@ pm_houseware_plastics = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_oil_add = 25
-			goods_input_lead_add = 35
+			goods_input_oil_add = 20
+			goods_input_lead_add = 30
+
 			# output goods
-			goods_output_glass_add = 110
+			goods_output_glass_add = 100
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 12500
-			building_employment_machinists_add = 6250
-			building_employment_engineers_add = 3750
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2500
+			building_employment_machinists_add = 1250
+			building_employment_engineers_add = 750
 		}
 	}
 }
@@ -782,23 +837,26 @@ pm_disabled_ceramics = {
 
 pm_ceramics = {
 	texture = "gfx/interface/icons/production_method_icons/ceramics.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_dye_add = 5
+
 			# output goods
-			goods_output_glass_add = -20
-			goods_output_porcelain_add = 20
+			goods_output_glass_add = -10
+			goods_output_porcelain_add = 10
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
+			building_employment_shopkeepers_add = 250
 		}
 	}
 }
 
 pm_bone_china = {
 	texture = "gfx/interface/icons/production_method_icons/bone_china.dds"
+
 	unlocking_technologies = {
 		chemical_bleaching
 	}
@@ -811,14 +869,15 @@ pm_bone_china = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_dye_add = 15
+			goods_input_dye_add = 10
+
 			# output goods
-			goods_output_glass_add = -55
-			goods_output_porcelain_add = 55
+			goods_output_glass_add = -20
+			goods_output_porcelain_add = 30
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 5000
+			building_employment_shopkeepers_add = 500
 		}
 	}
 }
@@ -829,6 +888,7 @@ pm_manual_glassblowing = {
 
 pm_automatic_bottle_blowers = {
 	texture = "gfx/interface/icons/production_method_icons/automated_bottle_blowers.dds"
+
 	unlocking_technologies = {
 		automatic_bottle_blowers
 	}
@@ -846,35 +906,39 @@ pm_automatic_bottle_blowers = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 5
-			goods_input_oil_add = 10
+			goods_input_tools_add = 2
+			goods_input_engines_add = 2
+			goods_input_oil_add = 5
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -12500
+			building_employment_laborers_add = -2500
 		}
 	}
 }
 
 pm_crude_tools = {
 	texture = "gfx/interface/icons/production_method_icons/crude_tools.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_wood_add = 30
+
 			# output goods
-			goods_output_tools_add = 50
+			goods_output_tools_add = 30
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
 
 pm_pig_iron = {
 	texture = "gfx/interface/icons/production_method_icons/pig_iron_tools.dds"
+
 	unlocking_technologies = {
 		steelworking
 	}
@@ -884,14 +948,15 @@ pm_pig_iron = {
 			# input goods
 			goods_input_wood_add = 30
 			goods_input_iron_add = 20
+
 			# output goods
-			goods_output_tools_add = 90
+			goods_output_tools_add = 60
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 20000
-			building_employment_machinists_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4000
+			building_employment_machinists_add = 500
 		}
 	}
 }
@@ -901,21 +966,21 @@ pm_steel = {
 	unlocking_technologies = {
 		mechanical_tools
 	}
-
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_wood_add = 30
 			goods_input_steel_add = 20
+
 			# output goods
-			goods_output_tools_add = 100
+			goods_output_tools_add = 80
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17500
-			building_employment_machinists_add = 2500
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3500
+			building_employment_machinists_add = 500
+			building_employment_engineers_add = 500
 		}
 	}
 }
@@ -925,27 +990,28 @@ pm_rubber_grips = {
 	unlocking_technologies = {
 		vulcanization
 	}
-
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_rubber_add = 10
 			goods_input_steel_add = 30
+
 			# output goods
-			goods_output_tools_add = 120
+			goods_output_tools_add = 110
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
-pm_watertube_boiler_building_tooling_workshops = {
+pm_watertube_boiler_building_tooling_workshop = {
 	texture = "gfx/interface/icons/production_method_icons/watertube_boiler.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 5
@@ -966,13 +1032,14 @@ pm_watertube_boiler_building_tooling_workshops = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -7500
+			building_employment_laborers_add = -1500
 		}
 	}
 }
 
-pm_rotary_valve_engine_building_tooling_workshops = {
+pm_rotary_valve_engine_building_tooling_workshop = {
 	texture = "gfx/interface/icons/production_method_icons/rotary_valve_engine.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -993,16 +1060,17 @@ pm_rotary_valve_engine_building_tooling_workshops = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -10000
+			building_employment_laborers_add = -2000
 		}
 	}
 }
 
-pm_assembly_lines_building_tooling_workshops = {
+pm_assembly_lines_building_tooling_workshop = {
 	texture = "gfx/interface/icons/production_method_icons/assembly_lines.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
-			state_pollution_generation_add = 10
+			state_pollution_generation_add = 5
 		}
 	}
 
@@ -1021,25 +1089,28 @@ pm_assembly_lines_building_tooling_workshops = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -15000
+			building_employment_laborers_add = -3000
 		}
 	}
+
 	required_input_goods = electricity
 }
 
 pm_pulp_pressing = {
 	texture = "gfx/interface/icons/production_method_icons/pulp_pressing.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_wood_add = 30
+
 			# output goods
-			goods_output_paper_add = 80
+			goods_output_paper_add = 40
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 22500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4500
 		}
 	}
 }
@@ -1061,14 +1132,15 @@ pm_sulfite_pulping = {
 			# input goods
 			goods_input_wood_add = 30
 			goods_input_sulfur_add = 10
+
 			# output goods
-			goods_output_paper_add = 120
+			goods_output_paper_add = 70
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 20000
-			building_employment_machinists_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4000
+			building_employment_machinists_add = 500
 		}
 	}
 }
@@ -1091,21 +1163,23 @@ pm_bleached_paper = {
 			goods_input_wood_add = 30
 			goods_input_sulfur_add = 10
 			goods_input_dye_add = 10
+
 			# output goods
-			goods_output_paper_add = 160
+			goods_output_paper_add = 100
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
-pm_watertube_boiler_building_paper_mills = {
+pm_watertube_boiler_building_paper_mill = {
 	texture = "gfx/interface/icons/production_method_icons/watertube_boiler.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 5
@@ -1128,13 +1202,14 @@ pm_watertube_boiler_building_paper_mills = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -7500
+			building_employment_laborers_add = -1500
 		}
 	}
 }
 
-pm_rotary_valve_engine_building_paper_mills = {
+pm_rotary_valve_engine_building_paper_mill = {
 	texture = "gfx/interface/icons/production_method_icons/rotary_valve_engine.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -1157,7 +1232,7 @@ pm_rotary_valve_engine_building_paper_mills = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -10000
+			building_employment_laborers_add = -2000
 		}
 	}
 }
@@ -1175,16 +1250,17 @@ pm_artificial_fertilizers = {
 			# input goods
 			goods_input_sulfur_add = 30
 			goods_input_iron_add = 10
+
 			# output goods
 			goods_output_fertilizer_add = 90
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 1500
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
@@ -1205,16 +1281,17 @@ pm_improved_fertilizer = {
 		workforce_scaled = {
 			goods_input_sulfur_add = 30
 			goods_input_iron_add = 30
+
 			# output goods
 			goods_output_fertilizer_add = 140
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 10000
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1000
 		}
 	}
 }
@@ -1237,16 +1314,17 @@ pm_nitrogen_fixation = {
 			goods_input_sulfur_add = 40
 			goods_input_oil_add = 20
 			goods_input_iron_add = 30
+
 			# output goods
 			goods_output_fertilizer_add = 200
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 5000
-			building_employment_machinists_add = 10000
-			building_employment_engineers_add = 7500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1500
 		}
 	}
 }
@@ -1268,16 +1346,17 @@ pm_leblanc_process = {
 			# input goods
 			goods_input_sulfur_add = 20
 			goods_input_fertilizer_add = 20
+
 			# output goods
 			goods_output_explosives_add = 50
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
@@ -1300,16 +1379,17 @@ pm_ammonia-soda_process = {
 			goods_input_sulfur_add = 30
 			goods_input_fertilizer_add = 30
 			goods_input_paper_add = 10
+
 			# output goods
 			goods_output_explosives_add = 80
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 12500
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2500
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 1000
 		}
 	}
 }
@@ -1332,16 +1412,17 @@ pm_vacuum_evaporation = {
 			goods_input_sulfur_add = 40
 			goods_input_fertilizer_add = 40
 			goods_input_paper_add = 20
+
 			# output goods
 			goods_output_explosives_add = 110
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 10000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 1000
 		}
 	}
 }
@@ -1365,23 +1446,26 @@ pm_brine_electrolysis = {
 			goods_input_fertilizer_add = 50
 			goods_input_paper_add = 30
 			goods_input_electricity_add = 20
+
 			# output goods
 			goods_output_explosives_add = 150
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 5000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 7500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 1500
 		}
 	}
+
 	required_input_goods = electricity
 }
 
 pm_dye_production = {
 	texture = "gfx/interface/icons/production_method_icons/synthetic_dyes.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 5
@@ -1393,16 +1477,17 @@ pm_dye_production = {
 			# input goods
 			goods_input_sulfur_add = 20
 			goods_input_fertilizer_add = 30
+
 			# output goods
 			goods_output_dye_add = 80
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 5000
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 10000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1000
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 2000
 		}
 	}
 }
@@ -1413,6 +1498,7 @@ pm_no_artificial_fibers = {
 
 pm_rayon = {
 	texture = "gfx/interface/icons/production_method_icons/rayon.dds"
+
 	unlocking_technologies = {
 		art_silk
 	}
@@ -1420,23 +1506,24 @@ pm_rayon = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_wood_add = 40
+			goods_input_wood_add = 10
+
 			# output goods
-			goods_output_dye_add = -40
-			goods_output_silk_add = 40
+			goods_output_dye_add = -10
+			goods_output_silk_add = 30
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_laborers_add = -5000
-			building_employment_machinists_add = 2500
-			building_employment_engineers_add = 2500
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = 1000
 		}
 	}
 }
 
 pm_blister_steel_process = {
 	texture = "gfx/interface/icons/production_method_icons/blister_steel_process.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -1448,16 +1535,17 @@ pm_blister_steel_process = {
 			# input goods
 			goods_input_iron_add = 40
 			goods_input_coal_add = 30
+
 			# output goods
 			goods_output_steel_add = 65
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17500
-			building_employment_machinists_add = 3750
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3500
+			building_employment_machinists_add = 750
+			building_employment_engineers_add = 250
 		}
 	}
 }
@@ -1479,22 +1567,24 @@ pm_bessemer_process = {
 			# input goods
 			goods_input_iron_add = 60
 			goods_input_coal_add = 30
+
 			# output goods
 			goods_output_steel_add = 90
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
 pm_open_hearth_process = {
 	texture = "gfx/interface/icons/production_method_icons/open_hearth_process.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 20
@@ -1510,22 +1600,24 @@ pm_open_hearth_process = {
 			# input goods
 			goods_input_iron_add = 90
 			goods_input_coal_add = 30
+
 			# output goods
 			goods_output_steel_add = 120
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 12500
-			building_employment_machinists_add = 6250
-			building_employment_engineers_add = 3750
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2500
+			building_employment_machinists_add = 1250
+			building_employment_engineers_add = 750
 		}
 	}
 }
 
 pm_electric_arc_process = {
 	texture = "gfx/interface/icons/production_method_icons/electric_arc_process.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 25
@@ -1542,23 +1634,26 @@ pm_electric_arc_process = {
 			goods_input_iron_add = 100
 			goods_input_coal_add = 30
 			goods_input_electricity_add = 30
+
 			# output goods
 			goods_output_steel_add = 150
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 10000
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1000
 		}
 	}
+
 	required_input_goods = electricity
 }
 
-pm_watertube_boiler_building_steel_mills = {
+pm_watertube_boiler_building_steel_mill = {
 	texture = "gfx/interface/icons/production_method_icons/watertube_boiler.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 5
@@ -1577,13 +1672,14 @@ pm_watertube_boiler_building_steel_mills = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -7500
+			building_employment_laborers_add = -1500
 		}
 	}
 }
 
-pm_rotary_valve_engine_building_steel_mills = {
+pm_rotary_valve_engine_building_steel_mill = {
 	texture = "gfx/interface/icons/production_method_icons/rotary_valve_engine.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -1602,13 +1698,14 @@ pm_rotary_valve_engine_building_steel_mills = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -10000
+			building_employment_laborers_add = -2000
 		}
 	}
 }
 
 pm_steam_engines = {
 	texture = "gfx/interface/icons/production_method_icons/steamworks.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -1618,20 +1715,22 @@ pm_steam_engines = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_steel_add = 30
+
 			goods_output_engines_add = 40
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 12500
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2500
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
 pm_electric_engines = {
 	texture = "gfx/interface/icons/production_method_icons/electric_engines.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 5
@@ -1647,22 +1746,25 @@ pm_electric_engines = {
 			# input goods
 			goods_input_steel_add = 40
 			goods_input_electricity_add = 30
+
 			# output goods
 			goods_output_engines_add = 80
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 10000
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1000
 		}
 	}
+
 	required_input_goods = electricity
 }
 
 pm_diesel_engines = {
 	texture = "gfx/interface/icons/production_method_icons/diesel_engines.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -1678,55 +1780,23 @@ pm_diesel_engines = {
 			# input goods
 			goods_input_steel_add = 50
 			goods_input_oil_add = 50
+
 			# output goods
 			goods_output_engines_add = 120
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 7500
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 7500
-		}
-	}
-}
-
-pm_automobiles_disabled = {
-	texture = "gfx/interface/icons/production_method_icons/no_automobiles.dds"
-}
-
-pm_automobile_production = {
-	texture = "gfx/interface/icons/production_method_icons/automobiles.dds"
-	state_modifiers = {
-		workforce_scaled = {
-			state_pollution_generation_add = 10
-		}
-	}
-
-	unlocking_technologies = {
-		combustion_engine
-	}
-
-	building_modifiers = {
-		workforce_scaled = {
-			# input goods
-			goods_output_engines_add = -20
-			goods_input_rubber_add = 10
-			goods_input_oil_add = 20
-			# output goods
-			goods_output_automobiles_add = 25
-		}
-
-		level_scaled = {
-			# employment
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1500
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1500
 		}
 	}
 }
 
 pm_watertube_boiler_building_motor_industry = {
 	texture = "gfx/interface/icons/production_method_icons/watertube_boiler.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 5
@@ -1745,14 +1815,15 @@ pm_watertube_boiler_building_motor_industry = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -2500
-			building_employment_machinists_add = -2500
+			building_employment_laborers_add = -500
+			building_employment_machinists_add = -500
 		}
 	}
 }
 
 pm_rotary_valve_engine_building_motor_industry = {
 	texture = "gfx/interface/icons/production_method_icons/rotary_valve_engine.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -1771,8 +1842,8 @@ pm_rotary_valve_engine_building_motor_industry = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -5000
-			building_employment_machinists_add = -2500
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = -500
 		}
 	}
 }
@@ -1798,30 +1869,67 @@ pm_assembly_lines_building_motor_industry = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -7500
-			building_employment_machinists_add = -2500
+			building_employment_laborers_add = -1500
+			building_employment_machinists_add = -500
 		}
 	}
+
+	required_input_goods = electricity
+}
+
+pm_assembly_lines_building_automotive_industry = {
+	texture = "gfx/interface/icons/production_method_icons/assembly_lines.dds"
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 15
+		}
+	}
+
+	unlocking_technologies = {
+		conveyors
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_tools_add = 5
+			goods_input_oil_add = 5
+			goods_input_electricity_add = 5
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = -1500
+		}
+	}
+
 	required_input_goods = electricity
 }
 
 pm_basic_shipbuilding = {
 	texture = "gfx/interface/icons/production_method_icons/wooden_ships.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_ship_construction_add = 5
+		}
+	}
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_steel_add = 40
-			goods_input_engines_add = 20
+			goods_input_wood_add = 40
+			goods_input_fabric_add = 20
+
 			# output goods
-			goods_output_cargo_ship_add = 65
+			goods_output_clippers_add = 40
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17750
-			building_employment_machinists_add = 3750
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3500
+			building_employment_machinists_add = 750
+			building_employment_engineers_add = 250
 		}
 	}
 }
@@ -1832,28 +1940,43 @@ pm_complex_shipbuilding = {
 		screw_frigate
 	}
 
+	country_modifiers = {
+		workforce_scaled = {
+			country_ship_construction_add = 10
+		}
+	}
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_steel_add = 50
-			goods_input_aluminium_add = 25
-			goods_input_engines_add = 30
+			goods_input_wood_add = 20
+			goods_input_hardwood_add = 20
+			goods_input_fabric_add = 20
+			goods_input_engines_add = 5
+
 			# output goods
-			goods_output_cargo_ship_add = 110
+			goods_output_clippers_add = 70
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
 pm_metal_shipbuilding = {
 	texture = "gfx/interface/icons/production_method_icons/reinforced_steam_ships.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_ship_construction_add = 15
+		}
+	}
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -1867,28 +1990,35 @@ pm_metal_shipbuilding = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_steel_add = 50
-			goods_input_aluminium_add = 25
-			goods_input_engines_add = 30
-			goods_input_diesel_add = 20
+			goods_input_steel_add = 30
+			goods_input_coal_add = 10
+			goods_input_engines_add = 10
+
 			# output goods
-			goods_output_cargo_ship_add = 160
+			goods_output_steamers_add = 65
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 10000
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1000
 		}
 	}
 }
 
 pm_arc_welding_shipbuilding = {
 	texture = "gfx/interface/icons/production_method_icons/arc_welded_steam_ships.dds"
+
 	unlocking_technologies = {
 		arc_welding
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_ship_construction_add = 20
+		}
 	}
 
 	state_modifiers = {
@@ -1900,22 +2030,23 @@ pm_arc_welding_shipbuilding = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_steel_add = 60
-			goods_input_aluminium_add = 45
-			goods_input_engines_add = 50
-			goods_input_diesel_add = 50
+			goods_input_steel_add = 30
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+
 			# output goods
-			goods_output_cargo_ship_add = 250
+			goods_output_steamers_add = 80
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 5000
-			building_employment_machinists_add = 10000
-			building_employment_engineers_add = 7500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1500
 		}
 	}
+
 	required_input_goods = electricity
 }
 
@@ -1925,124 +2056,184 @@ pm_no_military_shipbuilding = {
 
 pm_military_shipbuilding_wooden = {
 	texture = "gfx/interface/icons/production_method_icons/military_shipbuilding_wooden.dds"
-	building_modifiers = {
-		workforce_scaled = {
-			#input goods
-			goods_input_steel_add = 40
-			goods_input_engines_add = 20
-			goods_input_chips_add = 10
-			# output goods
-			goods_output_warships_add = 70
-		}
 
+	country_modifiers = {
+		workforce_scaled = {
+			country_ship_construction_add = 2
+		}
+	}
+
+	building_modifiers = {
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17750
-			building_employment_machinists_add = 3750
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3500
+			building_employment_machinists_add = 750
+			building_employment_engineers_add = 250
 		}
 	}
 }
 
 pm_military_shipbuilding_wooden_2 = {
 	texture = "gfx/interface/icons/production_method_icons/military_shipbuilding_wooden_2.dds"
+
 	unlocking_technologies = {
 		screw_frigate
 	}
 
-	building_modifiers = {
+	country_modifiers = {
 		workforce_scaled = {
-			#input goods
-			goods_input_steel_add = 50
-			goods_input_engines_add = 20
-			goods_input_computers_add = 10
-			# output goods
-			goods_output_warships_add = 90
+			country_ship_construction_add = 5
 		}
+	}
 
+	building_modifiers = {
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
 pm_military_shipbuilding_steam = {
 	texture = "gfx/interface/icons/production_method_icons/military_shipbuilding_steam.dds"
+
 	unlocking_technologies = {
 		ironclad_tech
 	}
 
-	building_modifiers = {
+	country_modifiers = {
 		workforce_scaled = {
-			#input goods
-			goods_input_steel_add = 60
-			goods_input_engines_add = 25
-			goods_input_computers_add = 20
-			# output goods
-			goods_output_warships_add = 150
+			country_ship_construction_add = 10
 		}
+	}
 
+	building_modifiers = {
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 12500
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2500
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 1000
 		}
 	}
 }
 
 pm_military_shipbuilding_steam_2 = {
 	texture = "gfx/interface/icons/production_method_icons/military_shipbuilding_steam_2.dds"
+
 	unlocking_technologies = {
 		arc_welding
 	}
 
+	country_modifiers = {
+		workforce_scaled = {
+			country_ship_construction_add = 15
+		}
+	}
+
+	building_modifiers = {
+		level_scaled = {
+			# employment
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+
+pm_automobile_production = {
+	texture = "gfx/interface/icons/production_method_icons/automobiles.dds"
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	unlocking_technologies = {
+		combustion_engine
+	}
+
 	building_modifiers = {
 		workforce_scaled = {
-			#input
-			goods_input_steel_add = 60
-			goods_input_engines_add = 25
-			goods_input_computers_add = 50
+			# input goods
+			goods_input_engines_add = 10 # 600
+			goods_input_rubber_add = 5 # 200
+			goods_input_oil_add = 5 # 200
+
 			# output goods
-			goods_output_warships_add = 200
+			goods_output_automobiles_add = 30 # 3000
 		}
 
 		level_scaled = {
-			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 10000
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1000
 		}
 	}
-	required_input_goods = electricity
+}
+
+pm_mass_automobile_production = {
+	texture = "gfx/interface/icons/production_method_icons/standardized_automobiles.dds"
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	unlocking_technologies = {
+		compression_ignition
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_engines_add = 10 # 600
+			goods_input_rubber_add = 10 # 400
+			goods_input_oil_add = 10 # 400
+
+			# output goods
+			goods_output_automobiles_add = 50 # 5000
+		}
+
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1500
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1500
+		}
+	}
+}
+
+pm_no_aeroplane_production = {
+	texture = "gfx/interface/icons/production_method_icons/no_aeroplanes.dds"
 }
 
 pm_aeroplane_production = {
 	texture = "gfx/interface/icons/production_method_icons/aeroplanes.dds"
+
+	unlocking_technologies = {
+		military_aviation
+	}
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_engines_add = 10
-			goods_input_hardwood_add = 20
-			goods_input_fabric_add = 20
-			goods_input_oil_add = 20
+			goods_input_hardwood_add = 4
+			goods_input_fabric_add = 4
+
 			# output goods
-			goods_output_aeroplanes_add = 50
+			goods_output_automobiles_add = -10
+			goods_output_aeroplanes_add = 10
 		}
 
 		level_scaled = {
-			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 7500
-			building_employment_machinists_add = 10000
-			building_employment_engineers_add = 5000
+			building_employment_engineers_add = 250
 		}
 	}
 }
@@ -2053,6 +2244,7 @@ pm_no_tank_production = {
 
 pm_tank_production = {
 	texture = "gfx/interface/icons/production_method_icons/tanks.dds"
+
 	unlocking_technologies = {
 		mobile_armor
 	}
@@ -2060,17 +2252,15 @@ pm_tank_production = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_engines_add = 10
-			goods_input_steel_add = 20
-			goods_input_oil_add = 10
-			goods_output_aeroplanes_add = -10
+			goods_input_steel_add = 5
+
 			# output goods
-			goods_output_tanks_add = 40
+			goods_output_automobiles_add = -20
+			goods_output_tanks_add = 20
 		}
 
 		level_scaled = {
-			# employment
-			building_employment_engineers_add = 2500
+			building_employment_engineers_add = 250
 		}
 	}
 }
@@ -2083,14 +2273,15 @@ pm_telephones = {
 			goods_input_rubber_add = 20
 			goods_input_lead_add = 20
 			goods_input_tools_add = 10
+
 			goods_output_telephones_add = 60
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 7500
-			building_employment_machinists_add = 10000
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1500
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
 		}
 	}
 }
@@ -2104,7 +2295,6 @@ pm_radios = {
 	unlocking_technologies = {
 		radio
 	}
-
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_electricity_add = 50
@@ -2113,34 +2303,38 @@ pm_radios = {
 		}
 
 		level_scaled = {
-			building_employment_engineers_add = 2500
+			building_employment_engineers_add = 500
 		}
 	}
+
 	required_input_goods = electricity
 }
 
 pm_muskets = {
 	texture = "gfx/interface/icons/production_method_icons/muskets.dds"
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
 			goods_input_iron_add = 10
 			goods_input_hardwood_add = 10
+
 			# output goods
 			goods_output_small_arms_add = 30
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 20000
-			building_employment_machinists_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 4000
+			building_employment_machinists_add = 500
 		}
 	}
 }
 
 pm_rifles = {
 	texture = "gfx/interface/icons/production_method_icons/rifles.dds"
+
 	unlocking_technologies = {
 		rifling
 	}
@@ -2151,21 +2345,23 @@ pm_rifles = {
 			goods_input_steel_add = 10
 			goods_input_hardwood_add = 10
 			goods_input_tools_add = 5
+
 			# output goods
 			goods_output_small_arms_add = 50
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17750
-			building_employment_machinists_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3500
+			building_employment_machinists_add = 1000
 		}
 	}
 }
 
 pm_repeaters = {
 	texture = "gfx/interface/icons/production_method_icons/repeaters.dds"
+
 	unlocking_technologies = {
 		repeaters
 	}
@@ -2176,22 +2372,24 @@ pm_repeaters = {
 			goods_input_steel_add = 20
 			goods_input_hardwood_add = 10
 			goods_input_tools_add = 10
+
 			# output goods
 			goods_output_small_arms_add = 70
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
 pm_bolt_action_rifles = {
 	texture = "gfx/interface/icons/production_method_icons/bolt_action_rifles.dds"
+
 	unlocking_technologies = {
 		bolt_action_rifles
 	}
@@ -2203,16 +2401,17 @@ pm_bolt_action_rifles = {
 			goods_input_hardwood_add = 10
 			goods_input_tools_add = 20
 			goods_input_oil_add = 10
+
 			# output goods
 			goods_output_small_arms_add = 100
 		}
 
 		level_scaled = {
 			# employment
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 12500
-			building_employment_machinists_add = 6250
-			building_employment_engineers_add = 3750
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2500
+			building_employment_machinists_add = 1250
+			building_employment_engineers_add = 750
 		}
 	}
 }
@@ -2223,6 +2422,7 @@ pm_no_artillery_production = {
 
 pm_cannons = {
 	texture = "gfx/interface/icons/production_method_icons/artillery_production.dds"
+
 	unlocking_technologies = {
 		artillery
 	}
@@ -2232,22 +2432,24 @@ pm_cannons = {
 			# input goods
 			goods_input_iron_add = 15
 			goods_input_hardwood_add = 10
+
 			# output goods
 			goods_output_artillery_add = 25
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 17750
-			building_employment_machinists_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3500
+			building_employment_machinists_add = 1000
 		}
 	}
 }
 
 pm_smoothbores = {
 	texture = "gfx/interface/icons/production_method_icons/smoothbores.dds"
+
 	unlocking_technologies = {
-		mechanized_warfare
+		shell_gun
 	}
 
 	building_modifiers = {
@@ -2255,21 +2457,23 @@ pm_smoothbores = {
 			# input goods
 			goods_input_iron_add = 25
 			goods_input_hardwood_add = 15
+
 			# output goods
 			goods_output_artillery_add = 45
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 16250
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 1250
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3250
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 250
 		}
 	}
 }
 
 pm_breech_loaders = {
 	texture = "gfx/interface/icons/production_method_icons/breech_loading_artillery_production.dds"
+
 	unlocking_technologies = {
 		breech_loading_artillery
 	}
@@ -2280,21 +2484,23 @@ pm_breech_loaders = {
 			goods_input_steel_add = 25
 			goods_input_hardwood_add = 10
 			goods_input_tools_add = 10
+
 			# output goods
 			goods_output_artillery_add = 65
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 12500
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2750
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
 pm_recoiled_barrels = {
 	texture = "gfx/interface/icons/production_method_icons/recoil_mechanism_artillery_production.dds"
+
 	unlocking_technologies = {
 		automatic_machine_guns
 	}
@@ -2305,21 +2511,23 @@ pm_recoiled_barrels = {
 			goods_input_steel_add = 40
 			goods_input_tools_add = 20
 			goods_input_oil_add = 10
+
 			# output goods
 			goods_output_artillery_add = 90
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 10000
-			building_employment_machinists_add = 7500
-			building_employment_engineers_add = 5000
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2500
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 750
 		}
 	}
 }
 
 pm_rotary_valve_engine_building_arms_industry = {
 	texture = "gfx/interface/icons/production_method_icons/rotary_valve_engine.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -2336,13 +2544,14 @@ pm_rotary_valve_engine_building_arms_industry = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -10000
+			building_employment_laborers_add = -2000
 		}
 	}
 }
 
 pm_assembly_lines_building_arms_industry = {
 	texture = "gfx/interface/icons/production_method_icons/assembly_lines.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -2360,14 +2569,16 @@ pm_assembly_lines_building_arms_industry = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -12500
+			building_employment_laborers_add = -2500
 		}
 	}
+
 	required_input_goods = electricity
 }
 
 pm_percussion_caps = {
 	texture = "gfx/interface/icons/production_method_icons/percussion_caps.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -2379,21 +2590,23 @@ pm_percussion_caps = {
 			# input goods
 			goods_input_explosives_add = 20
 			goods_input_lead_add = 20
+
 			# output goods
 			goods_output_ammunition_add = 50
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 15000
-			building_employment_machinists_add = 5000
-			building_employment_engineers_add = 2500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 500
 		}
 	}
 }
 
 pm_explosive_shells = {
 	texture = "gfx/interface/icons/production_method_icons/explosive_shells.dds"
+
 	unlocking_technologies = {
 		dynamite
 	}
@@ -2409,21 +2622,23 @@ pm_explosive_shells = {
 			# input goods
 			goods_input_explosives_add = 40
 			goods_input_lead_add = 30
+
 			# output goods
 			goods_output_ammunition_add = 90
 		}
 
 		level_scaled = {
-			building_employment_shopkeepers_add = 2500
-			building_employment_laborers_add = 12500
-			building_employment_machinists_add = 6250
-			building_employment_engineers_add = 3750
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2500
+			building_employment_machinists_add = 1250
+			building_employment_engineers_add = 750
 		}
 	}
 }
 
-pm_rotary_valve_engine_building_munition_plants = {
+pm_rotary_valve_engine_building_munition_plant = {
 	texture = "gfx/interface/icons/production_method_icons/rotary_valve_engine.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -2440,13 +2655,14 @@ pm_rotary_valve_engine_building_munition_plants = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -10000
+			building_employment_laborers_add = -2000
 		}
 	}
 }
 
-pm_assembly_lines_building_munition_plants = {
+pm_assembly_lines_building_munition_plant = {
 	texture = "gfx/interface/icons/production_method_icons/assembly_lines.dds"
+
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -2464,8 +2680,9 @@ pm_assembly_lines_building_munition_plants = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -15000
+			building_employment_laborers_add = -2500
 		}
 	}
+
 	required_input_goods = electricity
 }

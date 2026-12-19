@@ -65,7 +65,7 @@ hpx_organization.1 = { # IMF
 	}
 	after = {
 		set_variable = { name = requested_debt}
-		bpm_refresh_parties = yes
+		update_party_support = yes
 	}
 }
 hpx_organization.2 = { # EU
@@ -231,21 +231,15 @@ hpx_organization.3 = {
 		ai_chance = { base = 200}
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_iberia_old = {
 				AND = {
-					sr:region_iberia = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_iberia = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -259,7 +253,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_iberia
+						is_in_geographic_region = iberia_old
 					}
 					NOT = {has_variable = eu_member}
 					is_active_in_diplomatic_play = no
@@ -275,21 +269,15 @@ hpx_organization.3 = {
 		ai_chance = { base = 200}
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_baltic_old = {
 				AND = {
-					sr:region_baltic = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_baltic = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -303,7 +291,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_baltic
+						is_in_geographic_region = baltic_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no
@@ -319,21 +307,15 @@ hpx_organization.3 = {
 		name = hpx_organization.3.c
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_italy_old = {
 				AND = {
-					sr:region_italy = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_italy = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -347,7 +329,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_italy
+						is_in_geographic_region = italy_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no
@@ -363,21 +345,15 @@ hpx_organization.3 = {
 		name = hpx_organization.3.d
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_north_germany_old = {
 				AND = {
-					sr:region_north_germany = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_north_germany = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -391,7 +367,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_north_germany
+						is_in_geographic_region = north_germany_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no
@@ -407,21 +383,15 @@ hpx_organization.3 = {
 		ai_chance = { base = 100}
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_south_germany_old = {
 				AND = {
-					sr:region_south_germany = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_south_germany = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -435,7 +405,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_south_germany
+						is_in_geographic_region = south_germany_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no
@@ -451,24 +421,15 @@ hpx_organization.3 = {
 		ai_chance = { base = 200}
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_rhine_old = {
 				AND = {
-					sr:region_rhine = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_rhine = {
-						any_scope_country = {
-							AND = {
-								NOT = {has_variable = eu_member}
-								is_active_in_diplomatic_play = no
-								is_at_war = no
-								is_subject = no
-
-							}
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -482,7 +443,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_rhine
+						is_in_geographic_region = rhine_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no
@@ -542,21 +503,15 @@ hpx_organization.3 = {
 		ai_chance = { base = 150}
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_danubia_old = {
 				AND = {
-					sr:region_danubia = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_danubia = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -570,7 +525,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_danubia
+						is_in_geographic_region = danubia_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no
@@ -586,21 +541,15 @@ hpx_organization.3 = {
 		ai_chance = { base = 100}
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_poland_old = {
 				AND = {
-					sr:region_poland = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_poland = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -614,7 +563,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_poland
+						is_in_geographic_region = poland_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no
@@ -630,21 +579,15 @@ hpx_organization.3 = {
 		name = hpx_organization.3.j
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_north_sea_old = {
 				AND = {
-					sr:region_north_sea_coast = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_north_sea_coast = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -658,7 +601,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_north_sea_coast
+						is_in_geographic_region = north_sea_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no
@@ -674,21 +617,15 @@ hpx_organization.3 = {
 		name = hpx_organization.3.k
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_france_old = {
 				AND = {
-					sr:region_france = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_france = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -702,7 +639,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_france
+						is_in_geographic_region = france_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no
@@ -718,21 +655,15 @@ hpx_organization.3 = {
 		name = hpx_organization.3.l
 		show_as_unavailable = {always = yes}
 		trigger = {
-			any_country = {
+			any_country_in_occitania_old = {
 				AND = {
-					sr:region_occitania = {
-						any_scope_state = {
-							is_capital = yes
-						}
+					any_scope_state = {
+						is_capital = yes
 					}
-					sr:region_occitania = {
-						any_scope_country = {
-							NOT = {has_variable = eu_member}
-							is_active_in_diplomatic_play = no
-							is_at_war = no
-							is_subject = no
-						}
-					}
+					NOT = {has_variable = eu_member}
+					is_active_in_diplomatic_play = no
+					is_at_war = no
+					is_subject = no
 				}
 			}
 			NOT = {has_modifier = ec_cooldown}
@@ -746,7 +677,7 @@ hpx_organization.3 = {
 			limit = {
 				AND = {
 					capital = {
-						region = sr:region_occitania
+						is_in_geographic_region = occitania_old
 					}
 					is_active_in_diplomatic_play = no
 					is_at_war = no

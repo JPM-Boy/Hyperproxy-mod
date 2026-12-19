@@ -5,16 +5,16 @@
 # PROLETARIAN IGS
 
 bpm_ig_is_revolutionary_socialist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_revolutionary_socialist"
+	custom_description = {
+		text = "bpm_ig_is_revolutionary_socialist_tooltip"
 		has_ideology = ideology:ideology_gov_radical_proletarian
 		bpm_ig_is_anarchist = no
 	}
 }
 
 bpm_ig_is_anarchist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_anarchist"
+	custom_description = {
+		text = "bpm_ig_is_anarchist_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_dop_anarchist
 			has_ideology = ideology:ideology_dop_anarcho_syndicalist
@@ -23,8 +23,8 @@ bpm_ig_is_anarchist = {
 }
 
 bpm_ig_is_radical_socialist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_radical_socialist"
+	custom_description = {
+		text = "bpm_ig_is_radical_socialist_tooltip"
 		OR = {
 			bpm_ig_is_revolutionary_socialist = yes
 			bpm_ig_is_anarchist = yes
@@ -33,8 +33,8 @@ bpm_ig_is_radical_socialist = {
 }
 
 bpm_ig_is_reformist_socialist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_reformist_socialist"
+	custom_description = {
+		text = "bpm_ig_is_reformist_socialist_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_gov_moderate_proletarian
 		}
@@ -42,8 +42,8 @@ bpm_ig_is_reformist_socialist = {
 }
 
 bpm_ig_is_syndicalist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_syndicalist"
+	custom_description = {
+		text = "bpm_ig_is_syndicalist_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_dop_anarcho_syndicalist
 			has_ideology = ideology:ideology_dop_syndicalist
@@ -53,8 +53,8 @@ bpm_ig_is_syndicalist = {
 }
 
 bpm_ig_is_party_socialist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_party_socialist"
+	custom_description = {
+		text = "bpm_ig_is_party_socialist_tooltip"
 		OR = {
 			is_interest_group_type = ig_reformist_communist
 			bpm_ig_is_revolutionary_socialist = yes
@@ -65,7 +65,7 @@ bpm_ig_is_party_socialist = {
 }
 
 hpx_ig_is_maoist = {
-	custom_tooltip = {
+	custom_description = {
 		text = "tooltip_hpx_ig_is_maoist"
 		OR = {
 			has_ideology = ideology:ideology_ultramaoism
@@ -78,8 +78,8 @@ hpx_ig_is_maoist = {
 }
 
 bpm_ig_is_authoritarian_socialist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_authoritarian_socialist"
+	custom_description = {
+		text = "bpm_ig_is_authoritarian_socialist_tooltip"
 		bpm_ig_is_socialist = yes
 		OR = {
 			has_ideology = ideology:ideology_dop_party_socialist
@@ -89,8 +89,8 @@ bpm_ig_is_authoritarian_socialist = {
 }
 
 bpm_ig_is_moderate_socialist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_moderate_socialist"
+	custom_description = {
+		text = "bpm_ig_is_moderate_socialist_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_eco_agrarian_socialist
 			AND = {
@@ -105,8 +105,8 @@ bpm_ig_is_moderate_socialist = {
 }
 
 bpm_ig_is_proletarian_socialist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_proletarian_socialist"
+	custom_description = {
+		text = "bpm_ig_is_proletarian_socialist_tooltip"
 		OR = {
 			bpm_ig_is_party_socialist = yes
 			bpm_ig_is_anarchist = yes
@@ -116,8 +116,8 @@ bpm_ig_is_proletarian_socialist = {
 }
 
 bpm_ig_is_socialist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_socialist"
+	custom_description = {
+		text = "bpm_ig_is_socialist_tooltip"
 		OR = {
 			bpm_ig_is_proletarian_socialist = yes
 			has_ideology = ideology:ideology_eco_agrarian_socialist
@@ -126,13 +126,13 @@ bpm_ig_is_socialist = {
 }
 
 bpm_ig_is_proletarian = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_proletarian"
+	custom_description = {
+		text = "bpm_ig_is_proletarian_tooltip"
 		OR = {
 			AND = {
 				is_interest_group_type = ig_trade_unions
 				owner = { 
-					NOT = { has_law = law_type:law_state_controlled_labor_unions }
+					NOT = { has_law = law_type:law_corporatized_unions }
 				}
 			}
 			bpm_ig_is_proletarian_socialist = yes
@@ -141,8 +141,8 @@ bpm_ig_is_proletarian = {
 }
 
 bpm_ig_is_labor = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_labor"
+	custom_description = {
+		text = "bpm_ig_is_labor_tooltip"
 		OR = {
 			bpm_ig_is_socialist = yes
 			bpm_ig_is_proletarian = yes
@@ -151,8 +151,8 @@ bpm_ig_is_labor = {
 }
 
 bpm_ig_is_actually_desiring_socialism = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_actually_desiring_socialism"
+	custom_description = {
+		text = "bpm_ig_is_actually_desiring_socialism_tooltip"
 		bpm_ig_is_socialist = yes
 		bpm_ig_is_moderate_socialist = no
 	}
@@ -161,7 +161,7 @@ bpm_ig_is_actually_desiring_socialism = {
 bpm_ig_is_socialist_trade_unions = {
 	is_interest_group_type = ig_trade_unions
 	OR = {
-		leader ?= { bpm_leader_is_socialist = yes }
+		bpm_ig_is_socialist = yes
 		has_ideology = ideology:ideology_dop_syndical_unionist
 	}
 }
@@ -169,8 +169,8 @@ bpm_ig_is_socialist_trade_unions = {
 # AGRARIAN IGS
 
 bpm_ig_is_agrarian = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_agrarian"
+	custom_description = {
+		text = "bpm_ig_is_agrarian_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_eco_agrarian_socialist
 			has_ideology = ideology:ideology_eco_modern_agrarian
@@ -189,7 +189,7 @@ bpm_ig_is_agrarian = {
 
 bpm_ig_wants_small_government = {
 	custom_tooltip = {
-		text = "tooltip_bpm_ig_wants_small_government"
+		text = "bpm_ig_wants_small_government_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_sta_minimal_state
 			has_ideology = ideology:ideology_sta_decentralized_state
@@ -200,8 +200,8 @@ bpm_ig_wants_small_government = {
 }
 
 bpm_ig_is_pro_serfdom = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_pro_serfdom"
+	custom_description = {
+		text = "bpm_ig_is_pro_serfdom_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_eco_serf_economy
 			has_ideology = ideology:ideology_eco_trad_isolationist
@@ -212,7 +212,7 @@ bpm_ig_is_pro_serfdom = {
 
 bpm_ig_is_pro_slavery = {
 	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_pro_serfdom"
+		text = "bpm_ig_is_pro__is_pro_serfdom"
 		OR = {
 			has_ideology = ideology:ideology_eco_slave_economy
 			has_ideology = ideology:ideology_eco_debt_serf_economy
@@ -222,8 +222,8 @@ bpm_ig_is_pro_slavery = {
 }
 
 bpm_ig_is_colonialist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_pro_serfdom"
+	custom_description = {
+		text = "bpm_ig_is_pro_serfdom_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_eco_colonialist
 			has_ideology = ideology:ideology_eco_slave_colonialist
@@ -234,8 +234,8 @@ bpm_ig_is_colonialist = {
 # LIBERAL IGS
 
 bpm_ig_is_democrat = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_democrat"
+	custom_description = {
+		text = "bpm_ig_is_democrat_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_dop_radical_democrat
 			has_ideology = ideology:ideology_dop_moderate_democrat
@@ -245,8 +245,8 @@ bpm_ig_is_democrat = {
 }
 
 bpm_ig_is_republican = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_republican"
+	custom_description = {
+		text = "bpm_ig_is_republican_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_gov_liberal_republican
 			has_ideology = ideology:ideology_gov_radical_republican
@@ -255,8 +255,8 @@ bpm_ig_is_republican = {
 }
 
 bpm_ig_is_radical_liberal = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_radical_liberal"
+	custom_description = {
+		text = "bpm_ig_is_radical_liberal_tooltip"
 		OR = {
 			is_interest_group_type = ig_prog
 			AND = {
@@ -269,8 +269,8 @@ bpm_ig_is_radical_liberal = {
 }
 
 bpm_ig_is_moderate_liberal = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_moderate_liberal"
+	custom_description = {
+		text = "bpm_ig_is_moderate_liberal_tooltip"
 		OR = {
 			is_interest_group_type = ig_liberal
 			has_ideology = ideology:ideology_dop_moderate_democrat
@@ -280,8 +280,8 @@ bpm_ig_is_moderate_liberal = {
 }
 
 bpm_ig_is_non_religious = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_non_religious"
+	custom_description = {
+		text = "bpm_ig_is_non_religious_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_rel_radical_secularist
 			# has_ideology = ideology:ideology_rel_secularist
@@ -291,20 +291,20 @@ bpm_ig_is_non_religious = {
 }
 
 bpm_ig_is_liberal = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_liberal"
+	custom_description = {
+		text = "bpm_ig_is_liberal_tooltip"
 		OR = {
 			bpm_ig_is_radical_liberal = yes
 			bpm_ig_is_moderate_liberal = yes
-			is_interest_group_type = ig_neolib
+			is_interest_group_type = ig_neoliberal
 			is_interest_group_type = ig_classical_liberal
 		}
 	}
 }
 
 bpm_ig_is_radical_left = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_radical_left"
+	custom_description = {
+		text = "bpm_ig_is_radical_left_tooltip"
 		OR = {
 			bpm_ig_is_radical_liberal = yes
 			bpm_ig_is_socialist = yes
@@ -313,8 +313,8 @@ bpm_ig_is_radical_left = {
 }
 
 bpm_ig_is_abolitionist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_abolitionist"
+	custom_description = {
+		text = "bpm_ig_is_abolitionist_tooltip"
 		OR = {
 			bpm_ig_is_radical_left = yes
 			has_ideology = ideology:ideology_eco_modern_agrarian
@@ -324,8 +324,8 @@ bpm_ig_is_abolitionist = {
 }
 
 bpm_ig_is_left_wing = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_left_wing"
+	custom_description = {
+		text = "bpm_ig_is_left_wing_tooltip"
 		OR = {
 			is_interest_group_type = ig_socdem
 			bpm_ig_is_liberal = yes
@@ -346,8 +346,8 @@ hpx_ig_is_left_wing_in_liberal_country = {
 }
 
 bpm_ig_is_pro_public_welfare = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_pro_welfare"
+	custom_description = {
+		text = "bpm_ig_is_pro_public_welfare_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_wel_public_welfare
 			has_ideology = ideology:ideology_wel_expanded_public_welfare
@@ -356,10 +356,10 @@ bpm_ig_is_pro_public_welfare = {
 }
 
 bpm_ig_is_market_liberal = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_market_liberal"
+	custom_description = {
+		text = "bpm_ig_is_market_liberal_tooltip"
 		OR = {
-			is_interest_group_type = ig_neolib
+			is_interest_group_type = ig_neoliberal
 			has_ideology = ideology:ideology_eco_laissez_faire
 			leader ?= { 
 				has_ideology = ideology:ideology_market_liberal
@@ -368,11 +368,22 @@ bpm_ig_is_market_liberal = {
 	}
 }
 
+bpm_ig_is_feminist = {
+	custom_description = {
+		text = "bpm_ig_is_feminist_tooltip"
+		OR = {
+			has_ideology = ideology:ideology_fem_gender_egalitarian
+			leader ?= { 
+				has_ideology = ideology:ideology_feminist
+			}
+		}
+	}
+}
 # CONSERVATIVE IGS
 
 bpm_ig_is_religious = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_religious"
+	custom_description = {
+		text = "bpm_ig_is_religious_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_rel_moralist
 			has_ideology = ideology:ideology_rel_radical_moralist
@@ -381,8 +392,8 @@ bpm_ig_is_religious = {
 }
 
 bpm_ig_is_anti_welfare = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_anti_welfare"
+	custom_description = {
+		text = "bpm_ig_is_anti_welfare_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_eco_laissez_faire
 			has_ideology = ideology:ideology_wel_market_welfare
@@ -392,17 +403,17 @@ bpm_ig_is_anti_welfare = {
 }
 
 bpm_ig_is_mainstream_conservative = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_mainstream_conservative"
+	custom_description = {
+		text = "bpm_ig_is_mainstream_conservative_tooltip"
 		is_interest_group_type = ig_cons
 	}
 }
 
 bpm_ig_is_liberal_conservative = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_liberal_conservative"
+	custom_description = {
+		text = "bpm_ig_is_liberal_conservative_tooltip"
 		OR = {
-			is_interest_group_type = ig_neolib
+			is_interest_group_type = ig_neoliberal
 			is_interest_group_type = ig_classical_liberal
 			AND = {
 				is_interest_group_type = ig_cons
@@ -421,8 +432,8 @@ bpm_ig_is_paternalistic = {
 }
 
 bpm_ig_is_non_paternal_conservative = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_non_paternal_conserative"
+	custom_description = {
+		text = "bpm_ig_is_non_paternal_conservative_tooltip"
 		is_interest_group_type = ig_cons
 		#NOT = { has_ideology = ideology:ideology_wel_paternalistic_welfare }
 		bpm_ig_is_paternalistic = no
@@ -431,8 +442,8 @@ bpm_ig_is_non_paternal_conservative = {
 }
 
 bpm_ig_is_moderate_conservative = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_moderate_conservative"
+	custom_description = {
+		text = "bpm_ig_is_moderate_conservative_tooltip"
 		OR = {
 			bpm_ig_is_mainstream_conservative = yes
 			has_ideology = ideology:ideology_dop_authoritarian_democrat
@@ -442,8 +453,8 @@ bpm_ig_is_moderate_conservative = {
 }
 
 bpm_ig_is_militaristic = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_militaristic"
+	custom_description = {
+		text = "bpm_ig_is_militaristic_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_mil_ultramilitarist
 			has_ideology = ideology:ideology_jingoist
@@ -458,7 +469,7 @@ bpm_ig_is_militaristic = {
 
 bpm_ig_is_patriotic = {
 	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_patriotic"
+		text = "bpm_ig_is_patriotic_tooltip"
 		OR = {
 			bpm_ig_is_militaristic = yes
 			has_ideology = ideology:ideology_mil_frontier_expansion
@@ -470,8 +481,8 @@ bpm_ig_is_patriotic = {
 }
 
 bpm_ig_is_sexist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_sexist"
+	custom_description = {
+		text = "bpm_ig_is_sexist_tooltip"
 		OR = {
 			bpm_ig_is_very_sexist = yes
 			has_ideology = ideology:ideology_fem_benevolent_sexism
@@ -480,8 +491,8 @@ bpm_ig_is_sexist = {
 }
 
 bpm_ig_is_very_sexist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_very_sexist"
+	custom_description = {
+		text = "bpm_ig_is_very_sexist_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_fem_patriarchal
 			has_ideology = ideology:ideology_fem_moderate_patriarchal
@@ -493,8 +504,8 @@ bpm_ig_is_very_sexist = {
 }
 
 bpm_ig_is_monarchist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_monarchist"
+	custom_description = {
+		text = "bpm_ig_is_monarchist_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_gov_radical_monarchist
 			has_ideology = ideology:ideology_gov_moderate_monarchist
@@ -503,8 +514,8 @@ bpm_ig_is_monarchist = {
 }
 
 bpm_ig_is_anti_democratic = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_anti_democratic"
+	custom_description = {
+		text = "bpm_ig_is_anti_democratic_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_dop_technocrat
 			has_ideology = ideology:ideology_dop_meritocratic_autocrat
@@ -514,7 +525,6 @@ bpm_ig_is_anti_democratic = {
 			has_ideology = ideology:ideology_dop_autocrat
 			has_ideology = ideology:ideology_dop_party_socialist
 			has_ideology = ideology:ideology_dop_dissent
-			has_ideology = ideology:ideology_dop_organic_power
 		}
 	}
 }
@@ -522,15 +532,15 @@ bpm_ig_is_anti_democratic = {
 # TRADITIONALIST IGS
 
 bpm_ig_is_theocratic = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_theocratic"
+	custom_description = {
+		text = "bpm_ig_is_theocratic_tooltip"
 		has_ideology = ideology:ideology_gov_theocrat
 	}
 }
 
 bpm_ig_is_traditionalist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_traditionalist"
+	custom_description = {
+		text = "bpm_ig_is_traditionalist_tooltip"
 		bpm_ig_is_left_wing = no
 		OR = {
 			bpm_ig_is_theocratic = yes
@@ -549,8 +559,8 @@ bpm_ig_is_traditionalist = {
 # FASCIST IGS
 
 bpm_ig_is_fascist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_fascist"
+	custom_description = {
+		text = "bpm_ig_is_fascist_tooltip"
 		is_interest_group_type = ig_fascist
 	}
 }
@@ -567,7 +577,7 @@ bpm_ig_is_radical_right = {
 
 bpm_ig_is_right_wing = {
 	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_right_wing"
+		text = "bpm_ig_is_right_wing_tooltip"
 		OR = {
 			bpm_ig_is_radical_right = yes
 			bpm_ig_is_moderate_conservative = yes
@@ -578,15 +588,15 @@ bpm_ig_is_right_wing = {
 # INSTITUTIONAL IGS
 
 bpm_ig_is_ideological = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_ideological"
+	custom_description = {
+		text = "bpm_ig_is_ideological_tooltip"
 		bpm_ig_is_institutional = no
 	}
 }
 
 bpm_ig_is_institutional = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_institutional"
+	custom_description = {
+		text = "bpm_tip_bpm_ig_is_institutional"
 		OR = {
 			is_interest_group_type = ig_armed_forces
 			is_interest_group_type = ig_devout
@@ -603,8 +613,8 @@ bpm_ig_is_institutional = {
 }
 
 bpm_ig_is_urban_institutional = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_urban_institutional"
+	custom_description = {
+		text = "bpm_ig_is_urban_institutional_tooltip"
 		OR = {
 			is_interest_group_type = ig_industrialists
 			is_interest_group_type = ig_intelligentsia
@@ -615,8 +625,8 @@ bpm_ig_is_urban_institutional = {
 }
 
 bpm_ig_is_rural_institutional = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_rural_institutional"
+	custom_description = {
+		text = "bpm_ig_is_rural_institutional_tooltip"
 		OR = {
 			is_interest_group_type = ig_devout
 			is_interest_group_type = ig_landowners
@@ -626,8 +636,8 @@ bpm_ig_is_rural_institutional = {
 }
 
 bpm_ig_is_state_institutional = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_state_institutional"
+	custom_description = {
+		text = "bpm_ig_is_state_institutional_tooltip"
 		OR = {
 			is_interest_group_type = ig_armed_forces
 			is_interest_group_type = ig_petty_bourgeoisie
@@ -637,15 +647,15 @@ bpm_ig_is_state_institutional = {
 			}
 			AND = {
 				is_interest_group_type = ig_trade_unions
-				owner = { has_law = law_type:law_state_controlled_labor_unions }
+				owner = { has_law = law_type:law_corporatized_unions }
 			}
 		}
 	}
 }
 
 bpm_ig_is_upper_institutional = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_upper_institutional"
+	custom_description = {
+		text = "bpm_ig_is_upper_institutional_tooltip"
 		OR = {
 			is_interest_group_type = ig_industrialists
 			is_interest_group_type = ig_landowners
@@ -654,8 +664,8 @@ bpm_ig_is_upper_institutional = {
 }
 
 bpm_ig_is_middle_institutional = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_middle_institutional"
+	custom_description = {
+		text = "bpm_ig_is_middle_institutional_tooltip"
 		OR = {
 			is_interest_group_type = ig_armed_forces
 			is_interest_group_type = ig_devout
@@ -666,8 +676,8 @@ bpm_ig_is_middle_institutional = {
 }
 
 bpm_ig_is_lower_institutional = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_lower_institutional"
+	custom_description = {
+		text = "bpm_ig_is_lower_institutional_tooltip"
 		OR = {
 			is_interest_group_type = ig_rural_folk
 			is_interest_group_type = ig_trade_unions
@@ -678,8 +688,8 @@ bpm_ig_is_lower_institutional = {
 # CROSS-IDEOLOGY STANCES
 
 bpm_ig_is_isolationist = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_isolationist"
+	custom_description = {
+		text = "bpm_ig_is_isolationist_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_eco_autarky
 			has_ideology = ideology:ideology_eco_trad_isolationist
@@ -690,8 +700,8 @@ bpm_ig_is_isolationist = {
 }
 
 bpm_ig_is_hawkish = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_hawkish"
+	custom_description = {
+		text = "bpm_ig_is_hawkish_tooltip"
 		OR = {
 			bpm_ig_is_very_hawkish = yes
 			has_ideology = ideology:ideology_mil_patriotic
@@ -702,8 +712,8 @@ bpm_ig_is_hawkish = {
 }
 
 bpm_ig_is_very_hawkish = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_very_hawkish"
+	custom_description = {
+		text = "bpm_ig_is_very_hawkish_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_jingoist
 			has_ideology = ideology:ideology_mil_ultramilitarist
@@ -712,8 +722,8 @@ bpm_ig_is_very_hawkish = {
 }
 
 bpm_ig_is_doveish = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_doveish"
+	custom_description = {
+		text = "bpm_ig_is_doveish_tooltip"
 		OR = {
 			has_ideology = ideology:ideology_mil_patriotic_liberal
 			has_ideology = ideology:ideology_mil_defensive_patriot
@@ -726,22 +736,22 @@ bpm_ig_is_doveish = {
 # IG POPULARITY
 
 bpm_ig_is_unpopular = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_unpopular"
+	custom_description = {
+		text = "bpm_ig_is_unpopular_tooltip"
 		bpm_ig_is_prominent = no
 		bpm_ig_is_popular = no
 	}
 }
 bpm_ig_is_popular = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_popular"
+	custom_description = {
+		text = "bpm_ig_is_popular_tooltip"
 		interest_group_population_percentage >= 0.01
 		#bpm_ig_is_prominent = no
 	}
 }
 bpm_ig_is_prominent = {
-	custom_tooltip = {
-		text = "tooltip_bpm_ig_is_prominent"
+	custom_description = {
+		text = "bpm_ig_is_prominent_tooltip"
 		interest_group_population_percentage >= 0.1
 	}
 }
@@ -829,7 +839,7 @@ bpm_ig_enabled = {
 
 # EVENT SPECIFIC TRIGGERS
 bpm_ig_can_have_radical_leader_1848 = {
-	leader ?= { bpm_leader_is_radical_leftist = no }
+	bpm_ig_is_radical_left = no
 	OR = {
 		is_interest_group_type = ig_rural_folk
 		is_interest_group_type = ig_intelligentsia

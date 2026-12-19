@@ -61,7 +61,7 @@ interest_group_ig_minority_pol_str_mult = {
 	decimals = 0
 }
 
-interest_group_ig_fascists_pol_str_mult = {
+interest_group_ig_fascist_pol_str_mult = {
 	color = neutral
 	percent = yes
 	decimals = 0
@@ -331,52 +331,20 @@ interest_group_ig_new_leftism_pop_attraction_mult = {
 # ███████    ██    ██   ██    ██    ███████
 
 
-state_pop_pol_str_add = {
+REPLACE_OR_CREATE:state_pop_pol_str_add = {
 	color = neutral
 	decimals = 2
 }
 
-state_birth_rate_mult = {
+REPLACE_OR_CREATE:state_birth_rate_mult = {
 	color=good
 	percent = yes
 	decimals = 2
 }
 
-state_laborers_investment_pool_contribution_add={
-    decimals=0
-    color=good
-    percent=yes
-    game_data={
-        ai_value=0
-    }
-}
 
-state_machinists_investment_pool_contribution_add={
-    decimals=0
-    color=good
-    percent=yes
-    game_data={
-        ai_value=0
-    }
-}
 
-state_engineers_investment_pool_contribution_add={
-    decimals=0
-    color=good
-    percent=yes
-    game_data={
-        ai_value=0
-    }
-}
 
-state_shopkeepers_investment_pool_contribution_add={
-    decimals=0
-    color=good
-    percent=yes
-    game_data={
-        ai_value=0
-    }
-}
 
 
 
@@ -441,14 +409,6 @@ building_employment_clerks_mult = {
 	decimals = 2
 }
 
-state_peasants_education_access_add={
-	decimals=0
-	color=good
-	percent=yes
-	game_data={
-		ai_value=0
-	}
-}
 
 state_farmers_education_access_add={
 	decimals=0
@@ -531,29 +491,5 @@ state_academics_education_access_add={
 	}
 }
 
-state_laborers_investment_pool_efficiency_mult = {
-	decimals=0
-	color=good
-	percent=yes
-	game_data={
-		ai_value=0
-	}
-}
 
-state_machinists_investment_pool_efficiency_mult = {
-	decimals=0
-	color=good
-	percent=yes
-	game_data={
-		ai_value=0
-	}
-}
 
-state_engineers_investment_pool_efficiency_mult = {
-	decimals=0
-	color=good
-	percent=yes
-	game_data={
-		ai_value=0
-	}
-}

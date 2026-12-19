@@ -1,9 +1,10 @@
 ﻿GLOBAL = {
 	bpm_set_vanilla_ideologies_list = yes
 	setup_space_race_lists = yes
-	every_country = { 
-		bpm_setup_country = yes
-	}
+	every_country = {
+        hpx_setup_techs = yes
+        bpm_setup_country = yes
+    }
 
 	bpm_setup_global_laws_varlists = yes
 
@@ -11,13 +12,26 @@
 		bpm_update_exe_ideology = yes
 	}
 
+    every_country = {
+        limit = {
+            OR = {
+                has_law = law_type:law_shareholder_voting
+                has_law = law_type:law_majoritarian_voting
+                has_law = law_type:law_hybrid_voting
+                has_law = law_type:law_pluralist_voting
+                has_law = law_type:law_referendum_voting
+            }
+        }
+        set_institution_investment_level = {
+            institution = institution_suffrage
+            level = 3
+        }
+    }
+
 	every_country = {
 		activate_law = law_type:law_all_labor_unions_allowed
 	}
 
-	every_country = {
-		bpm_refresh_parties = yes
-	}
 	every_country = {
 		trigger_event = {
     		id = hpx_misc.1

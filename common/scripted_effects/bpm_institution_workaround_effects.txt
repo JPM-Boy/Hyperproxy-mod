@@ -30,31 +30,35 @@ bpm_suffrage_institution_workaround = {
 bpm_all_suffrage_institution_workaround = {
 	bpm_remove_suffrage_workaround_modifiers = yes
 	bpm_suffrage_institution_workaround = {
-		VARIABLE = law_universal_suffrage
+		VARIABLE = law_shareholder_voting
 	}
 	bpm_suffrage_institution_workaround = {
-		VARIABLE = law_landed_voting
+		VARIABLE = law_hybrid_voting
 	}
 	bpm_suffrage_institution_workaround = {
-		VARIABLE = law_wealth_voting
+		VARIABLE = law_majoritarian_voting
 	}
 	bpm_suffrage_institution_workaround = {
-		VARIABLE = law_census_voting
+		VARIABLE = law_pluralist_voting
 	}
-	if = {
+    bpm_suffrage_institution_workaround = {
+        VARIABLE = law_referendum_voting
+    }
+    if = {
 		limit = {
 			has_variable = bpm_minister_of_suffrage
+bpm_minister_of_suffrage
 		}
 		if = {
 			limit = {
-				var:bpm_minister_of_suffrage.interest_group = {
+				var:bpm_minister_of_suffrage.interest_group ?= {
 					OR = {
-						is_interest_group_type = ig_anarchists
-						is_interest_group_type = ig_socialists
-						is_interest_group_type = ig_revolutionist_socialists
-						is_interest_group_type = ig_agrarian_populists
-						is_interest_group_type = ig_reformist_socialists
-						is_interest_group_type = ig_radicals
+						is_interest_group_type = ig_anarchist
+						is_interest_group_type = ig_new_leftism
+						is_interest_group_type = ig_orthodox_communist
+						is_interest_group_type = ig_ecologist
+						is_interest_group_type = ig_reformist_communist
+						is_interest_group_type = ig_prog
 					}
 				}
 			}
@@ -65,9 +69,9 @@ bpm_all_suffrage_institution_workaround = {
 		}
 		if = {
 			limit = {
-				var:bpm_minister_of_suffrage.interest_group = {
+				var:bpm_minister_of_suffrage.interest_group ?= {
 					OR = {
-						is_interest_group_type = ig_agrarian_populists
+						is_interest_group_type = ig_ecologist
 						is_interest_group_type = ig_rural_folk
 					}
 				}
@@ -79,9 +83,9 @@ bpm_all_suffrage_institution_workaround = {
 		}
 		if = {
 			limit = {
-				var:bpm_minister_of_suffrage.interest_group = {
+				var:bpm_minister_of_suffrage.interest_group ?= {
 					OR = {
-						is_interest_group_type = ig_anarchists
+						is_interest_group_type = ig_anarchist
 					} 
 				} 
 			} 
@@ -93,12 +97,13 @@ bpm_all_suffrage_institution_workaround = {
 
 		if = {
 			limit = {
-				var:bpm_minister_of_suffrage.interest_group = {
+				var:bpm_minister_of_suffrage.interest_group ?= {
 					OR = {
 						is_interest_group_type = ig_trade_unions
-						is_interest_group_type = ig_revolutionist_socialists
-						is_interest_group_type = ig_socialists
-					}
+                        is_interest_group_type = ig_new_leftism
+                        is_interest_group_type = ig_orthodox_communist
+                        is_interest_group_type = ig_reformist_communist
+                    }
 				} 
 			} 
 			add_modifier = {
@@ -108,7 +113,7 @@ bpm_all_suffrage_institution_workaround = {
 		}
 		if = {
 			limit = {
-				var:bpm_minister_of_suffrage.interest_group = {
+				var:bpm_minister_of_suffrage.interest_group ?= {
 					OR = {
 						is_interest_group_type = ig_industrialists
 					} 
@@ -121,7 +126,7 @@ bpm_all_suffrage_institution_workaround = {
 		}
 		if = {
 			limit = {
-				var:bpm_minister_of_suffrage.interest_group = {
+				var:bpm_minister_of_suffrage.interest_group ?= {
 					OR = {
 						is_interest_group_type = ig_landowners
 					} 
@@ -134,7 +139,7 @@ bpm_all_suffrage_institution_workaround = {
 		}
 		if = {
 			limit = {
-				var:bpm_minister_of_suffrage.interest_group = {
+				var:bpm_minister_of_suffrage.interest_group ?= {
 					OR = {
 						is_interest_group_type = ig_intelligentsia
 					} 
@@ -224,7 +229,10 @@ bpm_all_centralization_institution_workaround = {
 	bpm_centralization_institution_workaround = {
 		VARIABLE = law_federated
 	}
-	bpm_centralization_institution_colony_workaround = {
+    bpm_centralization_institution_workaround = {
+        VARIABLE = law_localism
+    }
+    bpm_centralization_institution_colony_workaround = {
 		VARIABLE = law_confederated
 	}
 	bpm_centralization_institution_colony_workaround = {
@@ -240,6 +248,6 @@ bpm_all_centralization_institution_workaround = {
 }
 
 bpm_institution_workaround_effect = {
-	bpm_all_suffrage_institution_workaround = yes
+	#bpm_all_suffrage_institution_workaround = yes
 	bpm_all_centralization_institution_workaround = yes
 }

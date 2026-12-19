@@ -8,33 +8,56 @@ hpx_add_movement_interaction = {
 # wip
 
 #---
-hpx_do_hpx_liberal_split = {
-	ig:ig_classical_liberal = {set_interest_group_name = ig_hpx_classical_liberal}
-	hpx_add_movement_interaction = { int = hpx_liberal_split }
-	trigger_event = { id = hpx_movement_evolution.1 days = 31 }
+hpx_do_liberal_split = {
+    ig:ig_classical_liberal = {set_interest_group_name = ig_hpx_classical_liberal}
+    hpx_add_movement_interaction = { int = hpx_liberal_split }
+    trigger_event = { id = hpx_movement_evolution.1 days = 31 }
+    bpm_initialize_modern_libs = yes
 }
-hpx_do_hpx_communist_split = {
+hpx_do_academia_split = {
+	hpx_add_movement_interaction = { int = hpx_academia_split }
+    bpm_initialize_academia = yes
+}
+hpx_do_revisionist_split = {
 	ig:ig_orthodox_communist = {set_interest_group_name = ig_hpx_orthodox_communist}
-	hpx_add_movement_interaction = { int = hpx_communist_split }
+	hpx_add_movement_interaction = { int = hpx_revisionist_split }
 	trigger_event = { id = hpx_movement_evolution.2 days = 31 }
+    bpm_initialize_reformist_communist = yes
 }
-hpx_do_hpx_counterculture_split = {
-	hpx_add_movement_interaction = { int = hpx_counterculture_split }
+hpx_do_anarchist_split = {
+	hpx_add_movement_interaction = { int = hpx_anarchist_split }
 	trigger_event = { id = hpx_movement_evolution.3 days = 31 }
+    bpm_initialize_anarchist = yes
 }
-hpx_do_hpx_military_split = {
-	hpx_add_movement_interaction = { int = hpx_militar_modernizer }
+hpx_do_new_left_split = {
+	hpx_add_movement_interaction = { int = hpx_new_left_split }
+    bpm_initialize_new_leftism = yes
 }
-hpx_do_hpx_capital_split = {
+hpx_do_security_split = {
+	hpx_add_movement_interaction = { int = hpx_security_split }
+    bpm_initialize_security = yes
+}
+hpx_do_unions_split = {
+	hpx_add_movement_interaction = { int = hpx_trade_union_split }
+    bpm_initialize_trade_unions = yes
+}
+hpx_do_industrial_split = {
 	ig:ig_intelligentsia = {set_interest_group_name = ig_hpx_small_business}
-	hpx_add_movement_interaction = { int = hpx_capital_modernizer }
+	hpx_add_movement_interaction = { int = hpx_industrial_split }
+    bpm_initialize_industrialists = yes
 }
-hpx_do_hpx_environmental_split = {
+hpx_do_environmental_split = {
 	ig:ig_rural_folk = {set_interest_group_name = ig_agricultural_interests}
-	hpx_add_movement_interaction = { int = hpx_environmental_mov }
+	hpx_add_movement_interaction = { int = hpx_environmental_split }
 	trigger_event = { id = hpx_movement_evolution.4 days = 31 }
+    bpm_initialize_ecologist = yes
 }
-hpx_do_hpx_neoliberal_split = {
+hpx_do_neoliberal_split = {
+	hpx_add_movement_interaction = { int = hpx_neoliberal_split }
+	trigger_event = { id = hpx_movement_evolution.5 days = 31 }
+    bpm_initialize_neoliberal = yes
+}
+hpx_do_neocon_split = {
 	ig:ig_cons = {set_interest_group_name = ig_social_cons}
 	if = {
 		limit = { owner = c:USA }
@@ -42,10 +65,9 @@ hpx_do_hpx_neoliberal_split = {
 	} else = {
 		ig:ig_reactionary = {set_interest_group_name = ig_natcons}
 	}
-	hpx_add_movement_interaction = { int = hpx_neoliberal_mov }
-	trigger_event = { id = hpx_movement_evolution.5 days = 31 }
+	hpx_add_movement_interaction = { int = hpx_neocon_split }
+    bpm_initialize_neocon = yes
 }
-
 
 hpx_do_ai_splits = {
 	random_political_movement = {
@@ -153,125 +175,126 @@ hpx_do_ai_splits = {
 			value = scope:hpx_movement_communist
 		}
 	}
+
 	if = {
 		limit = {
 			has_variable = hpx_neoliberal_movement
-			OR = {
-				ig:ig_cons = {
-					has_variable = hpx_movement_neoliberal_pressure
-				}
-				ig:ig_reactionary = {
-					has_variable = hpx_movement_neoliberal_pressure
-				}
-			}
 			var:hpx_neoliberal_movement.political_movement_support > 0.15
 
 			NOT = {
-				hpx_has_movement_interaction = { int = hpx_neoliberal_mov }
+				hpx_has_movement_interaction = { int = hpx_neoliberal_split }
 			}
 		}
-		hpx_do_hpx_neoliberal_split = yes
-	}
-	if = {
+		hpx_do_neoliberal_split = yes
+	} #NEOLIBERAL SPLIT
+    if = {
+        limit = {
+            has_variable = hpx_neoliberal_movement
+            var:hpx_neoliberal_movement.political_movement_support > 0.15
+
+            NOT = {
+                hpx_has_movement_interaction = { int = hpx_neocon_split }
+            }
+        }
+        hpx_do_neocon_split = yes
+    } #NEOCON SPLIT
+    if = {
 		limit = {
 			has_variable = hpx_environmental_movement
-			OR = {
-				ig:ig_rural_folk = {
-					has_variable = hpx_movement_environmental_pressure
-				}
-			}
-
 			var:hpx_environmental_movement.political_movement_support > 0.15
 
 			NOT = {
-				hpx_has_movement_interaction = { int = hpx_environmental_mov }
+				hpx_has_movement_interaction = { int = hpx_environmental_split }
 			}
 		}
-		hpx_do_hpx_environmental_split = yes
-	}
+		hpx_do_environmental_split = yes
+	} #ECOLOGIST SPLIT
 	if = {
 		limit = {
 			has_variable = hpx_capital_modernizer_movement
-			OR = {
-				ig:ig_industrialists = {
-					has_variable = hpx_movement_capital_modernizer_pressure
-				}
-			}
-
 			var:hpx_capital_modernizer_movement.political_movement_support > 0.15
 
 			NOT = {
-				hpx_has_movement_interaction = { int = hpx_capital_modernizer }
+				hpx_has_movement_interaction = { int = hpx_trade_union_split }
 			}
 		}
-		hpx_do_hpx_capital_split = yes
-	}
-	if = {
+		hpx_do_unions_split = yes
+	} #TRADE UNIONS
+    if = {
+        limit = {
+            has_variable = hpx_capital_modernizer_movement
+            var:hpx_capital_modernizer_movement.political_movement_support > 0.15
+
+            NOT = {
+                hpx_has_movement_interaction = { int = hpx_industrial_split }
+            }
+        }
+        hpx_do_industrial_split = yes
+    } #INDUSTRIALISTS
+    if = {
 		limit = {
 			has_variable = hpx_military_modernizer_movement
-			OR = {
-				ig:ig_armed_forces = {
-					has_variable = hpx_movement_military_modernizer_pressure
-				}
-			}
-
 			var:hpx_military_modernizer_movement.political_movement_support > 0.15
 
 			NOT = {
-				hpx_has_movement_interaction = { int = hpx_militar_modernizer }
+				hpx_has_movement_interaction = { int = hpx_security_split }
 			}
 		}
-		hpx_do_hpx_military_split = yes
-	}
+        hpx_do_security_split = yes
+	} #SECURITY
 	if = {
 		limit = {
 			has_variable = hpx_counterculture_movement
-			OR = {
-				ig:ig_socdem = {
-					has_variable = hpx_movement_counterculture_pressure
-				}
-			}
-
 			var:hpx_counterculture_movement.political_movement_support > 0.15
 
 			NOT = {
-				hpx_has_movement_interaction = { int = hpx_counterculture_split }
+				hpx_has_movement_interaction = { int = hpx_anarchist_split }
 			}
 		}
-		hpx_do_hpx_counterculture_split = yes
-	}
-	if = {
+		hpx_do_anarchist_split = yes
+	} #ANARCHIST
+    if = {
+        limit = {
+            has_variable = hpx_counterculture_movement
+            var:hpx_counterculture_movement.political_movement_support > 0.15
+
+            NOT = {
+                hpx_has_movement_interaction = { int = hpx_new_left_split }
+            }
+        }
+        hpx_do_new_left_split = yes
+    } #NEW LEFT
+    if = {
 		limit = { 
 			has_variable = hpx_liberal_movement
-			OR = {
-				ig:ig_classical_liberal = {
-					has_variable = hpx_movement_liberal_pressure
-				}
-			}
-
 			var:hpx_liberal_movement.political_movement_support > 0.15
 
 			NOT = {
 				hpx_has_movement_interaction = { int = hpx_liberal_split }
 			}
 		}
-		hpx_do_hpx_liberal_split = yes
+		hpx_do_liberal_split = yes
+	}
+    if = {
+		limit = {
+			has_variable = hpx_liberal_movement
+			var:hpx_liberal_movement.political_movement_support > 0.15
+
+			NOT = {
+				hpx_has_movement_interaction = { int = hpx_academia_split }
+			}
+		}
+		hpx_do_academia_split = yes
 	}
 	if = {
 		limit = {
 			has_variable = hpx_communist_movement
-			OR = {
-				ig:ig_orthodox_communist = {
-					has_variable = hpx_communist_movement_pressure
-				}
-			}
-
 			var:hpx_communist_movement.political_movement_support > 0.15
 
 			NOT = {
-				hpx_has_movement_interaction = { int = hpx_communist_split }
+				hpx_has_movement_interaction = { int = hpx_revisionist_split }
 			}
 		}
-		hpx_do_hpx_communist_split = yes
-	}
+        hpx_do_revisionist_split = yes
+	} #REVISIONIST
 }

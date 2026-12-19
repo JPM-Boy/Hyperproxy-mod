@@ -1,156 +1,145 @@
-﻿# Soviet Unity
+﻿# Soviet Unity (REWORKED)
 je_hpx_soviet_unity = {
-	icon = "gfx/interface/icons/timed_modifier_icons/RUS.dds"
+    icon = "gfx/interface/icons/timed_modifier_icons/RUS.dds"
 
-	group = je_group_internal_affairs
+    group = je_group_internal_affairs
 
-	is_shown_when_inactive = {
-		c:RUS = root
-		c:RUS = {
-			has_law = law_type:law_council_republic
-		}
-	}
+    is_shown_when_inactive = {
+        c:RUS ?= THIS
+        has_law = law_type:law_council_republic
+    }
 
-	possible = {
-		c:RUS = {
-			has_law = law_type:law_council_republic
-		}
-	}
-	scripted_button = RUS_dissolution_button_key
-	scripted_button = RUS_confederalism_button_key
+    scripted_button = HPX_RUS_dissolution_button_key
+    scripted_button = HPX_RUS_confederalism_button_key
 
-	weight = 200
+    possible = {
+        has_law = law_type:law_council_republic
+    }
 
-	status_desc = {
-		first_valid = {
-			triggered_desc = {
-				desc = soviet_unity_80
-				trigger = {
-					global_var:soviet_unity >= 80
-				}
-			}
-			triggered_desc = {
-				desc = soviet_unity_60
-				trigger = {
-					global_var:soviet_unity >= 60
-				}
-			}
-			triggered_desc = {
-				desc = soviet_unity_40
-				trigger = {
-					global_var:soviet_unity >= 40
-				}
-			}
-			triggered_desc = {
-				desc = soviet_unity_20
-				trigger = {
-					global_var:soviet_unity >= 20
-				}
-			}
-			triggered_desc = {
-				desc = soviet_unity_0
-				trigger = {
-					global_var:soviet_unity >= 0
-				}
-			}
-		}
-	}
+    immediate = {
+        set_global_variable = {
+            name = hpx_soviet_unity
+            value = 50
+        }
+        set_global_variable = {
+            name = hpx_soviet_decadence
+            value = -2.5
+        }
+        set_global_variable = {
+            name = hpx_soviet_unity_autonomy
+            value = 0
+        }
+        set_global_variable = {
+            name = hpx_soviet_collapse
+            value = 0
+        }
+        set_global_variable = {
+            name = hpx_communist_nations_modifier
+            value = hpx_communist_nations
+        }
+        calculate_russian_radical_progress = yes
+    }
 
-	immediate = {
-		set_global_variable = {
-			name = soviet_unity
-			value = 50
-		}
-		set_global_variable = {
-			name = soviet_decadence
-			value = -2.5
-		}
-		set_global_variable = {
-			name = soviet_unity_autonomy
-			value = 0
-		}
-		set_global_variable = {
-			name = soviet_collapse
-			value = 0
-		}
-		set_global_variable = {
-			name = communist_nations_modifier
-			value = hpx_communist_nations
-		}
-		calculate_russian_radical_progress = yes
-	}
+    on_yearly_pulse = {
+        effect = {
+            if = {
+                limit = {
+                    exists = global_var:hpx_soviet_decadence
+                }
+                change_global_variable = {
+                    name = hpx_soviet_unity
+                    add = global_var:hpx_soviet_decadence
+                }
+            }
+            change_global_variable = {
+                name = hpx_soviet_unity
+                add = global_var:hpx_communist_nations_modifier
+            }
+            set_global_variable = {
+                name = hpx_communist_nations_modifier
+                value = hpx_communist_nations
+            }
+        }
+    }
 
-	fail = {
-		OR = {
-			global_var:soviet_unity <= 0
-		}
-	}
 
-	on_fail = {
-		custom_tooltip = {
-		text = soviet_collapse_tt
-		}
-		hidden_effect = {
-			dissolve_soviet_hard = yes
-		}
-		
-		
-		remove_global_variable = soviet_unity
-	}
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        trigger = {
+            global_var:hpx_soviet_unity <= 0
+        }
+        flags = {
+            hidden
+        }
+        effect = {
+            custom_tooltip = {
+                text = soviet_collapse_tt
+            }
+            activate_law = law_type:law_parliamentary_republic
+            dissolve_soviet_hard = yes
 
-	complete = {
-		global_var:soviet_unity >= 100
-	}
+            remove_global_variable = hpx_soviet_unity
+            remove_global_variable = hpx_soviet_decadence
+            remove_global_variable = hpx_soviet_unity_autonomy
+            remove_global_variable = hpx_communist_nations_modifier
+        }
+    }
 
-	current_value = {
-		value = global_var:soviet_unity
-	}
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
 
-	on_monthly_pulse = {
-		effect = {
-			if = {
- 				limit = {
-					exists = global_var:soviet_unity_autonomy
-				}
-				change_global_variable = {
-					name = soviet_unity
-					add = global_var:soviet_unity_autonomy
-				}
-				set_global_variable = {
-					name = soviet_unity_autonomy
-					value = 0
-				}
- 			}
- 		calculate_russian_radical_progress = yes
-		}
-		
-	}
+        trigger = {
+            global_var:hpx_soviet_unity >= 100
+        }
+        effect = {
+            remove_global_variable = hpx_soviet_unity
+            remove_global_variable = hpx_soviet_decadence
+            remove_global_variable = hpx_soviet_unity_autonomy
+            remove_global_variable = hpx_communist_nations_modifier
 
-	on_yearly_pulse = {
-		effect = {
-			if = {
- 				limit = {
-					exists = global_var:soviet_decadence
-				}
-				change_global_variable = {
-					name = soviet_unity
-					add = global_var:soviet_decadence
-				}
- 			}
-			change_global_variable = {
-				name = soviet_unity
-				add = global_var:communist_nations_modifier
-			}
-			set_global_variable = {
-				name = communist_nations_modifier
-				value = hpx_communist_nations
-			}
-		}
-	}
+        }
+    }
 
-	transferable = no
-	should_be_pinned_by_default = yes
-	can_deactivate = yes
-	
-	scripted_progress_bar = soviet_unity_bar
+    scripted_progress_bar = soviet_unity_bar
+
+    status_desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = soviet_unity_80
+                trigger = {
+                    global_var:hpx_soviet_unity >= 80
+                }
+            }
+            triggered_desc = {
+                desc = soviet_unity_60
+                trigger = {
+                    global_var:hpx_soviet_unity >= 60
+                }
+            }
+            triggered_desc = {
+                desc = soviet_unity_40
+                trigger = {
+                    global_var:hpx_soviet_unity >= 40
+                }
+            }
+            triggered_desc = {
+                desc = soviet_unity_20
+                trigger = {
+                    global_var:hpx_soviet_unity >= 20
+                }
+            }
+            triggered_desc = {
+                desc = soviet_unity_0
+                trigger = {
+                    global_var:hpx_soviet_unity >= 0
+                }
+            }
+        }
+    }
+
+
+    transferable = no
+    should_be_pinned_by_default_involved = yes
 }

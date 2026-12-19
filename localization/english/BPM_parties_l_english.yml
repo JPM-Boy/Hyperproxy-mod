@@ -71,7 +71,6 @@
 
  party_reactionary_aus:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('aus_reactionary_party_name')]"
  party_german_people:0 "German People's Party"
- party_fatherland_front:0 "Fatherland Front"
 
  party_aus_nazis:0 "DNSAP"
 
@@ -172,7 +171,7 @@
 
  party_radical_fsa:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('fsa_radical_party_name')]"
 
- party_socdem_fsa:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('fsa_socdem_party_name')]"
+ party_socdem_fsa:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('usa_socdem_party_name')]"
 
 # CSA
  party_reactionary_csa:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('csa_reactionary_party_name')]"
@@ -187,7 +186,7 @@
  party_radical_csa:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('csa_radical_party_name')]"
  party_radical_reform_csa:0 "Radical Reform Party"
 
- party_socdem_csa:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('csa_socdem_party_name')]"
+ party_socdem_csa:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('usa_socdem_party_name')]"
  party_southron_socialist_party_csa:0 "Southron Labor Party"
 
 # QUE
@@ -202,7 +201,7 @@
  party_family_compact:0 "Family Compact"
 
 # CAN
- party_reactionary_can:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('can_reactionary_party_name')]"
+ party_reactionary_can:0 "$party_chateau$"
 
  party_conservative_can:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('can_conservative_party_name')]"
 
@@ -233,7 +232,8 @@
  party_fra_order:0 "Party of Order"
  party_fra_national_union:0 "National Union"
  party_fra_bonapartist:0 "Bonapartist Party"
- party_fra_republican_union:0 "Republican Federation"
+ party_fra_liberal_republican_union:0 "Liberal Republican Union"
+ party_fra_republican_federation:0 "Republican Federation"
 
  party_agrarian_fra:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('fra_agrarian_party_name')]"
  party_peasants:0 "Peasants Union"
@@ -245,16 +245,14 @@
  party_fra_republican_union:0 "Republican Union"
  party_fra_radical_party:0 "Radical-Socialists"
 
- party_socdem_fra:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('fra_socdem_party_name')]"
- party_revsoc_fra:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('fra_revsoc_party_name')]"
+ party_socdem_fra:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('FRA_socdem_party_name')]"
+ party_revsoc_fra:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('FRA_revsoc_party_name')]"
  party_le_mountain:0 "La Montagne"
  party_blanquist:0 "Central Revolutionary Committee"
- party_ftsf:0 "FTSF"
  party_sfio_right:0 "SFIO (Right)"
  party_sfio_left:0 "SFIO (Left)"
  party_sfio:0 "SFIO"
  party_posr:0 "POSR"
- party_pcf:0 "PCF"
 
 # ITA
  party_liberal_ita:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('ita_liberal_party_name')]"
@@ -298,7 +296,6 @@
  party_spa_radical:0 "Radical Republican Party"
 
  party_revsoc_spa:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('spa_revsoc_party_name')]"
- party_psoe:0 "PSOE"
  party_psoe_left:0 "PSOE (Left)"
  party_pce:0 "PCE"
 
@@ -333,6 +330,13 @@
 
  party_anarchist_por:0 "FMP (Anarchist)"
 
+# CRO
+ party_cro_peoples:0 "People's Party"
+
+ party_cro_rights:0 "Party of Rights"
+
+ party_cro_peasants:0 "Peasant's Party"
+
 # TUR
  party_liberal_tur:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('tur_liberal_party_name')]"
  party_tur_freedom_and_accord:0 "Freedom and Accord Party"
@@ -359,8 +363,6 @@
  party_chi_right_kuomintang:0 "Kuomintang (Right)"
 
  party_radical_chi:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('chi_radical_party_name')]"
- party_revive_china_society:0 "Revive China Society"
- party_tongmenghui:0 "Tongmenghui"
  party_kuomintang:0 "Kuomintang"
  party_chi_left_kuomintang:0 "Kuomintang (Left)"
 
@@ -383,13 +385,12 @@
 # AST
  party_conservative_ast:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('ast_conservative_party_name')]"
  party_protectionist:0 "Protectionist Party"
- party_protectionist:0 "National Party"
+ party_national_ast:0 "National Party"
 
  party_liberal_ast:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('ast_liberal_party_name')]"
  party_bpm_free_trade:0 "Free Trade Party"
 
- party_radical_ast:0 "[SCOPE.GetRootScope.GetCountry.GetCustom('ast_radical_party_name')]"
- party_republican_ast:0 "Republican Association"
+ party_radical_ast:0 "Republican Association"
  party_federation:0 "Federation Party"
 
  party_country:0 "Country Party"
@@ -727,3 +728,6 @@
 #  party_conservative_eth:0 "Imperial League"
 
 #  party_liberal_eth:0 "Citizen's League"
+
+ # Party weight descriptions  
+ from_bad_police: "Has [GetLawType('law_dedicated_police').GetName] or [GetLawType('law_militarized_police').GetName]"

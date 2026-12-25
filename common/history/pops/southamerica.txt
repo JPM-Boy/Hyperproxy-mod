@@ -356,11 +356,12 @@
 		}
 		region_state:BRZ = {
 			create_pop = {
-				cultures = {
-					braziliaans = 0.25
-					amazonian = 0.75
-				}
-				size = 2450000
+				culture = braziliaans
+				size = 620000
+			}
+			create_pop = {
+				culture = amazonian
+				size = 1850000
 			}
 		}
 	}
@@ -375,11 +376,12 @@
 	s:STATE_AMAPPA = {
 		region_state:AMZ = {
 			create_pop = {
-				cultures = {
-					braziliaans = 0.45
-					amazonian = 0.55
-				}
-				size = 3620000
+				culture = amazonian
+				size = 2010000
+			}
+			create_pop = {
+				culture = braziliaans
+				size = 1610000
 			}
 		}
 	}

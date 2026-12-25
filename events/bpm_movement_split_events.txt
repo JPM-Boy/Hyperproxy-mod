@@ -19,6 +19,7 @@ hpx_movement_evolution.1 = {
 	desc = hpx_movement_evolution.1.d
 	flavor = hpx_movement_evolution.1.f
 	duration = 3
+	hidden = yes
 
 	dlc = dlc_bpm
 
@@ -88,6 +89,7 @@ hpx_movement_evolution.2 = {
 	desc = hpx_movement_evolution.2.d
 	flavor = hpx_movement_evolution.2.f
 	duration = 3
+	hidden = yes
 
 	dlc = dlc_bpm
 
@@ -146,6 +148,8 @@ hpx_movement_evolution.3 = {
 	desc = hpx_movement_evolution.3.d
 	flavor = hpx_movement_evolution.3.f
 	duration = 3
+	hidden = yes
+
 
 	dlc = dlc_bpm
 
@@ -211,6 +215,8 @@ hpx_movement_evolution.4 = {
 	desc = hpx_movement_evolution.4.d
 	flavor = hpx_movement_evolution.4.f
 	duration = 3
+	hidden = yes
+
 
 	dlc = dlc_bpm
 
@@ -269,6 +275,8 @@ hpx_movement_evolution.5 = {
 	desc = hpx_movement_evolution.5.d
 	flavor = hpx_movement_evolution.5.f
 	duration = 3
+	hidden = yes
+
 
 	dlc = dlc_bpm
 

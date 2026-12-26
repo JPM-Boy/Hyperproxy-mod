@@ -13,7 +13,7 @@ building_barrack = {
 	levels_per_mesh = 50
 
 	unlocking_technologies = {
-		standing_army
+		mechanized_warfare
 	}
 
 	production_method_groups = {
@@ -103,7 +103,7 @@ building_naval_administration = {
 	levels_per_mesh = 50
 
 	unlocking_technologies = {
-		admiralty
+		mechanized_warfare
 	}
 
 	naval = yes
